@@ -1,3 +1,20 @@
+function setAuthBtnSubmitting(btn, form, isSubmitting, submittingText, defaultHtml) {
+    if (!btn) return;
+    btn.disabled = isSubmitting;
+    btn.classList.toggle('is-submitting', isSubmitting);
+    const span = btn.querySelector('span:first-child');
+    if (isSubmitting) {
+        if (span) span.textContent = submittingText;
+    } else {
+        btn.innerHTML = defaultHtml;
+    }
+    if (form) {
+        form.querySelectorAll('input').forEach(inp => {
+            inp.disabled = isSubmitting;
+        });
+    }
+}
+
 // ===== GAMEVERSE Universal Auth (Supabase Auth + Native FastAPI Layer) =====
 
 const SESSION_TOKEN_KEY = 'admin_token';
@@ -305,9 +322,14 @@ function unlockBodyScroll() {
 window.unlockBodyScroll = unlockBodyScroll;
 
 // --- Modal Control ---
+let _lastFocusedTrigger = null;
+
 function openLoginModal(message, defaultTab = 'signin') {
+    _lastFocusedTrigger = document.activeElement;
     lockBodyScroll();
     renderAvatarGrids();
+    setupCapsLockDetection();
+    setupUsernameValidation();
     const loginModal = document.getElementById('loginModal');
     if (!loginModal) return;
 
@@ -335,6 +357,9 @@ function openLoginModal(message, defaultTab = 'signin') {
         }
     }
 
+    const popover = document.getElementById('avatarPopover');
+    if (popover) popover.classList.remove('open');
+
     const initialInput = defaultTab === 'signup' 
         ? document.getElementById('signUpUsername') 
         : document.getElementById('loginIdentifier');
@@ -345,8 +370,13 @@ window.openLoginModal = openLoginModal;
 function closeLoginModal() {
     const loginModal = document.getElementById('loginModal');
     if (loginModal) loginModal.classList.add('hidden');
+    const popover = document.getElementById('avatarPopover');
+    if (popover) popover.classList.remove('open');
     resetModalViews();
     unlockBodyScroll();
+    if (_lastFocusedTrigger && typeof _lastFocusedTrigger.focus === 'function') {
+        try { _lastFocusedTrigger.focus(); } catch (e) {}
+    }
 }
 window.closeLoginModal = closeLoginModal;
 
@@ -424,15 +454,30 @@ function switchAuthTab(tab) {
     document.querySelectorAll('.auth-view').forEach(v => v.classList.add('hidden'));
     clearModalMessages();
 
+    const popover = document.getElementById('avatarPopover');
+    if (popover) popover.classList.remove('open');
+
     if (tab === 'signup') {
-        if (tabSignUp) tabSignUp.classList.add('active');
-        if (tabSignIn) tabSignIn.classList.remove('active');
+        if (tabSignUp) {
+            tabSignUp.classList.add('active');
+            tabSignUp.setAttribute('aria-selected', 'true');
+        }
+        if (tabSignIn) {
+            tabSignIn.classList.remove('active');
+            tabSignIn.setAttribute('aria-selected', 'false');
+        }
         if (viewSignUp) viewSignUp.classList.remove('hidden');
         const uInp = document.getElementById('signUpUsername');
         if (uInp) uInp.focus();
     } else {
-        if (tabSignIn) tabSignIn.classList.add('active');
-        if (tabSignUp) tabSignUp.classList.remove('active');
+        if (tabSignIn) {
+            tabSignIn.classList.add('active');
+            tabSignIn.setAttribute('aria-selected', 'true');
+        }
+        if (tabSignUp) {
+            tabSignUp.classList.remove('active');
+            tabSignUp.setAttribute('aria-selected', 'false');
+        }
         if (viewSignIn) viewSignIn.classList.remove('hidden');
         const idInp = document.getElementById('loginIdentifier');
         if (idInp) idInp.focus();
@@ -503,45 +548,103 @@ function setModalInfo(msg) {
     }
 }
 
-// --- Live Username Availability Check (Debounced) ---
+// --- Live Username Availability Check & Inline Helper (Debounced) ---
 let _usernameDebounceTimer = null;
 function setupUsernameValidation() {
     const input = document.getElementById('signUpUsername');
+    const helper = document.getElementById('usernameHelper');
     const statusEl = document.getElementById('usernameStatus');
-    if (!input || !statusEl) return;
+    if (!input) return;
 
     input.addEventListener('input', () => {
         clearTimeout(_usernameDebounceTimer);
         const val = input.value.trim();
-        statusEl.className = 'username-feedback';
-        
+        input.classList.remove('has-error');
+
         if (!val) {
-            statusEl.textContent = '';
+            if (helper) {
+                helper.className = 'auth-field-helper';
+                helper.textContent = '4-20 letters, no numbers or symbols';
+            }
+            if (statusEl) {
+                statusEl.className = 'input-status-hint hidden';
+                statusEl.textContent = '';
+            }
             return;
         }
 
         if (!/^[A-Za-z]{4,20}$/.test(val)) {
-            statusEl.className = 'username-feedback invalid';
-            statusEl.textContent = '4–20 letters only (no numbers or symbols)';
+            input.classList.add('has-error');
+            if (helper) {
+                helper.className = 'auth-field-helper is-error';
+                helper.textContent = '4-20 letters only (no numbers or symbols)';
+            }
+            if (statusEl) {
+                statusEl.className = 'input-status-hint invalid';
+                statusEl.textContent = '4-20 letters only';
+            }
             return;
         }
 
-        statusEl.textContent = 'Checking availability…';
+        if (helper) {
+            helper.className = 'auth-field-helper';
+            helper.textContent = 'Checking availability...';
+        }
+
         _usernameDebounceTimer = setTimeout(async () => {
             try {
                 const res = await fetch(`${API_BASE}/auth/username-available?u=${encodeURIComponent(val)}`);
                 const data = await res.json();
                 if (data.available) {
-                    statusEl.className = 'username-feedback valid';
-                    statusEl.textContent = '✓ Username is available';
+                    input.classList.remove('has-error');
+                    if (helper) {
+                        helper.className = 'auth-field-helper';
+                        helper.textContent = 'Username is available';
+                    }
+                    if (statusEl) {
+                        statusEl.className = 'input-status-hint valid';
+                        statusEl.textContent = 'Available';
+                    }
                 } else {
-                    statusEl.className = 'username-feedback invalid';
-                    statusEl.textContent = `✗ ${data.reason || 'Username is taken'}`;
+                    input.classList.add('has-error');
+                    if (helper) {
+                        helper.className = 'auth-field-helper is-error';
+                        helper.textContent = data.reason || 'Username is taken';
+                    }
+                    if (statusEl) {
+                        statusEl.className = 'input-status-hint invalid';
+                        statusEl.textContent = data.reason || 'Username is taken';
+                    }
                 }
             } catch (e) {
-                statusEl.textContent = '';
+                if (helper) {
+                    helper.className = 'auth-field-helper';
+                    helper.textContent = '4-20 letters, no numbers or symbols';
+                }
             }
-        }, 320);
+        }, 300);
+    });
+}
+
+// Caps Lock Detection Helper
+function setupCapsLockDetection() {
+    const pairs = [
+        { inputId: 'loginPassword', hintId: 'loginCapsLockHint' },
+        { inputId: 'signUpPassword', hintId: 'signUpCapsLockHint' }
+    ];
+    pairs.forEach(({ inputId, hintId }) => {
+        const inp = document.getElementById(inputId);
+        const hint = document.getElementById(hintId);
+        if (!inp || !hint) return;
+        const checkCaps = (e) => {
+            if (e.getModifierState) {
+                const isCaps = e.getModifierState('CapsLock');
+                hint.classList.toggle('active', isCaps);
+            }
+        };
+        inp.addEventListener('keydown', checkCaps);
+        inp.addEventListener('keyup', checkCaps);
+        inp.addEventListener('blur', () => hint.classList.remove('active'));
     });
 }
 
@@ -564,7 +667,7 @@ function renderProfileAvatarCircle(avatarId, username = 'U') {
 }
 
 function renderAvatarGrids() {
-    // 1. Profile modal grid
+    // 1. Profile modal grid (all 8 avatars)
     const profileGrid = document.getElementById('profileAvatarGrid');
     const currentAvatarId = sessionStorage.getItem(USER_AVATAR_KEY) || localStorage.getItem(USER_AVATAR_KEY) || 'avatar_cyber';
     
@@ -590,29 +693,115 @@ function renderAvatarGrids() {
         }
     }
 
-    // 2. SignUp modal grid
+    // 2. SignUp modal grid (4 Starter Tiles + 1 Other Options Tile + Popover)
     const signUpGrid = document.getElementById('signUpAvatarGrid');
+    const popover = document.getElementById('avatarPopover');
+    const popoverGrid = document.getElementById('avatarPopoverGrid');
+    const popoverClose = document.getElementById('avatarPopoverClose');
+    const selectedInput = document.getElementById('signUpSelectedAvatar');
+
     if (signUpGrid) {
         signUpGrid.innerHTML = '';
-        const selectedInput = document.getElementById('signUpSelectedAvatar');
         const selectedId = selectedInput?.value || 'avatar_cyber';
         
-        GAMER_AVATARS.forEach(av => {
+        // 4 Starter avatars: Cyber Neon, Pixel Knight, Retro Arcade, Arcane Wizard
+        const starters = GAMER_AVATARS.slice(0, 4);
+        const starterIds = starters.map(a => a.id);
+        const isHiddenAvatarSelected = !starterIds.includes(selectedId);
+
+        starters.forEach(av => {
+            const isSelected = av.id === selectedId;
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = `avatar-option-btn ${av.id === selectedId ? 'selected' : ''}`;
+            btn.className = `auth-avatar-btn ${isSelected ? 'selected' : ''}`;
+            btn.setAttribute('role', 'radio');
+            btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            btn.setAttribute('tabindex', isSelected ? '0' : '-1');
             btn.title = av.name;
             btn.innerHTML = `
-                <div class="avatar-option-icon">${av.svg}</div>
-                <div class="avatar-option-name">${escHtml(av.name)}</div>
+                <span class="auth-avatar-badge">&check;</span>
+                <div class="auth-avatar-icon">${av.svg}</div>
+                <div class="auth-avatar-name">${escHtml(av.name)}</div>
             `;
             btn.addEventListener('click', () => {
                 if (selectedInput) selectedInput.value = av.id;
-                signUpGrid.querySelectorAll('.avatar-option-btn').forEach(b => b.classList.remove('selected'));
-                btn.classList.add('selected');
+                if (popover) popover.classList.remove('open');
+                renderAvatarGrids();
             });
             signUpGrid.appendChild(btn);
         });
+
+        // 5th Tile: Either the selected hidden avatar OR "Other options"
+        if (isHiddenAvatarSelected) {
+            const hiddenAv = getAvatarData(selectedId);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'auth-avatar-btn selected';
+            btn.setAttribute('role', 'radio');
+            btn.setAttribute('aria-checked', 'true');
+            btn.setAttribute('tabindex', '0');
+            btn.title = `${hiddenAv.name} (Click to change)`;
+            btn.innerHTML = `
+                <span class="auth-avatar-badge">&check;</span>
+                <div class="auth-avatar-icon">${hiddenAv.svg}</div>
+                <div class="auth-avatar-name">${escHtml(hiddenAv.name)}</div>
+            `;
+            btn.addEventListener('click', () => {
+                if (popover) popover.classList.toggle('open');
+            });
+            signUpGrid.appendChild(btn);
+        } else {
+            const otherBtn = document.createElement('button');
+            otherBtn.type = 'button';
+            otherBtn.className = 'auth-avatar-btn other-options-btn';
+            otherBtn.id = 'avatarOtherOptionsBtn';
+            otherBtn.setAttribute('aria-haspopup', 'dialog');
+            otherBtn.setAttribute('aria-label', 'Other avatar options');
+            otherBtn.innerHTML = `
+                <div class="auth-avatar-plus-icon">+</div>
+                <div class="auth-avatar-name">Other options</div>
+            `;
+            otherBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (popover) popover.classList.toggle('open');
+            });
+            signUpGrid.appendChild(otherBtn);
+        }
+    }
+
+    // Populate the Popover grid with all 8 avatars
+    if (popoverGrid) {
+        popoverGrid.innerHTML = '';
+        const selectedId = selectedInput?.value || 'avatar_cyber';
+        GAMER_AVATARS.forEach(av => {
+            const isSelected = av.id === selectedId;
+            const pBtn = document.createElement('button');
+            pBtn.type = 'button';
+            pBtn.className = `auth-avatar-btn ${isSelected ? 'selected' : ''}`;
+            pBtn.title = av.name;
+            pBtn.innerHTML = `
+                <span class="auth-avatar-badge">&check;</span>
+                <div class="auth-avatar-icon">${av.svg}</div>
+                <div class="auth-avatar-name">${escHtml(av.name)}</div>
+            `;
+            pBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (selectedInput) selectedInput.value = av.id;
+                if (popover) popover.classList.remove('open');
+                renderAvatarGrids();
+            });
+            popoverGrid.appendChild(pBtn);
+        });
+    }
+
+    if (popoverClose) {
+        popoverClose.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (popover) popover.classList.remove('open');
+        };
     }
 }
 window.renderAvatarGrids = renderAvatarGrids;
@@ -1251,6 +1440,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Close login modal
     if (loginClose) loginClose.addEventListener('click', closeLoginModal);
+        // Dialog focus trap and avatar popover outside click
+    if (loginModal) {
+        loginModal.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                const focusable = loginModal.querySelectorAll('button:not([disabled]):not([tabindex="-1"]), input:not([disabled]):not([type="hidden"]), [tabindex="0"]');
+                if (!focusable.length) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+        loginModal.addEventListener('click', (e) => {
+            const popover = document.getElementById('avatarPopover');
+            if (popover && popover.classList.contains('open') && !e.target.closest('#avatarPopover') && !e.target.closest('#avatarOtherOptionsBtn')) {
+                popover.classList.remove('open');
+            }
+        });
+    }
     if (loginModal) {
         loginModal.addEventListener('click', (e) => {
             if (e.target === loginModal) {
@@ -1334,7 +1547,8 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             clearModalMessages();
             const submitBtn = document.getElementById('loginSubmitBtn');
-            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Signing in…'; }
+            const defaultLoginHtml = '<span>Sign In &rarr;</span><span class="nexus-btn-sweep" aria-hidden="true"></span>';
+            setAuthBtnSubmitting(submitBtn, loginForm, true, 'Signing in...', defaultLoginHtml);
 
             const identifier = document.getElementById('loginIdentifier')?.value.trim();
             const password = document.getElementById('loginPassword')?.value;
@@ -1476,7 +1690,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (err) {
                 setModalError(err.message || 'Invalid credentials');
             } finally {
-                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Sign In'; }
+                setAuthBtnSubmitting(submitBtn, loginForm, false, 'Signing in...', defaultLoginHtml);
             }
         });
     }
@@ -1495,7 +1709,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const submitBtn = document.getElementById('signUpSubmitBtn');
 
             if (!/^[A-Za-z]{4,20}$/.test(username)) {
-                setModalError('Username must be 4–20 characters and contain letters only.');
+                setModalError('Username must be 4-20 characters and contain letters only.');
                 return;
             }
 
@@ -1504,7 +1718,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Creating account…'; }
+            const defaultSignUpHtml = '<span>Create Account &rarr;</span><span class="nexus-btn-sweep" aria-hidden="true"></span>';
+            setAuthBtnSubmitting(submitBtn, signUpForm, true, 'Creating...', defaultSignUpHtml);
 
             try {
                 sessionStorage.setItem(PENDING_EMAIL_KEY, email);
@@ -1560,7 +1775,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (err) {
                 setModalError(err.message || 'Signup failed. Please try again.');
             } finally {
-                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Create Account'; }
+                setAuthBtnSubmitting(submitBtn, signUpForm, false, 'Creating...', defaultSignUpHtml);
             }
         });
     }
@@ -1595,7 +1810,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const submitBtn = otpForm.querySelector('button[type="submit"]');
-            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Verifying…'; }
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Verifying...'; }
 
             try {
                 let res = await window.supabaseClient.auth.verifyOtp({

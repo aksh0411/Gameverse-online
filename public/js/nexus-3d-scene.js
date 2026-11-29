@@ -1,222 +1,420 @@
 /**
- * Nexus 3D Animated Scene & Interactive Showcase Controller
+ * GameVerse Cinematic Gold Orbit Showcase Controller
  * ------------------------------------------------------------------
- * Drives the interactive CSS 3D orbiting stage, the floating game cards,
- * the ambient particle canvas, and the password visibility toggles.
+ * Drives the left showcase panel of the auth modal:
+ * - Twinkling starfield with warm ambient radial glow (Canvas 2D)
+ * - Concentric tilted elliptical orbits with glowing amber core
+ * - 12-14 dynamic game covers rotating with 3D depth and upright counter-rotation
+ * - Hover lift, game title tooltip, and pause/slowdown
+ * - Fallback tile with game initials on error
+ * - Prefers-reduced-motion and tab-visibility pause controls
  */
 
 (function () {
   'use strict';
 
+  let _orbitInitialized = false;
+  let _coversData = [];
+  let _isFetchingCovers = false;
+
   document.addEventListener('DOMContentLoaded', () => {
-    initParticleCanvas();
-    init3DParallax();
+    initWarmupListeners();
+    initModalObserver();
     initPasswordToggles();
   });
 
   /* ------------------------------------------------------------------
-     1. Interactive Ambient Particle Canvas
+     1. Warm-up: Preload covers on login button hover/focus
      ------------------------------------------------------------------ */
-  function initParticleCanvas() {
-    const canvas = document.getElementById('nexusParticleCanvas');
-    const panel = document.getElementById('nexusShowcasePanel');
+  function initWarmupListeners() {
+    const triggers = document.querySelectorAll('#avatarBtn, #loginBtn, .header-avatar-btn, [data-open-auth]');
+    triggers.forEach(btn => {
+      btn.addEventListener('mouseenter', preloadCovers, { once: true });
+      btn.addEventListener('focus', preloadCovers, { once: true });
+    });
+  }
+
+  async function preloadCovers() {
+    if (_coversData.length >= 12 || _isFetchingCovers) return;
+    _isFetchingCovers = true;
+
+    try {
+      if (Array.isArray(window.__ALL_GAMES__) && window.__ALL_GAMES__.length >= 12) {
+        processGamesList(window.__ALL_GAMES__);
+        _isFetchingCovers = false;
+        return;
+      }
+
+      const res = await fetch('/api/games?limit=30');
+      if (res.ok) {
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.games || []);
+        processGamesList(list);
+      }
+    } catch (e) {
+      console.warn('Cover warmup deferred:', e);
+    } finally {
+      _isFetchingCovers = false;
+    }
+  }
+
+  function processGamesList(list) {
+    if (!Array.isArray(list)) return;
+    const withCovers = list.filter(g => Boolean(g.cover_image || g.hero_image));
+    // Seeded or clean shuffle to get 14 diverse games
+    const selected = withCovers.slice(0, 14);
+    _coversData = selected.map(g => {
+      const name = g.name || g.game_name || 'Game';
+      const rawCover = g.cover_image || g.hero_image || '';
+      const url = typeof window.getImageUrl === 'function' ? window.getImageUrl(rawCover) : rawCover;
+      const initials = name
+        .split(' ')
+        .filter(w => w.length > 0)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join('');
+      return { id: g.id || g.game_id, name, url, initials };
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     2. Modal Visibility Observer & Lifecycle
+     ------------------------------------------------------------------ */
+  function initModalObserver() {
     const modal = document.getElementById('loginModal');
-    if (!canvas || !panel) return;
+    if (!modal) return;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let particles = [];
-    let rafId = null;
-    let isRunning = false;
-    let width = 0;
-    let height = 0;
-    const pointer = { x: -9999, y: -9999 };
-
-    const colors = ['rgba(255, 176, 116, 0.75)', 'rgba(251, 113, 133, 0.75)', 'rgba(252, 211, 77, 0.65)', 'rgba(255, 247, 237, 0.45)'];
-
-    function resize() {
-      const rect = panel.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const count = Math.max(18, Math.min(48, Math.floor((width * height) / 8000)));
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.32,
-        vy: (Math.random() - 0.5) * 0.32,
-        r: 0.9 + Math.random() * 1.5,
-        color: colors[Math.floor(Math.random() * colors.length)],
-      }));
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-
-      // Draw and update particles
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
-        if (p.y < -10) p.y = height + 10;
-        if (p.y > height + 10) p.y = -10;
-
-        // Gentle push from pointer
-        const dx = p.x - pointer.x;
-        const dy = p.y - pointer.y;
-        const d2 = dx * dx + dy * dy;
-        if (d2 > 0 && d2 < 120 * 120) {
-          const d = Math.sqrt(d2);
-          const force = ((120 - d) / 120) * 0.6;
-          p.x += (dx / d) * force;
-          p.y += (dy / d) * force;
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
+    const observer = new MutationObserver(() => {
+      const isVisible = !modal.classList.contains('hidden');
+      if (isVisible) {
+        startShowcase();
+      } else {
+        stopShowcase();
       }
-
-      // Connecting lines between neighbors
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i];
-          const b = particles[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < 95 * 95) {
-            const alpha = (1 - Math.sqrt(d2) / 95) * 0.18;
-            ctx.strokeStyle = `rgba(255, 176, 116, ${alpha})`;
-            ctx.lineWidth = 0.8;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-    }
-
-    function loop() {
-      draw();
-      rafId = requestAnimationFrame(loop);
-    }
-
-    function start() {
-      if (!isRunning) {
-        isRunning = true;
-        resize();
-        loop();
-      }
-    }
-
-    function stop() {
-      if (isRunning) {
-        isRunning = false;
-        cancelAnimationFrame(rafId);
-      }
-    }
-
-    panel.addEventListener('pointermove', (e) => {
-      const rect = panel.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
     });
 
-    panel.addEventListener('pointerleave', () => {
-      pointer.x = -9999;
-      pointer.y = -9999;
-    });
-
-    // Auto-pause when modal is hidden or tab is inactive to preserve 100% GPU
-    if (modal) {
-      const observer = new MutationObserver(() => {
-        if (!modal.classList.contains('hidden') && !document.hidden) {
-          start();
-        } else {
-          stop();
-        }
-      });
-      observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
-    }
+    observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stop();
-      else if (modal && !modal.classList.contains('hidden')) start();
+      if (document.hidden) {
+        stopShowcase();
+      } else if (modal && !modal.classList.contains('hidden')) {
+        startShowcase();
+      }
     });
 
-    window.addEventListener('resize', () => {
-      if (isRunning) resize();
-    });
-
-    // Initial check
-    if (modal && !modal.classList.contains('hidden')) {
-      start();
+    if (!modal.classList.contains('hidden')) {
+      startShowcase();
     }
   }
 
+  let _canvasRunning = false;
+  let _canvasRaf = null;
+  let _orbitRaf = null;
+  let _orbitAngles = [0, 0, 0, 0];
+  let _ringPaused = [false, false, false, false];
+
+  function startShowcase() {
+    if (!_orbitInitialized) {
+      _orbitInitialized = true;
+      initCanvasStarfield();
+      buildOrbitScene();
+    }
+    resumeCanvas();
+    resumeOrbit();
+  }
+
+  function stopShowcase() {
+    pauseCanvas();
+    pauseOrbit();
+  }
+
   /* ------------------------------------------------------------------
-     2. Interactive 3D Stage Parallax Tilt
+     3. Canvas Starfield: ~50 Twinkling Dots & Warm Amber Glow
      ------------------------------------------------------------------ */
-  function init3DParallax() {
-    const stage = document.getElementById('nexus3dStage');
+  let _canvasCtx = null;
+  let _canvasEl = null;
+  let _stars = [];
+  let _canvasWidth = 0;
+  let _canvasHeight = 0;
+
+  function initCanvasStarfield() {
+    _canvasEl = document.getElementById('nexusParticleCanvas');
     const panel = document.getElementById('nexusShowcasePanel');
-    if (!stage || !panel) return;
+    if (!_canvasEl || !panel) return;
 
-    let targetRotX = 68;
-    let targetRotY = 0;
-    let currentRotX = 68;
-    let currentRotY = 0;
-    let animFrame = null;
+    _canvasCtx = _canvasEl.getContext('2d');
+    if (!_canvasCtx) return;
 
-    function updateTilt() {
-      currentRotX += (targetRotX - currentRotX) * 0.1;
-      currentRotY += (targetRotY - currentRotY) * 0.1;
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+  }
 
-      stage.style.transform = `rotateX(${currentRotX.toFixed(2)}deg) rotateY(${currentRotY.toFixed(2)}deg) rotateZ(-12deg)`;
+  function resizeCanvas() {
+    const panel = document.getElementById('nexusShowcasePanel');
+    if (!_canvasEl || !panel || !_canvasCtx) return;
 
-      if (Math.abs(targetRotX - currentRotX) > 0.05 || Math.abs(targetRotY - currentRotY) > 0.05) {
-        animFrame = requestAnimationFrame(updateTilt);
-      } else {
-        animFrame = null;
-      }
+    const rect = panel.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    _canvasWidth = rect.width;
+    _canvasHeight = rect.height;
+
+    _canvasEl.width = Math.max(1, Math.floor(_canvasWidth * dpr));
+    _canvasEl.height = Math.max(1, Math.floor(_canvasHeight * dpr));
+    _canvasCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Generate ~50 tiny faint star dots with individual twinkle speeds
+    _stars = Array.from({ length: 50 }, () => ({
+      x: Math.random() * _canvasWidth,
+      y: Math.random() * _canvasHeight,
+      r: 0.6 + Math.random() * 0.9,
+      baseAlpha: 0.2 + Math.random() * 0.45,
+      twinkleSpeed: 0.015 + Math.random() * 0.035,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function drawCanvas() {
+    if (!_canvasCtx) return;
+    _canvasCtx.clearRect(0, 0, _canvasWidth, _canvasHeight);
+
+    // 1. Soft warm radial glow behind the orbit
+    const cx = _canvasWidth * 0.5;
+    const cy = _canvasHeight * 0.45;
+    const glowRadius = Math.max(_canvasWidth, _canvasHeight) * 0.48;
+
+    const radial = _canvasCtx.createRadialGradient(cx, cy, 0, cx, cy, glowRadius);
+    radial.addColorStop(0, 'rgba(217, 164, 65, 0.12)');
+    radial.addColorStop(0.35, 'rgba(184, 115, 51, 0.05)');
+    radial.addColorStop(0.7, 'rgba(10, 16, 32, 0)');
+    radial.addColorStop(1, 'rgba(10, 16, 32, 0)');
+
+    _canvasCtx.fillStyle = radial;
+    _canvasCtx.fillRect(0, 0, _canvasWidth, _canvasHeight);
+
+    // 2. Twinkling faint stars
+    for (let i = 0; i < _stars.length; i++) {
+      const s = _stars[i];
+      s.phase += s.twinkleSpeed;
+      const alpha = s.baseAlpha * (0.6 + 0.4 * Math.sin(s.phase));
+
+      _canvasCtx.beginPath();
+      _canvasCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      _canvasCtx.fillStyle = `rgba(243, 230, 207, ${alpha.toFixed(3)})`;
+      _canvasCtx.fill();
     }
+  }
 
-    panel.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const rect = panel.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+  function canvasLoop() {
+    drawCanvas();
+    _canvasRaf = requestAnimationFrame(canvasLoop);
+  }
 
-      targetRotY = nx * 22; // -11 to +11 deg
-      targetRotX = 68 - ny * 16; // 60 to 76 deg
+  function resumeCanvas() {
+    if (!_canvasRunning && _canvasCtx) {
+      _canvasRunning = true;
+      canvasLoop();
+    }
+  }
 
-      if (!animFrame) {
-        animFrame = requestAnimationFrame(updateTilt);
-      }
-    });
-
-    panel.addEventListener('pointerleave', () => {
-      targetRotX = 68;
-      targetRotY = 0;
-      if (!animFrame) {
-        animFrame = requestAnimationFrame(updateTilt);
-      }
-    });
+  function pauseCanvas() {
+    if (_canvasRunning) {
+      _canvasRunning = false;
+      cancelAnimationFrame(_canvasRaf);
+    }
   }
 
   /* ------------------------------------------------------------------
-     3. Password Visibility Toggles
+     4. Dynamic Orbit Scene: 4 Concentric Tilted Rings & 14 Covers
+     ------------------------------------------------------------------ */
+  const RINGS_CONFIG = [
+    // Ring 0: Inner (radius x: 75, y: 42), 2 tiles, speed 0.35 deg/frame
+    { rx: 75, ry: 42, count: 2, speed: 0.28, dir: 1, baseAngle: 0.3 },
+    // Ring 1: Mid-Inner (radius x: 125, y: 70), 3 tiles, speed -0.22 deg/frame
+    { rx: 125, ry: 70, count: 3, speed: -0.20, dir: -1, baseAngle: 1.1 },
+    // Ring 2: Mid-Outer (radius x: 180, y: 100), 4 tiles, speed 0.16 deg/frame
+    { rx: 180, ry: 100, count: 4, speed: 0.14, dir: 1, baseAngle: 2.2 },
+    // Ring 3: Outer (radius x: 235, y: 130), 5 tiles, speed -0.12 deg/frame
+    { rx: 235, ry: 130, count: 5, speed: -0.10, dir: -1, baseAngle: 0.7 }
+  ];
+
+  let _orbitTiles = [];
+
+  async function buildOrbitScene() {
+    const stage = document.getElementById('nexus3dStage');
+    if (!stage) return;
+
+    if (_coversData.length === 0) {
+      await preloadCovers();
+    }
+
+    // Default fallback titles if API response is pending
+    const fallbackTitles = [
+      'Cyberpunk 2077', 'Elden Ring', 'Hades', 'Hogwarts Legacy',
+      'The Witcher 3', 'Baldurs Gate 3', 'Ghost of Tsushima', 'Starfield',
+      'Doom Eternal', 'God of War', 'Sekiro', 'Red Dead 2', 'Horizon', 'Celeste'
+    ];
+
+    stage.innerHTML = '';
+
+    // 1. Concentric gold ellipse tracks (CSS SVGs / borders)
+    const ellipsesContainer = document.createElement('div');
+    ellipsesContainer.className = 'nexus-ellipses-container';
+    ellipsesContainer.innerHTML = `
+      <div class="nexus-ellipse ellipse-1" aria-hidden="true"></div>
+      <div class="nexus-ellipse ellipse-2" aria-hidden="true"></div>
+      <div class="nexus-ellipse ellipse-3" aria-hidden="true"></div>
+      <div class="nexus-ellipse ellipse-4" aria-hidden="true"></div>
+      <div class="nexus-ellipse ellipse-5" aria-hidden="true">
+        <div class="nexus-ellipse-dot"></div>
+      </div>
+      <div class="nexus-orbit-core" aria-hidden="true">
+        <div class="nexus-core-satellite"></div>
+      </div>
+    `;
+    stage.appendChild(ellipsesContainer);
+
+    // 2. Rings container for cover tiles
+    const tilesLayer = document.createElement('div');
+    tilesLayer.className = 'nexus-orbit-tiles-layer';
+    stage.appendChild(tilesLayer);
+
+    _orbitTiles = [];
+    let coverIndex = 0;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    RINGS_CONFIG.forEach((ring, ringIdx) => {
+      const step = (Math.PI * 2) / ring.count;
+
+      for (let i = 0; i < ring.count; i++) {
+        const cover = _coversData[coverIndex] || {
+          name: fallbackTitles[coverIndex % fallbackTitles.length],
+          url: '',
+          initials: fallbackTitles[coverIndex % fallbackTitles.length].slice(0, 2).toUpperCase()
+        };
+        coverIndex++;
+
+        const tileEl = document.createElement('div');
+        tileEl.className = 'nexus-orbit-tile-anchor';
+        tileEl.dataset.ringIndex = ringIdx;
+
+        // Tile inner DOM
+        const inner = document.createElement('div');
+        inner.className = 'nexus-orbit-tile-inner';
+
+        if (cover.url) {
+          const img = document.createElement('img');
+          img.src = cover.url;
+          img.alt = cover.name;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.width = 68;
+          img.height = 68;
+          img.onerror = function () {
+            inner.innerHTML = `<div class="nexus-tile-fallback">${cover.initials}</div>`;
+          };
+          inner.appendChild(img);
+        } else {
+          inner.innerHTML = `<div class="nexus-tile-fallback">${cover.initials}</div>`;
+        }
+
+        // Hover tooltip with game name
+        const tooltip = document.createElement('div');
+        tooltip.className = 'nexus-tile-tooltip';
+        tooltip.textContent = cover.name;
+        inner.appendChild(tooltip);
+
+        tileEl.appendChild(inner);
+
+        // Hover interaction: pause or slow ring and lift tile
+        tileEl.addEventListener('mouseenter', () => {
+          _ringPaused[ringIdx] = true;
+        });
+
+        tileEl.addEventListener('mouseleave', () => {
+          _ringPaused[ringIdx] = false;
+        });
+
+        tilesLayer.appendChild(tileEl);
+
+        _orbitTiles.push({
+          el: tileEl,
+          innerEl: inner,
+          ringIdx,
+          rx: ring.rx,
+          ry: ring.ry,
+          angleOffset: ring.baseAngle + i * step
+        });
+      }
+    });
+
+    updateTilesPositions();
+  }
+
+  const TILT_RAD = (-12 * Math.PI) / 180;
+  const COS_TILT = Math.cos(TILT_RAD);
+  const SIN_TILT = Math.sin(TILT_RAD);
+
+  function updateTilesPositions() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    for (let i = 0; i < _orbitTiles.length; i++) {
+      const tile = _orbitTiles[i];
+      const ring = RINGS_CONFIG[tile.ringIdx];
+
+      if (!prefersReducedMotion && !_ringPaused[tile.ringIdx]) {
+        _orbitAngles[tile.ringIdx] += (ring.speed * Math.PI) / 180 * 0.05;
+      }
+
+      const currentAngle = tile.angleOffset + _orbitAngles[tile.ringIdx];
+
+      // Ellipse parametric coordinates
+      const ex = tile.rx * Math.cos(currentAngle);
+      const ey = tile.ry * Math.sin(currentAngle);
+
+      // Rotate by orbit tilt angle (-12 deg)
+      const x = ex * COS_TILT - ey * SIN_TILT;
+      const y = ex * SIN_TILT + ey * COS_TILT;
+
+      // 3D Depth effect: front tiles (ey > 0) are larger and brighter
+      const depthFactor = (ey + tile.ry) / (2 * tile.ry); // 0 (back) to 1 (front)
+      const scale = 0.88 + depthFactor * 0.22; // 0.88 to 1.10
+      const zIndex = Math.floor(10 + depthFactor * 20);
+
+      tile.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      tile.el.style.zIndex = zIndex;
+
+      tile.innerEl.style.transform = `scale(${scale.toFixed(2)})`;
+      tile.innerEl.style.opacity = (0.75 + depthFactor * 0.25).toFixed(2);
+    }
+  }
+
+  function orbitLoop() {
+    updateTilesPositions();
+    _orbitRaf = requestAnimationFrame(orbitLoop);
+  }
+
+  function resumeOrbit() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      updateTilesPositions();
+      return;
+    }
+    if (!_orbitRaf) {
+      _orbitRaf = requestAnimationFrame(orbitLoop);
+    }
+  }
+
+  function pauseOrbit() {
+    if (_orbitRaf) {
+      cancelAnimationFrame(_orbitRaf);
+      _orbitRaf = null;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     5. Password Visibility Toggles
      ------------------------------------------------------------------ */
   function initPasswordToggles() {
     function setupToggle(toggleId, inputId) {
@@ -242,4 +440,5 @@
     setupToggle('loginPasswordToggle', 'loginPassword');
     setupToggle('signUpPasswordToggle', 'signUpPassword');
   }
+
 })();
