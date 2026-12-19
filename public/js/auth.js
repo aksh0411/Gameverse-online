@@ -215,6 +215,12 @@ function isLoggedIn() {
 window.isLoggedIn = isLoggedIn;
 
 function clearAuthSession() {
+    // Keep only pending writes, scoped to the account that made them.
+    if (typeof libraryOwner === 'function') {
+        const token = sessionStorage.getItem(USER_TOKEN_KEY) || localStorage.getItem(USER_TOKEN_KEY);
+        const owner = libraryOwner(token);
+        if (owner) localStorage.removeItem('gv_library_' + owner);
+    }
     sessionStorage.removeItem(SESSION_TOKEN_KEY);
     sessionStorage.removeItem(SESSION_EXPIRY_KEY);
     sessionStorage.removeItem(USER_TOKEN_KEY);
@@ -286,7 +292,9 @@ function setupAutoSignOut() {
     }
 
     // Set JavaScript timeout if remaining time is under max 32-bit int (~24.8 days)
-    if (remainingMs < 2147483647) {
+    if (remainingMs >= 2147483647) {
+        window._autoSignOutTimer = setTimeout(setupAutoSignOut, 2147483647);
+    } else {
         window._autoSignOutTimer = setTimeout(() => {
             console.warn('Auto sign-out timer reached.');
             sessionStorage.setItem('gv_expired_toast', 'true');
@@ -593,7 +601,7 @@ function setupUsernameValidation() {
 
         _usernameDebounceTimer = setTimeout(async () => {
             try {
-                const res = await fetch(`${API_BASE}/auth/username-available?u=${encodeURIComponent(val)}`);
+                const res = await fetchWithTimeout(`${API_BASE}/auth/username-available?u=${encodeURIComponent(val)}`);
                 const data = await res.json();
                 if (data.available) {
                     input.classList.remove('has-error');
@@ -1114,11 +1122,20 @@ async function syncUserSession(token, userFallback = null) {
     }
     const isRemembered = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
     try {
-        const res = await fetch(`${API_BASE}/admin/verify`, {
-            headers: { 'Authorization': `Bearer ${token}` }
+        const verify = () => fetchWithTimeout(`${API_BASE}/admin/verify`, {
+            headers: { Authorization: `Bearer ${token}` }
         });
+        let res = await verify();
+        if (res.status === 401 && getAuthToken() === token) {
+            const refreshed = await refreshAccessToken(token);
+            if (refreshed) {
+                token = refreshed;
+                res = await verify();
+            }
+        }
         if (res.ok) {
             const data = await res.json();
+            if (getAuthToken() !== token) return null;
             const avatarVal = data.avatar_url || userFallback?.user_metadata?.avatar_url || sessionStorage.getItem(USER_AVATAR_KEY) || localStorage.getItem(USER_AVATAR_KEY) || 'avatar_cyber';
             const isAdminVerified = Boolean(data.is_admin) && data.role === 'admin';
             const user = {
@@ -1171,6 +1188,7 @@ async function syncUserSession(token, userFallback = null) {
             }
             return user;
         }
+        if (getAuthToken() !== token) return null;
         if (res.status === 401 || res.status === 403) {
             // Real authentication failure: clear session and fail closed
             clearAuthSession();
@@ -1211,14 +1229,15 @@ async function initAuthSystem() {
     }
 
     try {
-        const configRes = await fetch(`${API_BASE}/auth/config`);
+        const configRes = await fetchWithTimeout(`${API_BASE}/auth/config`);
         const config = await configRes.json();
         
         if (window.supabase && config.supabase_url && config.supabase_anon_key) {
             window.supabaseClient = window.supabase.createClient(config.supabase_url, config.supabase_anon_key);
             
             // Listen for session changes (email link clicks, signups, signouts, refreshes)
-            window.supabaseClient.auth.onAuthStateChange(async (event, session) => {
+            window.supabaseClient.auth.onAuthStateChange((event, session) => {
+                if (_isLoggingOut) return;
                 if (session && session.access_token) {
                     const isRemembered = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
                     sessionStorage.setItem(USER_TOKEN_KEY, session.access_token);
@@ -1234,7 +1253,12 @@ async function initAuthSystem() {
                     if (isRemembered) localStorage.setItem(USER_EXPIRY_KEY, expiryStr);
                     setupAutoSignOut();
                     closeLoginModal();
-                    await syncUserSession(session.access_token, session.user);
+                    // Leave the SDK callback before making further auth requests.
+                    if (event !== 'TOKEN_REFRESHED' && event !== 'INITIAL_SESSION') {
+                        setTimeout(() => {
+                            if (getAuthToken() === session.access_token) syncUserSession(session.access_token, session.user);
+                        }, 0);
+                    }
                 } else if (event === 'SIGNED_OUT') {
                     if (!sessionStorage.getItem(SESSION_TOKEN_KEY) && !localStorage.getItem(SESSION_TOKEN_KEY)) {
                         clearAuthSession();
@@ -1562,7 +1586,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 // --- Attempt 1: Supabase User Login ---
-                const res = await fetch(`${API_BASE}/auth/login`, {
+                const res = await fetchWithTimeout(`${API_BASE}/auth/login`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ identifier, password })
@@ -1578,7 +1602,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
 
-                if (!res.ok) {
+                if (!res.ok && res.status !== 401) {
+                    throw new Error(data.detail || 'Sign-in unavailable. Please try again.');
+                }
+                if (res.status === 401) {
                     // --- Attempt 2: Legacy Admin Login Fallback ---
                     // The admin endpoint expects x-www-form-urlencoded with 'username' & 'password'
                     try {
@@ -1586,7 +1613,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         adminFormData.append('username', identifier);
                         adminFormData.append('password', password);
 
-                        const adminRes = await fetch(`${API_BASE}/admin/login`, {
+                        const adminRes = await fetchWithTimeout(`${API_BASE}/admin/login`, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                             body: adminFormData
@@ -1894,7 +1921,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!identifier) return;
 
             try {
-                const res = await fetch(`${API_BASE}/auth/forgot`, {
+                const res = await fetchWithTimeout(`${API_BASE}/auth/forgot`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ identifier })

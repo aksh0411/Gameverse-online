@@ -1,0 +1,5419 @@
+[
+  {
+    "id": 1,
+    "title": "Blasppy 2",
+    "sources": [
+      "https://steamdb.info/app/2114740/info/",
+      "https://support.team17.com/en/articles/316873-blasphemous-2-faqs",
+      "https://store.steampowered.com/app/2114740/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-4590",
+        "Intel Core 2 Duo E8400 or AMD Phenom II X2 550"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GTX 960 2GB",
+        "NVIDIA GeForce GT 520, 1 GB or AMD Radeon HD 7470, 1 GB or Intel HD Graphics 4400"
+      ],
+      "minimum_storage": [
+        "12 GB",
+        "4 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-6700",
+        "Intel Core i3-550 or AMD FX-4100"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "6 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "NVIDIA GeForce GT 710, 1 GB or AMD Radeon R7 240, 1 GB or Intel HD Graphics 530"
+      ],
+      "recommended_storage": [
+        "12 GB",
+        "4 GB"
+      ],
+      "game_engine": [
+        null,
+        "Unity"
+      ]
+    },
+    "add": {
+      "genres": [
+        "Action",
+        "Platformer",
+        "Metroidvania"
+      ],
+      "platforms": [
+        "PC",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X/S",
+        "Nintendo Switch"
+      ],
+      "modes": [
+        "Single Player"
+      ],
+      "story": [
+        "Branching"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "title": "Minecraft",
+    "sources": [
+      "https://www.minecraft.net/en-us/article/minecraft-java-edition-system-requirements"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64-bit (Java Edition)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-3210 / AMD A8-7600",
+        "Core i3-10100 / Ryzen 3 3100 / Snapdragon X"
+      ],
+      "minimum_gpu": [
+        "Intel HD Graphics 4000 / AMD Radeon R5",
+        "Vulkan 1.3, 2 GB, GTX 950 / RX 460 / Arc A310 / Intel i5-6400 iGPU / Snapdragon X"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "8 GB, iGPU 12 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-3210 / AMD A8-7600",
+        "Core i5-12400 / Ryzen 5 5600"
+      ],
+      "recommended_gpu": [
+        "Intel HD Graphics 4000 / AMD Radeon R5",
+        "RTX 2060 / RX 5600 XT / Arc A580, 6 GB"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "16 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 41,
+    "title": "Valorant",
+    "sources": [
+      "https://playvalorant.com/en-au/specs/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10",
+        "Windows 10 build 19041+ / 11 64-bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-4150",
+        "Intel i3-540 / AMD Athlon 200GE"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GT 730",
+        "Intel HD 4000 / Radeon R5 220"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-9400F",
+        "Intel i3-4150 / Ryzen 3 1200"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 1050 Ti",
+        "GeForce GT 730 / Radeon R7 240"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "4 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 42,
+    "title": "League of Legends",
+    "sources": [
+      "https://support.riotgames.com/en-us/league-of-legends/performance/minimum-and-recommended-system-requirements-league-of-legends/?pStoreID=massmutual%5C%5C%5C%5Cn"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7",
+        "Windows 10 build 19041+ / Windows 11 64-bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-3300",
+        "Core i3-530 / FX-4100 (SSE 4.2)"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GTX 560 SE",
+        "GeForce 400 series / Radeon HD 6570 / Intel HD 4600, 1 GB, DX11"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "2 GB"
+      ],
+      "minimum_storage": [
+        "22 GB",
+        "16 GB HDD"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-3570K",
+        "Core i5-8250 / Ryzen 3 1200 (SSE 4.2)"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 660",
+        "GeForce 560 / Radeon HD 6950 / Intel UHD 630, 2 GB, DX11"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "recommended_storage": [
+        "22 GB",
+        "16 GB SSD"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 43,
+    "title": "Dota 2",
+    "sources": [
+      "https://store.steampowered.com/app/570/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7",
+        "Windows 7 or newer"
+      ],
+      "minimum_cpu": [
+        "Intel Core 2 Duo E7400",
+        "Dual core from Intel or AMD at 2.8 GHz"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce 8600 GT",
+        "NVIDIA GeForce 8600/9600GT, ATI/AMD Radeon HD2600/3600"
+      ],
+      "minimum_storage": [
+        "15 GB",
+        "60 GB"
+      ],
+      "recommended_storage": [
+        "15 GB",
+        "60 GB"
+      ],
+      "price": [
+        null,
+        0
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 44,
+    "title": "Fortnite",
+    "sources": [
+      "https://www.epicgames.com/help/c-34254770/c-37371353/a16548002"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10",
+        "Windows 10 22H2 or Enterprise 21H2, 64-bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-3225",
+        "Core i3-3225 3.3 GHz"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GT 420",
+        "Intel HD 4000 / Radeon Vega 8"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "8 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-7300U",
+        "Core i5-7300U / Ryzen 3 3300U"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 960",
+        "GTX 960 / Radeon R9 280, 2 GB"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 51,
+    "title": "Far Cry 3",
+    "sources": [
+      "https://www.ubisoft.com/en-us/help/far-cry-3/article/system-requirements-for-far-cry-3/000076773"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i3-530 2.9 GHz / AMD Phenom II X2",
+        "Athlon 64 X2 6000+ / Core 2 Duo E6700"
+      ],
+      "minimum_gpu": [
+        "Nvidia GeForce GTX 8800 / AMD Radeon HD 2900",
+        "Radeon HD 2900 / GeForce 8800 (512 MB)"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-530 2.9 GHz / AMD Phenom II X2",
+        "Phenom II X2 3.1 GHz / Core i3-530"
+      ],
+      "recommended_gpu": [
+        "Nvidia GeForce GTX 8800 / AMD Radeon HD 2900",
+        "Radeon HD 5770 1 GB / GeForce 480 1.5 GB"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "8 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 52,
+    "title": "Far Cry 4",
+    "sources": [
+      "https://store.steampowered.com/app/298110/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 (64-bit)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-750 2.6 GHz / AMD Phenom II X4 955",
+        "2.6 GHz Intel Core i5-750 or 3.2 GHz AMD Phenom II X4 955"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "Nvidia GeForce GTX 680 / AMD Radeon R9 290X",
+        "NVIDIA GeForce GTX 460 or AMD Radeon HD5850 (1 GB VRAM)"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-750 2.6 GHz / AMD Phenom II X4 955",
+        "2.5 GHz Intel Core i5-2400S or 4.0 GHz AMD FX-8350 or better"
+      ],
+      "recommended_gpu": [
+        "Nvidia GeForce GTX 680 / AMD Radeon R9 290X",
+        "NVIDIA GeForce GTX 680 or AMD Radeon R9 290X or better (2 GB VRAM)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 53,
+    "title": "Far Cry 5",
+    "sources": [
+      "https://store.steampowered.com/app/552520/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 (64-bit versions only)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-4770 3.4 GHz / AMD Ryzen 5 1600",
+        "Intel Core i5-2400 @ 3.1 GHz or AMD FX-6300 @ 3.5 GHz or equivalent"
+      ],
+      "minimum_gpu": [
+        "Nvidia GeForce GTX 970 / AMD R9 290X 4GB",
+        "NVIDIA GeForce GTX 670 or AMD R9 270 (2GB VRAM with Shader Model 5.0 or better)"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-4770 3.4 GHz / AMD Ryzen 5 1600",
+        "Intel Core i7-4770 @ 3.4 GHz or AMD Ryzen 5 1600 @ 3.2 GHz or equivalent"
+      ],
+      "recommended_gpu": [
+        "Nvidia GeForce GTX 970 / AMD R9 290X 4GB",
+        "NVIDIA GeForce GTX 970 or AMD R9 290X (4GB VRAM with Shader Model 5.0 or better)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 54,
+    "title": "Far Cry 6",
+    "sources": [
+      "https://store.steampowered.com/app/2369390/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 (20H1 version or newer, 64-bit versions)"
+      ],
+      "minimum_cpu": [
+        "AMD Ryzen 5 3600X / Intel i7-7700",
+        "AMD Ryzen 3 1200 @ 3. GHz or Intel Core i5-4460 @ 3.1 GHz (AVX, AVX2 and SSE 4.2 support required)"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "Nvidia GeForce GTX 1080 / AMD RX Vega 64",
+        "AMD RX 460 (4 GB) or NVIDIA GeForce GTX 960 (4 GB)"
+      ],
+      "minimum_storage": [
+        "60 GB",
+        "170 GB"
+      ],
+      "recommended_cpu": [
+        "AMD Ryzen 5 3600X / Intel i7-7700",
+        "AMD Ryzen 5 3600X @ 3.8 GHz or Intel Core i7-7700 @ 3.6 GHz (AVX, AVX2 and SSE 4.2 support required)"
+      ],
+      "recommended_gpu": [
+        "Nvidia GeForce GTX 1080 / AMD RX Vega 64",
+        "AMD RX Vega 64 (8 GB) or NVIDIA GeForce GTX 1080 (8 GB)"
+      ],
+      "recommended_storage": [
+        "60 GB",
+        "170 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 55,
+    "title": "Far Cry Primal",
+    "sources": [
+      "https://store.steampowered.com/app/371660/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 (64-bit versions only)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-2600K / AMD FX-8350",
+        "Intel Core i3-550 | AMD Phenom II X4 955 or equivalent"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "Nvidia GeForce GTX 780 / AMD Radeon R9 280X",
+        "NVIDIA GeForce GTX 460 (1GB VRAM) | AMD Radeon HD 5770 (1GB VRAM) or equivalent"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-2600K / AMD FX-8350",
+        "Intel Core i7-2600K | AMD FX-8350 or equivalent"
+      ],
+      "recommended_gpu": [
+        "Nvidia GeForce GTX 780 / AMD Radeon R9 280X",
+        "NVIDIA GeForce GTX 780 | AMD Radeon R9 280X or equivalent"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 56,
+    "title": "The Elder Scrolls V: Skyrim Special Edition",
+    "sources": [
+      "https://store.steampowered.com/app/489830/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel i5-2400 / AMD FX-8320",
+        "Intel i5-750/AMD Phenom II X4-945"
+      ],
+      "minimum_gpu": [
+        "Nvidia GTX 780 3GB / AMD R9 290 4GB",
+        "NVIDIA GTX 470 1GB /AMD HD 7870 2GB"
+      ],
+      "recommended_cpu": [
+        "Intel i5-2400 / AMD FX-8320",
+        "Intel i5-2400/AMD FX-8320"
+      ],
+      "recommended_gpu": [
+        "Nvidia GTX 780 3GB / AMD R9 290 4GB",
+        "NVIDIA GTX 780 3GB /AMD R9 290 4GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 57,
+    "title": "Fallout 4",
+    "sources": [
+      "https://store.steampowered.com/app/377160/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i7 4790 3.6 GHz / AMD FX-9590 4.7 GHz",
+        "Intel Core i5-2300 2.8 GHz/AMD Phenom II X4 945 3.0 GHz or equivalent"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 780 3GB / AMD Radeon R9 290X 4GB",
+        "NVIDIA GTX 550 Ti 2GB/AMD Radeon HD 7870 2GB or equivalent"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7 4790 3.6 GHz / AMD FX-9590 4.7 GHz",
+        "Intel Core i7 4790 3.6 GHz/AMD FX-9590 4.7 GHz or equivalent"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 780 3GB / AMD Radeon R9 290X 4GB",
+        "NVIDIA GTX 780 3GB/AMD Radeon R9 290X 4GB or equivalent"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 58,
+    "title": "Fallout: New Vegas",
+    "sources": [
+      "https://store.steampowered.com/app/22380/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Dual Core 2.0 GHz",
+        "Dual Core 2.0GHz"
+      ],
+      "minimum_ram": [
+        "2 GB",
+        "2GB"
+      ],
+      "minimum_storage": [
+        "10 GB",
+        "10GB free space"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce 6 series / ATI 1300XT series",
+        "NVIDIA GeForce 6 series, ATI 1300XT series"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 59,
+    "title": "Starfield",
+    "sources": [
+      "https://store.steampowered.com/app/1716740/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 version 21H1 (10.0.19043)"
+      ],
+      "minimum_cpu": [
+        "AMD Ryzen 5 3600X / Intel Core i5-10600K",
+        "AMD Ryzen 5 2600X, Intel Core i7-6800K"
+      ],
+      "minimum_gpu": [
+        "AMD Radeon RX 6800 XT / NVIDIA GeForce RTX 2080",
+        "AMD Radeon RX 5700, NVIDIA GeForce 1070 Ti"
+      ],
+      "recommended_cpu": [
+        "AMD Ryzen 5 3600X / Intel Core i5-10600K",
+        "AMD Ryzen 5 3600X, Intel i5-10600K"
+      ],
+      "recommended_gpu": [
+        "AMD Radeon RX 6800 XT / NVIDIA GeForce RTX 2080",
+        "AMD Radeon RX 6800 XT, NVIDIA GeForce RTX 2080"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 60,
+    "title": "The Last of Us Part I",
+    "sources": [
+      "https://store.steampowered.com/app/1888930/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 (Version 1909 or Newer)"
+      ],
+      "minimum_cpu": [
+        "AMD Ryzen 5 3600X / Intel Core i7-8700",
+        "AMD Ryzen 5 1500X, Intel Core i7-4770K"
+      ],
+      "minimum_gpu": [
+        "AMD Radeon RX 6600 XT / NVIDIA GeForce RTX 2070 SUPER",
+        "RX 470 4 GB / RX 6500 XT 4 GB / GTX 970 4 GB / GTX 1050 Ti 4 GB"
+      ],
+      "recommended_cpu": [
+        "AMD Ryzen 5 3600X / Intel Core i7-8700",
+        "AMD Ryzen 5 3600X, Intel Core i7-8700"
+      ],
+      "recommended_gpu": [
+        "AMD Radeon RX 6600 XT / NVIDIA GeForce RTX 2070 SUPER",
+        "RX 5700 XT 8 GB / RX 6600 XT 8 GB / RTX 2070 SUPER 8 GB / RTX 3060 8 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 61,
+    "title": "The Last of Us Part II Remastered",
+    "sources": [
+      "https://www.playstation.com/en-us/games/the-last-of-us-part-ii-remastered/the-last-of-us-part-ii-remastered-pc/",
+      "https://store.steampowered.com/app/2531310/"
+    ],
+    "changes": {
+      "operating_system": [
+        "PlayStation 5 OS",
+        "Windows 10/11 64-bit (version 1909 or higher)"
+      ],
+      "minimum_cpu": [
+        "AMD Zen 2 8-core 3.5GHz",
+        "Intel Core i3-8100, AMD Ryzen 3 1300X"
+      ],
+      "minimum_gpu": [
+        "AMD RDNA 2 10.28 TFLOPs",
+        "NVIDIA GeForce GTX 1650, AMD Radeon RX 5500XT"
+      ],
+      "minimum_storage": [
+        "90 GB",
+        "150 GB"
+      ],
+      "recommended_cpu": [
+        "AMD Zen 2 8-core 3.5GHz",
+        "Intel Core i5-8600, AMD Ryzen 5 3600"
+      ],
+      "recommended_gpu": [
+        "AMD RDNA 2 10.28 TFLOPs",
+        "NVIDIA GeForce RTX 3060, AMD Radeon RX 5700"
+      ],
+      "recommended_storage": [
+        "90 GB",
+        "150 GB"
+      ]
+    },
+    "add": {
+      "platforms": [
+        "PC"
+      ]
+    }
+  },
+  {
+    "id": 62,
+    "title": "Uncharted: Legacy of Thieves Collection",
+    "sources": [
+      "https://store.steampowered.com/app/1659420/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel i7-4770 / AMD Ryzen 5 1500X",
+        "Intel i5-4430, AMD Ryzen 3 1200"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD RX 570 4GB",
+        "NVIDIA GTX 960 (4 GB), AMD R9 290X (4 GB)"
+      ],
+      "recommended_cpu": [
+        "Intel i7-4770 / AMD Ryzen 5 1500X",
+        "Intel i7-4770, AMD Ryzen 5 1500X"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD RX 570 4GB",
+        "NVIDIA GTX 1060 (6 GB), AMD RX 570 (4 GB)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 63,
+    "title": "Death Stranding Director's Cut",
+    "sources": [
+      "https://store.steampowered.com/app/1850570/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-3770 / AMD Ryzen 5 1600",
+        "Intel Core i5-3470 or AMD Ryzen 3 1200"
+      ],
+      "minimum_gpu": [
+        "GeForce GTX 1060 6 GB / AMD Radeon RX 590",
+        "GeForce GTX 1050 4 GB or AMD Radeon RX 560 4 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-3770 / AMD Ryzen 5 1600",
+        "Intel Core i7-3770 or AMD Ryzen 5 1600"
+      ],
+      "recommended_gpu": [
+        "GeForce GTX 1060 6 GB / AMD Radeon RX 590",
+        "GeForce GTX 1060 6 GB or AMD Radeon RX 590"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 64,
+    "title": "Alan Wake 2",
+    "sources": [
+      "https://www.epicgames.com/help/c-46305258/c-Trending_0/jakie-sa-minimalne-wymagania-sprzetowe-gry-alan-wake-2-a10483714"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10/11 64-bit"
+      ],
+      "minimum_cpu": [
+        "Ryzen 7 3700X / Intel Core i7-10700K",
+        "Intel Core i5-7600K or AMD equivalent"
+      ],
+      "minimum_gpu": [
+        "GeForce RTX 3070 / Radeon RX 6700 XT",
+        "GTX 1070 / RX 5600 XT"
+      ],
+      "minimum_storage": [
+        "90 GB",
+        "90 GB SSD"
+      ],
+      "recommended_cpu": [
+        "Ryzen 7 3700X / Intel Core i7-10700K",
+        "Ryzen 7 3700X or Intel equivalent"
+      ],
+      "recommended_gpu": [
+        "GeForce RTX 3070 / Radeon RX 6700 XT",
+        "RTX 3060 / RX 6600 XT"
+      ],
+      "recommended_storage": [
+        "90 GB",
+        "90 GB SSD"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 65,
+    "title": "Control",
+    "sources": [
+      "https://store.steampowered.com/app/870780/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-7600K / AMD Ryzen 5 1600X",
+        "Intel Core i5-4690 / AMD FX 4350"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "Nvidia GeForce GTX 1660 / AMD RX 580",
+        "NVIDIA GeForce GTX 780 / AMD Radeon R9 280X"
+      ],
+      "recommended_gpu": [
+        "Nvidia GeForce GTX 1660 / AMD RX 580",
+        "NVIDIA GeForce GTX 1660/1060 / AMD Radeon RX 580 AMD | For Ray Tracing: GeForce RTX 2060"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 66,
+    "title": "Mass Effect Legendary Edition",
+    "sources": [
+      "https://store.steampowered.com/app/1328670/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "64-bit Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-7700 / AMD Ryzen 7 3700X",
+        "Intel Core i5 3570 or AMD FX-8350"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1070 / Radeon Vega 56",
+        "GPU: NVIDIA GTX 760, AMD Radeon 7970 / R9280X GPU RAM: 2 GB Video Memory"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-7700 / AMD Ryzen 7 3700X",
+        "Intel Core i7-7700 or AMD Ryzen 7 3700X"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1070 / Radeon Vega 56",
+        "GPU: NVIDIA GTX 1070 / RTX 200, Radeon Vega 56, GPU RAM: 4 GB Video Memory"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 67,
+    "title": "Dragon's Dogma 2",
+    "sources": [
+      "https://store.steampowered.com/app/2054970/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 11 (64 bit)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-10700 / AMD Ryzen 5 3600X",
+        "Intel Core i5 8500 / AMD Ryzen 5 3500"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce RTX 2080 / AMD Radeon RX 6700",
+        "NVIDIA GeForce GTX 1660 / AMD Radeon RX 5500 XT with 8GB VRAM"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce RTX 2080 / AMD Radeon RX 6700",
+        "NVIDIA GeForce RTX 2070 Super / AMD Radeon RX 6600 XT"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 68,
+    "title": "Armored Core VI",
+    "sources": [
+      "https://en.bandainamcoent.eu/armored-core/news/let-the-last-cinders-burn-armored-core-vi-fires-of-rubicon-explodes-action",
+      "https://store.steampowered.com/app/1888160/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-7700 / AMD Ryzen 7 2700X",
+        "Intel Core i7-4790K | Intel Core i5-8400 or AMD Ryzen 7 1800X | AMD Ryzen 5 2600"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GTX 1060 6GB / AMD Radeon RX 590",
+        "NVIDIA GeForce GTX 1650, 4 GB or AMD Radeon RX 480, 4 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-7700 / AMD Ryzen 7 2700X",
+        "Intel Core i7-7700 | Intel Core i5-10400 or AMD Ryzen 7 2700X | AMD Ryzen 5 3600"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 1060 6GB / AMD Radeon RX 590",
+        "NVIDIA GeForce GTX 1060, 6GB or AMD Radeon RX 590, 8GB or Intel Arc A750, 8GB"
+      ]
+    },
+    "add": {
+      "genres": [
+        "Action",
+        "TPS"
+      ],
+      "platforms": [
+        "PC",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X/S"
+      ],
+      "modes": [
+        "Single Player",
+        "Multiplayer",
+        "PvP"
+      ],
+      "story": [
+        "Branching"
+      ]
+    }
+  },
+  {
+    "id": 69,
+    "title": "Star Wars Jedi: Fallen Order",
+    "sources": [
+      "https://store.steampowered.com/app/1172380/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel i7-6700K / AMD Ryzen 7 1700",
+        "AMD FX-6100/Intel i3-3220 or Equivalent"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "GTX 1070 / Radeon RX Vega 56",
+        "AMD Radeon HD 7750, NVIDIA GeForce GTX 650 or Equivalent"
+      ],
+      "recommended_cpu": [
+        "Intel i7-6700K / AMD Ryzen 7 1700",
+        "AMD Ryzen 7 1700/Intel i7-6700K or Equivalent"
+      ],
+      "recommended_gpu": [
+        "GTX 1070 / Radeon RX Vega 56",
+        "AMD RX Vega 56, Nvidia GTX 1070/GTX1660Ti or Equivalent"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 70,
+    "title": "Star Wars Jedi: Survivor",
+    "sources": [
+      "https://store.steampowered.com/app/1774580/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5 11600K / Ryzen 5 5600X",
+        "4 core / 8 threads | Intel Core i7-7700 | Ryzen 5 1400"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "RTX 2070 / RX 6700 XT",
+        "8GB VRAM | GTX 1070 | Radeon RX 580"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5 11600K / Ryzen 5 5600X",
+        "4 core / 8 threads | Intel Core i5 11600K | Ryzen 5 5600X"
+      ],
+      "recommended_gpu": [
+        "RTX 2070 / RX 6700 XT",
+        "8GB VRAM | RTX2070 | RX 6700 XT"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 71,
+    "title": "Assassin's Creed Odyssey",
+    "sources": [
+      "https://store.steampowered.com/app/812140/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 (64bit versions only)"
+      ],
+      "minimum_cpu": [
+        "AMD FX-8350 / Intel Core i7-3770",
+        "AMD FX 6300 @ 3.8 GHz, Ryzen 3 - 1200, Intel Core i5 2400 @ 3.1 GHz"
+      ],
+      "minimum_gpu": [
+        "AMD Radeon R9 290 / NVIDIA GeForce GTX 970 4GB",
+        "AMD Radeon R9 285, NVIDIA GeForce GTX 660 (2GB VRAM with Shader Model 5.0)"
+      ],
+      "minimum_storage": [
+        "46 GB",
+        "46+ GB"
+      ],
+      "recommended_cpu": [
+        "AMD FX-8350 / Intel Core i7-3770",
+        "AMD FX-8350 @ 4.0 GHz, Ryzen 5 - 1400, Intel Core i7-3770 @ 3.5 GHz or better"
+      ],
+      "recommended_gpu": [
+        "AMD Radeon R9 290 / NVIDIA GeForce GTX 970 4GB",
+        "AMD Radeon R9 290, NVIDIA GeForce GTX 970 (4GB VRAM with Shader Model 5.0) or better"
+      ],
+      "recommended_storage": [
+        "46 GB",
+        "46+ GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 72,
+    "title": "Assassin's Creed Valhalla",
+    "sources": [
+      "https://store.steampowered.com/app/2208920/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 (versions 64 bits uniquement)"
+      ],
+      "minimum_cpu": [
+        "AMD Ryzen 5 3600XT / Intel i7-8700K",
+        "AMD Ryzen 3 1200 3.1 GHz / Intel Core i5-4460 3.2 GHz"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "AMD RX 5700XT / NVIDIA GeForce GTX 1080 8GB",
+        "AMD R9 380 /NVIDIA GeForce GTX 960"
+      ],
+      "minimum_storage": [
+        "50 GB",
+        "160 GB"
+      ],
+      "recommended_cpu": [
+        "AMD Ryzen 5 3600XT / Intel i7-8700K",
+        "AMD Ryzen 5 1600 3.2 GHz / Intel Core i7-4790 3.6 GHz"
+      ],
+      "recommended_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "recommended_gpu": [
+        "AMD RX 5700XT / NVIDIA GeForce GTX 1080 8GB",
+        "AMD R9 380 /NVIDIA GeForce GTX 960"
+      ],
+      "recommended_storage": [
+        "50 GB",
+        "160 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 73,
+    "title": "Assassin's Creed milage",
+    "sources": [
+      "https://www.ubisoft.com/en-us/games/assassins-creed-mirage",
+      "https://apps.apple.com/us/app/assassins-creed-mirage/id6472704261",
+      "https://store.steampowered.com/app/3035570/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10/11"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-4790K / AMD Ryzen 5 1600",
+        "INTEL Core i7-4790K (INTEL Core i5-8400 for Intel ARC with Rebar) / Ryzen 5 1600"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 / AMD RX 570",
+        "Intel Arc A380 (6 GB) / NVIDIA GeForce GTX 1060 (6 GB) / AMD Radeon RX 570 (4 GB)"
+      ],
+      "minimum_storage": [
+        "100 GB",
+        "40 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-4790K / AMD Ryzen 5 1600",
+        "Intel Core i7-8700K / AMD Ryzen 5 3600"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 / AMD RX 570",
+        "Intel Arc A750 (8 GB) / NVIDIA GeForce GTX 1660 Ti (6 GB) / AMD Radeon RX 5600 XT (6 GB)"
+      ],
+      "recommended_storage": [
+        "100 GB",
+        "40 GB"
+      ]
+    },
+    "add": {
+      "genres": [
+        "Action",
+        "Adventure",
+        "Stealth",
+        "Open World"
+      ],
+      "platforms": [
+        "PC",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X/S",
+        "iOS"
+      ],
+      "modes": [
+        "Single Player"
+      ],
+      "story": [
+        "Linear"
+      ]
+    }
+  },
+  {
+    "id": 74,
+    "title": "Batman: Arkham Knight",
+    "sources": [
+      "https://store.steampowered.com/app/208650/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Win 7 SP1, Win 8.1 (64-bit Operating System Required)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-3770 3.4 GHz / AMD FX-8350 4.0 GHz",
+        "Intel Core i5-750, 2.67 GHz | AMD Phenom II X4 965, 3.4 GHz"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "6 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GTX 760 3GB",
+        "Graphics: NVIDIA GeForce GTX 660 (2 GB Memory Minimum) | AMD Radeon HD 7870 (2 GB Memory Minimum)"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-3770 3.4 GHz / AMD FX-8350 4.0 GHz",
+        "Intel Core i7-3770, 3.4 GHz | AMD FX-8350, 4.0 GHz"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 760 3GB",
+        "NVIDIA GeForce GTX 760 - 3 GB Memory Recommended | AMD Radeon HD 7950 - 3 GB Memory Recommended"
+      ],
+      "recommended_storage": [
+        "45 GB",
+        "55 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 75,
+    "title": "Batman: Arkham City",
+    "sources": [
+      "https://store.steampowered.com/app/200260/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Dual-Core 2.4 GHz",
+        "Intel Core 2 Duo 2.4 GHz or AMD Athlon X2 4800+"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "2GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce 8800 GTS / 512MB VRAM",
+        "ATI 3850HD 512 MB or NVIDIA GeForce 8800 GT 512MB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 76,
+    "title": "BioShock Infinite",
+    "sources": [
+      "https://store.steampowered.com/app/8870/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Quad Core Processor",
+        "Intel Core 2 DUO 2.4 GHz / AMD Athlon X2 2.7 GHz"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "2GB"
+      ],
+      "minimum_storage": [
+        "20 GB",
+        "20 GB free"
+      ],
+      "minimum_gpu": [
+        "ATI Radeon HD 6950 / NVIDIA GeForce GTX 560",
+        "DirectX10 Compatible ATI Radeon HD 3870 / NVIDIA 8800 GT / Intel HD 3000 Integrated Graphics"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "4GB"
+      ],
+      "recommended_storage": [
+        "20 GB",
+        "30 GB free"
+      ],
+      "recommended_gpu": [
+        "ATI Radeon HD 6950 / NVIDIA GeForce GTX 560",
+        "DirectX11 Compatible, AMD Radeon HD 6950 / NVIDIA GeForce GTX 560"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 77,
+    "title": "Dishonored 2",
+    "sources": [
+      "https://store.steampowered.com/app/403640/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i7-4770 / AMD FX-8350",
+        "Intel Core i5-2400/AMD FX-8320 or better"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD Radeon RX 480 8GB",
+        "NVIDIA GTX 660 2GB/AMD Radeon HD 7970 3GB or better"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-4770 / AMD FX-8350",
+        "Intel Core i7-4770/AMD FX-8350 or better"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD Radeon RX 480 8GB",
+        "NVIDIA GTX 1060 6GB/AMD Radeon RX 480 8GB or better"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 78,
+    "title": "Prey",
+    "sources": [
+      "https://store.steampowered.com/app/480490/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel i7-2600K / AMD FX-8350",
+        "Intel i5-2400, AMD FX-8320"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "GTX 970 4GB / AMD R9 290 4GB",
+        "GTX 660 2GB, AMD Radeon 7850 2GB"
+      ],
+      "recommended_cpu": [
+        "Intel i7-2600K / AMD FX-8350",
+        "Intel i7-2600K, AMD FX-8350"
+      ],
+      "recommended_gpu": [
+        "GTX 970 4GB / AMD R9 290 4GB",
+        "GTX 970 4GB, AMD R9 290 4GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 79,
+    "title": "Hitman World of Assassination",
+    "sources": [
+      "https://store.steampowered.com/app/1659040/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "OS 64-bit Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7 4790 4 GHz",
+        "Intel CPU Core i5-2500K 3.3GHz / AMD CPU Phenom II X4 940"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "AMD Radeon RX Vega 56 8GB / Nvidia GeForce GTX 1070",
+        "NVIDIA GeForce GTX 660 / Radeon HD 7870"
+      ],
+      "minimum_storage": [
+        "80 GB",
+        "60 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7 4790 4 GHz",
+        "Intel CPU Core i7 4790 4 GHz"
+      ],
+      "recommended_gpu": [
+        "AMD Radeon RX Vega 56 8GB / Nvidia GeForce GTX 1070",
+        "Nvidia GPU GeForce GTX 1070 / AMD GPU Radeon RX Vega 56 8GB"
+      ],
+      "recommended_storage": [
+        "80 GB",
+        "60 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 80,
+    "title": "Metal Gear Solid V: The Phantom Pain",
+    "sources": [
+      "https://store.steampowered.com/app/287700/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i7-4790 3.60GHz",
+        "Intel Core i5-4460 (3.40 GHz) or better; Quad-core or better"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GTX 760 2GB",
+        "NVIDIA GeForce GTX 650 (2GB) or better (DirectX 11 card Required)"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-4790 3.60GHz",
+        "Intel Core i7-4790 (3.60GHz) or better; Quad-core or better"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 760 2GB",
+        "NVIDIA GeForce GTX 760 (DirectX 11 graphic card required)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 81,
+    "title": "Halo Infinite",
+    "sources": [
+      "https://store.steampowered.com/app/1240440/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 RS5 x64"
+      ],
+      "minimum_cpu": [
+        "AMD Ryzen 7 3700X / Intel i7-9700k",
+        "AMD Ryzen 5 1600 or Intel i5-4440"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "Radeon RX 5700 XT / Nvidia RTX 2070",
+        "AMD RX 570 or Nvidia GTX 1050 Ti"
+      ],
+      "recommended_cpu": [
+        "AMD Ryzen 7 3700X / Intel i7-9700k",
+        "AMD Ryzen 7 3700X or Intel i7-9700k"
+      ],
+      "recommended_gpu": [
+        "Radeon RX 5700 XT / Nvidia RTX 2070",
+        "Radeon RX 5700 XT or Nvidia RTX 2070"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 82,
+    "title": "Call of Duty: Modern Warfare II",
+    "sources": [
+      "https://support.activision.com/content/atvi/support/web/en/modern-warfare-ii/articles/pc-system-requirements-for-modern-warfare-ii.html"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64-bit (latest update)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-6600K / AMD Ryzen 5 1400",
+        "Core i3-6100 / i5-2500K / Ryzen 3 1200"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GTX 1060 / AMD Radeon RX 580",
+        "GTX 960 / Radeon RX 470, 2 GB"
+      ],
+      "minimum_ram": [
+        "12 GB",
+        "8 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-6600K / AMD Ryzen 5 1400",
+        "Core i5-6600K / i7-4770 / Ryzen 5 1400"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 1060 / AMD Radeon RX 580",
+        "GTX 1060 / Radeon RX 580 / Intel Arc A770"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 83,
+    "title": "Call of Duty: Warzone",
+    "sources": [
+      "https://store.steampowered.com/app/1962663/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64 Bit (latest update)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-6600K / AMD Ryzen 5 1400",
+        "Intel Core i3-6100 / Core i5-2500K or AMD Ryzen 3 1200"
+      ],
+      "minimum_ram": [
+        "12 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GTX 1060 / AMD Radeon RX 580",
+        "NVIDIA GeForce GTX 960 or AMD Radeon RX 470 - DirectX 12.0 compatible system"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-6600K / AMD Ryzen 5 1400",
+        "Intel Core i5-6600K / Core i7-4770 or AMD Ryzen 5 1400"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 1060 / AMD Radeon RX 580",
+        "NVIDIA GeForce GTX 1060 or AMD Radeon RX 580 - DirectX 12.0 compatible system"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 84,
+    "title": "Battlefield 2042",
+    "sources": [
+      "https://store.steampowered.com/app/1517290/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "64-bit Windows 10"
+      ],
+      "minimum_cpu": [
+        "AMD Ryzen 7 2700X / Intel Core i7 4790",
+        "AMD Ryzen 5 1600, Core i5 6600K"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "AMD Radeon RX 6600 XT / Nvidia GeForce RTX 3060",
+        "AMD Radeon RX 560,Nvidia GeForce GTX 1050 Ti"
+      ],
+      "recommended_cpu": [
+        "AMD Ryzen 7 2700X / Intel Core i7 4790",
+        "AMD Ryzen 7 2700X, Intel Core i7 4790"
+      ],
+      "recommended_gpu": [
+        "AMD Radeon RX 6600 XT / Nvidia GeForce RTX 3060",
+        "AMD Radeon RX 6600 XT, Nvidia GeForce RTX 3060"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 85,
+    "title": "Titanfall 2",
+    "sources": [
+      "https://store.steampowered.com/app/1237970/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Win 7/8/8.1/10 64bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-6600 or equivalent",
+        "Intel Core i3-6300t or equivalent [4 or more hardware threads]"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GTX 1060 6GB / AMD Radeon RX 480 8GB",
+        "NVIDIA Geforce GTX 660 2GB or AMD Radeon HD 7850 2GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 1060 6GB / AMD Radeon RX 480 8GB",
+        "NVIDIA Geforce GTX 1060 6GB or AMD Radeon RX 480 8GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 86,
+    "title": "Forza Horizon 5",
+    "sources": [
+      "https://store.steampowered.com/app/1551360/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 version 18362.0 or higher"
+      ],
+      "minimum_cpu": [
+        "Intel i5-8400 / AMD Ryzen 5 1500X",
+        "Intel i5-4460 or AMD Ryzen 3 1200"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVidia GTX 1070 / AMD RX 590",
+        "NVidia GTX 970, AMD RX 470, OR Intel Arc A380"
+      ],
+      "recommended_cpu": [
+        "Intel i5-8400 / AMD Ryzen 5 1500X",
+        "Intel i5-8400 or AMD Ryzen 5 1500X"
+      ],
+      "recommended_gpu": [
+        "NVidia GTX 1070 / AMD RX 590",
+        "NVidia GTX 1070, AMD RX 590, OR Intel Arc A750"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 87,
+    "title": "Need for Speed Unbound",
+    "sources": [
+      "https://store.steampowered.com/app/1846380/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Ryzen 5 3600 / Core i7-8700",
+        "Ryzen 5 2600, Core i5-8600"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "Radeon RX 5700 / GeForce RTX 2070",
+        "RX 570, GTX 1050 Ti"
+      ],
+      "recommended_cpu": [
+        "Ryzen 5 3600 / Core i7-8700",
+        "Ryzen 5 3600, Core i7-8700"
+      ],
+      "recommended_gpu": [
+        "Radeon RX 5700 / GeForce RTX 2070",
+        "Radeon RX5700 (8GB), GeForce RTX 2070 (8GB)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 88,
+    "title": "Sea of Thieves",
+    "sources": [
+      "https://store.steampowered.com/app/1172620/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 version 18362.0 or higher"
+      ],
+      "minimum_cpu": [
+        "Intel i5 4690 3.5GHz / AMD FX-8150 3.6GHz",
+        "Intel i3 4170 @ 3.7 GHz or AMD FX-6300 @ 3.5 GHz"
+      ],
+      "minimum_gpu": [
+        "Nvidia GeForce GTX 770 / AMD Radeon R9 380x",
+        "Nvidia GeForce GTX 660 or AMD Radeon R9 270"
+      ],
+      "minimum_storage": [
+        "50 GB",
+        "100 GB"
+      ],
+      "recommended_cpu": [
+        "Intel i5 4690 3.5GHz / AMD FX-8150 3.6GHz",
+        "Intel i7 4790 @4Ghz - AMD Ryzen 5 1600 @3.6Ghz"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "Nvidia GeForce GTX 770 / AMD Radeon R9 380x",
+        "Nvidia Geforce GTX 1080ti - AMD Radeon Rx Vega 64 - Intel A750"
+      ],
+      "recommended_storage": [
+        "50 GB",
+        "100 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 89,
+    "title": "Palworld",
+    "sources": [
+      "https://store.steampowered.com/app/1623730/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 (64-Bit)"
+      ],
+      "minimum_cpu": [
+        "i9-9900K 3.6GHz 8 Core",
+        "Intel Core i5-9400F"
+      ],
+      "minimum_ram": [
+        "32 GB",
+        "16 GB"
+      ],
+      "minimum_gpu": [
+        "GeForce RTX 2070",
+        "GeForce GTX 1660"
+      ],
+      "recommended_cpu": [
+        "i9-9900K 3.6GHz 8 Core",
+        "Intel Core i5-12400 / AMD Ryzen 5 5600X"
+      ],
+      "recommended_gpu": [
+        "GeForce RTX 2070",
+        "GeForce RTX 3060 Ti / Radeon RX 6700 XT"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 90,
+    "title": "Lethal Company",
+    "sources": [
+      "https://store.steampowered.com/app/1966720/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-7400 3.00GHz",
+        "Intel Core i5-7400 3 GHz"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GTX 1050",
+        "GeForce GTX 1050, Shader Model 5"
+      ],
+      "minimum_storage": [
+        "1 GB",
+        "4 GB"
+      ],
+      "recommended_storage": [
+        "1 GB",
+        "4 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 91,
+    "title": "Deep Rock Galactic",
+    "sources": [
+      "https://store.steampowered.com/app/548430/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel i5 3rd Gen",
+        "Intel i5, 3rd gen (or equivalent)"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "6 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GTX 970 / AMD Radeon R9 290",
+        "NVIDIA GeForce GTX 660 or AMD Radeon HD 7870"
+      ],
+      "recommended_cpu": [
+        "Intel i5 3rd Gen",
+        "Intel i5, 7th gen (or equivalent)"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 970 / AMD Radeon R9 290",
+        "NVIDIA 970 / AMD Radeon 290"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 92,
+    "title": "Slay the Spire",
+    "sources": [
+      "https://store.steampowered.com/app/646570/"
+    ],
+    "changes": {
+      "minimum_gpu": [
+        "1GB VRAM / OpenGL 3.0+ support",
+        "1Gb Video Memory, capable of OpenGL 3.0+ support (2.1 with ARB extensions acceptable)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 93,
+    "title": "Balatro",
+    "sources": [
+      "https://store.steampowered.com/app/2379780/"
+    ],
+    "changes": {
+      "minimum_gpu": [
+        "OpenGL 2.1 compatible",
+        "OpenGL 2.1 compatible graphics card, integrated graphics"
+      ],
+      "minimum_storage": [
+        "200 MB",
+        "150 MB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 94,
+    "title": "Hades II",
+    "sources": [
+      "https://store.steampowered.com/app/1145350/"
+    ],
+    "changes": {
+      "minimum_gpu": [
+        "GeForce GTX 950 / Radeon HD 7870",
+        "GeForce GTX 950, Radeon R7 360, or Intel HD Graphics 630"
+      ],
+      "minimum_storage": [
+        "10 GB",
+        "11 GB"
+      ],
+      "recommended_cpu": [
+        "Dual Core 2.4 GHz",
+        "Quad Core 2.4ghz"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "GeForce GTX 950 / Radeon HD 7870",
+        "GeForce RTX 2060, Radeon RX 5600 XT, or Intel Arc A580"
+      ],
+      "recommended_storage": [
+        "10 GB",
+        "11 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 95,
+    "title": "Nine Sols",
+    "sources": [
+      "https://store.steampowered.com/app/1809540/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64bit"
+      ],
+      "minimum_cpu": [
+        "AMD FX-4350 / Intel Core i3-4160",
+        "AMD Athlon X4 | Intel Core i5 4460"
+      ],
+      "minimum_gpu": [
+        "GeForce GTX 950 / Radeon HD 7950",
+        "Nvidia GTX 950 | AMD R7 370"
+      ],
+      "recommended_cpu": [
+        "AMD FX-4350 / Intel Core i3-4160",
+        "AMD Ryzen 3 | Intel i5 Skylake"
+      ],
+      "recommended_gpu": [
+        "GeForce GTX 950 / Radeon HD 7950",
+        "Nvidia GTX 970 | AMD RX 570"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 96,
+    "title": "Dave the Diver",
+    "sources": [
+      "https://store.steampowered.com/app/1868140/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64 bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-540",
+        "Intel Core i3 Dual Core"
+      ],
+      "minimum_gpu": [
+        "NVIDIA Geforce GTS 450",
+        "NVIDIA Geforce GTS 450 / AMD Radeon HD 5570"
+      ],
+      "minimum_storage": [
+        "5 GB",
+        "10 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-540",
+        "Intel Core i5 (Hexa Core) / i7 (Quad Core)"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA Geforce GTS 450",
+        "NVIDIA GTX 1060 3GB / AMD RX 480"
+      ],
+      "recommended_storage": [
+        "5 GB",
+        "10 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 97,
+    "title": "Cuphead",
+    "sources": [
+      "https://store.steampowered.com/app/268910/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core2 Duo E8400 3.0GHz",
+        "Intel Core2 Duo E8400, 3.0GHz or AMD Athlon 64 X2 6000+, 3.0GHz or higher"
+      ],
+      "minimum_gpu": [
+        "Geforce 9600 GT / AMD HD 3870 512MB",
+        "Geforce 9600 GT or AMD HD 3870 512MB or higher"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 98,
+    "title": "It Takes Two",
+    "sources": [
+      "https://store.steampowered.com/app/1426210/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-3570K / AMD FX-6100",
+        "Intel Core i3-2100T or AMD FX 6100"
+      ],
+      "minimum_gpu": [
+        "Nvidia GeForce GTX 660 / AMD Radeon R7 260x",
+        "Nvidia GeForce GTX 660 or AMD R7 260x"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-3570K / AMD FX-6100",
+        "Intel Core i5 3570K or AMD Ryzen 3 1300x"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "Nvidia GeForce GTX 660 / AMD Radeon R7 260x",
+        "Nvidia GeForce GTX 980 or AMD R9 290X"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 99,
+    "title": "Outer Wilds test",
+    "sources": [
+      "https://annapurnainteractive.com/games/outer-wilds",
+      "https://store.steampowered.com/app/753640/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-2300 / AMD FX-4350",
+        "Intel Core i5-2300 | AMD FX-4350"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 660 / AMD Radeon HD 7950",
+        "Nvidia GeForce GTX 660, 2 GB | AMD Radeon HD 7870, 2 GB"
+      ],
+      "minimum_storage": [
+        "13 GB",
+        "8 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-2300 / AMD FX-4350",
+        "Intel Core i5-8400 | AMD Ryzen 5 2600X"
+      ],
+      "recommended_ram": [
+        "6 GB",
+        "8 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 660 / AMD Radeon HD 7950",
+        "Nvidia GeForce GTX 1060 | AMD Radeon RX 580"
+      ],
+      "recommended_storage": [
+        "13 GB",
+        "8 GB"
+      ]
+    },
+    "add": {
+      "genres": [
+        "Adventure",
+        "Puzzle",
+        "Open World"
+      ],
+      "platforms": [
+        "PC",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X/S",
+        "Nintendo Switch"
+      ],
+      "modes": [
+        "Single Player"
+      ],
+      "story": [
+        "Open Ended"
+      ]
+    }
+  },
+  {
+    "id": 100,
+    "title": "Disco Elysium - The Final Cut",
+    "sources": [
+      "https://www.gematsu.com/games/disco-elysium-the-final-cut",
+      "https://store.steampowered.com/app/632470/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-4670K / AMD FX-8350",
+        "Intel Core 2 Duo"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "2 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce GTX 1060 / AMD Radeon RX 580",
+        "DirectX 11 compatible video card (integrated or dedicated with min 512MB memory)"
+      ],
+      "minimum_storage": [
+        "22 GB",
+        "20 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4670K / AMD FX-8350",
+        "Intel Core i7 or AMD 1800 equivalent"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce GTX 1060 / AMD Radeon RX 580",
+        "NVIDIA Geforce 1060 or equivalent"
+      ],
+      "recommended_storage": [
+        "22 GB",
+        "20 GB"
+      ],
+      "price": [
+        98.99,
+        39.99
+      ]
+    },
+    "add": {
+      "genres": [
+        "RPG",
+        "Narrative"
+      ],
+      "platforms": [
+        "PC",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X/S",
+        "Nintendo Switch"
+      ],
+      "modes": [
+        "Single Player"
+      ],
+      "story": [
+        "Branching"
+      ]
+    }
+  },
+  {
+    "id": 101,
+    "title": "Hogwarts Legacy",
+    "sources": [
+      "https://store.steampowered.com/app/990080/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "64-bit Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 2600",
+        "Intel Core i5-6600 (3.3Ghz) or AMD Ryzen 5 1400 (3.2Ghz)"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1660 Ti 6GB / AMD RX 5600 XT 6GB",
+        "NVIDIA GeForce GTX 960 4GB or AMD Radeon RX 470 4GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 2600",
+        "Intel Core i7-8700 (3.2Ghz) or AMD Ryzen 5 3600 (3.6 Ghz)"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1660 Ti 6GB / AMD RX 5600 XT 6GB",
+        "NVIDIA GeForce 1080 Ti or AMD Radeon RX 5700 XT or INTEL Arc A770"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 102,
+    "title": "Kingdom Come: Deliverance II",
+    "sources": [
+      "https://store.steampowered.com/app/1771300/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64-bit (or newer)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 2600X",
+        "Intel Core i5-8400, AMD Ryzen 5 2600"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1070 8GB / AMD RX 5700 8GB",
+        "NVIDIA GeForce GTX 1060 (6GB), AMD Radeon RX 580"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 2600X",
+        "Intel Core i7-13700K, AMD Ryzen 7 7800X3D"
+      ],
+      "recommended_ram": [
+        "16 GB",
+        "32 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1070 8GB / AMD RX 5700 8GB",
+        "NVIDIA GeForce RTX 4070, AMD Radeon RX 7800 XT"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 103,
+    "title": "Kingdom Come: Deliverance",
+    "sources": [
+      "https://store.steampowered.com/app/379430/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-2500K / AMD Phenom II X4 940",
+        "Intel CPU Core i5-2500K 3.3GHz, AMD CPU Phenom II X4 940"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon R9 280X",
+        "Nvidia GPU GeForce GTX 660, AMD GPU Radeon HD 7870"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-2500K / AMD Phenom II X4 940",
+        "Intel CPU Core i7 3770 3,4 GHz, AMD CPU AMD FX-8350 4 GHz"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon R9 280X",
+        "Nvidia GPU GeForce GTX 1060, AMD GPU Radeon RX 580"
+      ],
+      "recommended_storage": [
+        "70 GB",
+        "90 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 104,
+    "title": "Assassin's Creed Shadows",
+    "sources": [
+      "https://store.steampowered.com/app/3159330/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10/11"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-4790K / AMD Ryzen 5 5600X",
+        "INTEL Core TM i7 8700K AMD RYZEN 5 3600"
+      ],
+      "minimum_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 6600 XT",
+        "NVIDIA GEFORCE GTX 1650 4GB / AMD RX-5500 XT 8GB / INTEL ARC TM A380 6GB (REBAR ON)\""
+      ],
+      "minimum_storage": [
+        "100 GB",
+        "115 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-4790K / AMD Ryzen 5 5600X",
+        "Intel Core i5 11600k/AMD Ryzen 5 5600x"
+      ],
+      "recommended_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 6600 XT",
+        "Nvidia GeForce RTX 3060Ti 8GB/AMD Radeon RX 6700 XT 12GB/Intel Arc B580 12GB (REBAR ON)"
+      ],
+      "recommended_storage": [
+        "100 GB",
+        "115 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 105,
+    "title": "Star Wars Outlaws",
+    "sources": [
+      "https://store.steampowered.com/app/2842040/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10, Windows 11 (64-bit versions)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-6950X / AMD Ryzen 5 1500X",
+        "AMD Ryzen 5 3600 @ 3.6 GHz, Intel Core i7-8700K @ 3.70 GHz, or better"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1660 / AMD RX 5600 XT",
+        "NVIDIA GeForce GTX 1660 (6 GB), AMD RX 5600XT (6 GB), Intel Arc A750 (8 GB, with ReBAR on) or better"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-6950X / AMD Ryzen 5 1500X",
+        "AMD Ryzen 5 5600X @ 3.7 GHz, Intel Core i5-10400 @ 2.9 GHz, or better"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1660 / AMD RX 5600 XT",
+        "NVIDIA GeForce RTX 3060 Ti (8 GB), AMD Radeon RX 6700 XT (12 GB) or better"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 106,
+    "title": "Marvel's Guardians of the Galaxy",
+    "sources": [
+      "https://store.steampowered.com/app/1088850/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64 bit Build 1903"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-4460 / AMD Ryzen 5 1600",
+        "AMD Ryzen 5 1400 / Intel Core i5-4460"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD RX 570 8GB",
+        "NVIDIA GeForce GTX 1060 6GB / AMD Radeon RX 570"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4460 / AMD Ryzen 5 1600",
+        "AMD Ryzen 5 1600 / Intel Core i7-4790"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD RX 570 8GB",
+        "NVIDIA GeForce GTX 1660 Super / AMD Radeon RX 590"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 107,
+    "title": "Watch Dogs 2",
+    "sources": [
+      "https://store.steampowered.com/app/447040/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 SP1 64-bit",
+        "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-2400S / AMD FX 6120",
+        "Intel Core i5 2400s @ 2.5 GHz, AMD FX 6120 @ 3.5 GHz or better"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 660 2GB / AMD Radeon HD 7870",
+        "NVIDIA GeForce GTX 660 with 2 GB VRAM or AMD Radeon HD 7870, with 2 GB VRAM or better"
+      ],
+      "minimum_storage": [
+        "50 GB",
+        "27 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-2400S / AMD FX 6120",
+        "Intel Core i5 3470 @ 3.2 GHz, AMD FX 8120 @ 3.9 GHz"
+      ],
+      "recommended_ram": [
+        "6 GB",
+        "8 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 660 2GB / AMD Radeon HD 7870",
+        "NVIDIA GeForce GTX 780 | AMD Radeon R9 290, with 3GB VRAM or better"
+      ],
+      "recommended_storage": [
+        "50 GB",
+        "27 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 108,
+    "title": "L.A. Noire",
+    "sources": [
+      "https://store.steampowered.com/app/110800/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "Windows 10 64-Bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core 2 Duo 2.2GHz / AMD Athlon 64 X2 2.4GHz",
+        "Intel dual-core 2.2 GHz / AMD dual-core 2.4 GHz"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "2 GB"
+      ],
+      "minimum_storage": [
+        "30 GB",
+        "16 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 560 / AMD Radeon 6950",
+        "GeForce 8600 GT 512 MB / Radeon HD 3000 512 MB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 109,
+    "title": "Days Gone",
+    "sources": [
+      "https://store.steampowered.com/app/1259420/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64-bits"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-2500K / AMD FX 6300",
+        "Intel Core i5-2500K@3.3GHz or AMD FX 6300@3.5GHz"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 780 / AMD Radeon R9 290",
+        "Nvidia GeForce GTX 780 (3 GB) or AMD Radeon R9 290 (4 GB)"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-2500K / AMD FX 6300",
+        "Intel Core i7-4770K@3.5GHz or Ryzen 5 1500X@3.5GHz"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 780 / AMD Radeon R9 290",
+        "Nvidia GeForce GTX 1060 (6 GB) or AMD Radeon RX 580 (8 GB)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 110,
+    "title": "Atomic Heart",
+    "sources": [
+      "https://store.steampowered.com/app/668580/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 (20H1 version or newer, 64-bit versions)"
+      ],
+      "minimum_cpu": [
+        "AMD Ryzen 5 1600 / Intel Core i5-6500",
+        "AMD Ryzen 3 1200 or Intel Core i5-2500"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD RX 580 8GB",
+        "4 GB VRAM, AMD Radeon R9 380 or NVIDIA GeForce GTX 960"
+      ],
+      "recommended_cpu": [
+        "AMD Ryzen 5 1600 / Intel Core i5-6500",
+        "AMD Ryzen 5 2600X or Intel Core i7-7700K"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD RX 580 8GB",
+        "8 GB VRAM, AMD RX 6700 XT or NVIDIA GeForce RTX 2070"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 111,
+    "title": "The Outer Worlds",
+    "sources": [
+      "https://store.steampowered.com/app/578650/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "Windows 7 (SP1) 64bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-3225 / AMD Phenom II X6 1100T",
+        "Intel Core i3-3225 or AMD Phenom II X6 1100T"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 650 Ti / AMD Radeon HD 7850",
+        "Nvidia GTX 650 Ti or AMD HD 7850"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-3225 / AMD Phenom II X6 1100T",
+        "Intel Core i7-7700K or Ryzen 5 1600"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "8 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 650 Ti / AMD Radeon HD 7850",
+        "GeForce GTX 1060 6GB or Radeon RX 470"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 112,
+    "title": "Avowed",
+    "sources": [
+      "https://store.steampowered.com/app/2457220/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10/11 with updates"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-7640 / AMD Ryzen 5 2600",
+        "AMD Ryzen 5 2600 / Intel i5-8400"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1070 / AMD RX 5700",
+        "AMD RX 5700 / Nvidia GTX 1070 / Intel Arc A580"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-7640 / AMD Ryzen 5 2600",
+        "AMD Ryzen 5 5600X / Intel i7-10700K"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1070 / AMD RX 5700",
+        "Graphics: AMD RX 6800 XT / Nvidia RTX 3080"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 113,
+    "title": "Star Wars: Knights of the Old Republic",
+    "sources": [
+      "https://store.steampowered.com/app/32370/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Pentium 4 3GHz / AMD Athlon 64 3200+",
+        "Intel Pentium 3 1Ghz or AMD Athlon 1GHz"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "256 MB"
+      ],
+      "minimum_gpu": [
+        "DirectX 9.0c compatible 64MB VRAM",
+        "32 MB with Hardware T&L"
+      ],
+      "minimum_storage": [
+        "5 GB",
+        "3.5 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 114,
+    "title": "Grand Theft Auto IV",
+    "sources": [
+      "https://store.steampowered.com/app/12210/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows Vista SP1 64-bit",
+        "Windows 10 (64-bit)"
+      ],
+      "minimum_cpu": [
+        "Intel Core 2 Quad 2.4GHz / AMD Phenom X3 2.1GHz",
+        "Intel Core 2 Duo 1.8GHz, AMD Athlon X2 64 2.4GHz"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "1.5GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA 7900 / AMD Radeon X1900",
+        "256MB Nvidia 7900 / 256MB ATI X1900"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 115,
+    "title": "Grand Theft Auto: San Andreas",
+    "sources": [
+      "https://support.rockstargames.com/articles/5Tp0lg9AU5dQZO3M9Tp9vr/grand-theft-auto-san-andreas-pc-system-requirements"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-3470 / AMD FX-8350",
+        "1 GHz Intel Pentium / AMD Athlon"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 660 / AMD Radeon HD 7870",
+        "64 MB DirectX 9, GeForce 3 or better"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "256 MB"
+      ],
+      "minimum_storage": [
+        "45 GB",
+        "4.7 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-3470 / AMD FX-8350",
+        "Pentium 4 / AMD Athlon XP"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 660 / AMD Radeon HD 7870",
+        "128 MB GeForce 6 or better"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "384 MB"
+      ],
+      "recommended_storage": [
+        "45 GB",
+        "4.7 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 116,
+    "title": "Red Dead Redemption",
+    "sources": [
+      "https://store.steampowered.com/app/2668510/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64-Bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-4670 / AMD FX 6300",
+        "Intel Core i5-4670 / AMD FX-9590"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon RX 470",
+        "NVIDIA GeForce GTX 960 / AMD Radeon R7 360"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4670 / AMD FX 6300",
+        "Intel Core i5-8500 / AMD Ryzen 5 3500X"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon RX 470",
+        "NVIDIA RTX 2070 / AMD RX 5700 XT"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 117,
+    "title": "Clair Obscur: Expedition 33",
+    "sources": [
+      "https://store.steampowered.com/app/1903340/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-9700K / AMD Ryzen 5 5500",
+        "Intel Core i7-8700K / AMD Ryzen 5 1600X"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 5600 XT",
+        "NVIDIA GeForce GTX 1060 6 GB / AMD Radeon RX 5600 XT 6 GB / Intel Arc A380 6 GB"
+      ],
+      "minimum_storage": [
+        "30 GB",
+        "55 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-9700K / AMD Ryzen 5 5500",
+        "Intel Core i7-12700K / AMD Ryzen 7 5800X"
+      ],
+      "recommended_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 5600 XT",
+        "NVIDIA GeForce RTX 3060 Ti 8 GB / AMD Radeon RX 6800 XT 16 GB"
+      ],
+      "recommended_storage": [
+        "30 GB",
+        "55 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 118,
+    "title": "Metaphor: ReFantazio",
+    "sources": [
+      "https://store.steampowered.com/app/2679460/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-3470 / AMD FX-6300",
+        "Intel Core i5-3470 or AMD FX-6300"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "6 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 750 Ti / AMD Radeon RX 560",
+        "NVIDIA GeForce GTX 750 Ti, 4GB or AMD Radeon R7 360, 4GB or Intel Arc A310, 4GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-3470 / AMD FX-6300",
+        "Intel Core i5-7600 or Ryzen 5 2600"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 750 Ti / AMD Radeon RX 560",
+        "NVIDIA GeForce GTX 970, 4GB or AMD Radeon RX 480, 4GB or Intel Arc A380, 6GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 119,
+    "title": "Persona 3 Reload",
+    "sources": [
+      "https://store.steampowered.com/app/2161700/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 3600",
+        "Intel Core i5-2300, AMD FX-4350"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1650 / AMD RX 5600 XT",
+        "NVIDIA GeForce GTX 650 Ti, 2 GB; AMD Radeon HD 7850, 2 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 3600",
+        "Intel Core i7-4790, AMD Ryzen 5 1400"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1650 / AMD RX 5600 XT",
+        "NVIDIA GeForce GTX 1650, 4 GB, AMD Radeon R9 290X, 4 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 120,
+    "title": "Persona 4 Golden",
+    "sources": [
+      "https://store.steampowered.com/app/1113000/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 8.1 64-bit",
+        "Windows 8.1"
+      ],
+      "minimum_cpu": [
+        "Intel Core 2 Quad Q6600 / AMD Phenom X4 9850",
+        "Intel Core 2 Duo E8400 | AMD Phenom II X2 550"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "2 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTS 450 / AMD Radeon HD 5770",
+        "Nvidia GeForce GTS 450 | AMD Radeon HD 5770"
+      ],
+      "recommended_cpu": [
+        "Intel Core 2 Quad Q6600 / AMD Phenom X4 9850",
+        "Intel Core i5-650 | AMD Phenom X4 940"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTS 450 / AMD Radeon HD 5770",
+        "Nvidia GeForce GTX 460 | AMD Radeon HD 6870"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 121,
+    "title": "Final Fantasy VII Rebirth",
+    "sources": [
+      "https://store.steampowered.com/app/2909400/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "AMD Ryzen 5 1400 / Intel Core i5-8400",
+        "AMD Ryzen 5 1400 / Intel Core i3-8100"
+      ],
+      "minimum_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 5700",
+        "RX 6600 or higher / Intel Arc A580 / RTX 2060 or higher (RTX required for NVIDIA)"
+      ],
+      "recommended_cpu": [
+        "AMD Ryzen 5 1400 / Intel Core i5-8400",
+        "AMD Ryzen 5 5600 or Ryzen 7 3700X / Intel Core i7-8700 or Core i5-10400"
+      ],
+      "recommended_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 5700",
+        "AMD Radeon RX 6700 XT / NVIDIA GeForce RTX 2070"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 122,
+    "title": "Final Fantasy XV",
+    "sources": [
+      "https://store.steampowered.com/app/637650/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-2500 / AMD FX-6100",
+        "Intel Core i5-2500（3.3GHz and above）/ AMD FX-6100 （3.3GHz and above）"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 760 / AMD Radeon R9 280X",
+        "NVIDIA GeForce GTX 760 / NVIDIA GeForce GTX 1050 / AMD Radeon R9 280"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-2500 / AMD FX-6100",
+        "Intel Core i7-3770（3.4GHz and above）/ AMD FX-8350（4.0 GHz and above）"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 760 / AMD Radeon R9 280X",
+        "NVIDIA GeForce GTX 1060 6 GB VRAM / Radeon RX 480"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 123,
+    "title": "Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition",
+    "sources": [
+      "https://store.steampowered.com/app/1295510/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-6600 / AMD Ryzen 3 1300X",
+        "AMD Ryzen 3 1200 / Intel Core i3-3330"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 580",
+        "Radeon R7 260X / GeForce GTX 750, 1 GB VRAM, Shader Model 5.0+"
+      ],
+      "minimum_storage": [
+        "80 GB",
+        "40 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-6600 / AMD Ryzen 3 1300X",
+        "AMD Ryzen 3 1200 / Intel Core i5-6500"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 580",
+        "AMD Radeon R7 370 / NVIDIA GeForce GTX 960 / 2 GB VRAM"
+      ],
+      "recommended_storage": [
+        "80 GB",
+        "40 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 124,
+    "title": "NieR: Automata",
+    "sources": [
+      "https://store.steampowered.com/app/524220/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i3-2100 / AMD A8-6500",
+        "Intel Core i3 2100 or AMD A8-6500"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 770 / AMD Radeon R9 270X",
+        "NVIDIA GeForce GTX 770 VRAM 2GB or AMD Radeon R9 270X VRAM 2GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-2100 / AMD A8-6500",
+        "Intel Core i5 4670 or AMD A10-7850K"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 770 / AMD Radeon R9 270X",
+        "NVIDIA GeForce GTX 980 VRAM 4GB or AMD Radeon R9 380X VRAM 4GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 125,
+    "title": "Yakuza 0",
+    "sources": [
+      "https://store.steampowered.com/app/638970/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-3470 / AMD FX-6300",
+        "Intel Core i5-3470 | AMD FX-6300"
+      ],
+      "minimum_ram": [
+        "6 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 560 / AMD Radeon HD 6870",
+        "Nvidia GeForce GTX 560 | AMD Radeon HD 6870"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-3470 / AMD FX-6300",
+        "Intel Core i7-6700, 3.4 GHz / AMD Ryzen 7 1700, 3.7 GHz"
+      ],
+      "recommended_ram": [
+        "6 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 560 / AMD Radeon HD 6870",
+        "GeForce GTX 1070, 8 GB / Radeon RX Vega 56, 8GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 126,
+    "title": "Like a Dragon: Infinite Wealth",
+    "sources": [
+      "https://store.steampowered.com/app/2072450/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 1903 (OS Build 18362)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-3470 / AMD FX-6300",
+        "Intel Core i5-3470, 3.2 GHz or AMD Ryzen 3 1200, 3.1 GHz"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1650 / AMD Radeon RX 5500 XT",
+        "NVIDIA GeForce GTX 960, 4 GB or AMD Radeon RX 460, 4 GB or Intel Arc A380, 6 GB"
+      ],
+      "minimum_storage": [
+        "60 GB",
+        "82 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-3470 / AMD FX-6300",
+        "Intel Core i7-4790, 3.6 GHz or AMD Ryzen 5 1600, 3.2 GHz"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1650 / AMD Radeon RX 5500 XT",
+        "NVIDIA GeForce RTX 2060, 6 GB or AMD Radeon RX 5700, 8 GB or Intel Arc A750, 8 GB"
+      ],
+      "recommended_storage": [
+        "60 GB",
+        "82 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 127,
+    "title": "Divinity: Original Sin 2",
+    "sources": [
+      "https://store.steampowered.com/app/435150/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 SP1 64-bit",
+        "Windows 7 SP1 64-bit or Windows 8.1 64-bit or Windows 10 64-bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5 2.5GHz / AMD FX-8320 3.4GHz",
+        "Intel Core i5 or equivalent"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 550 Ti / AMD Radeon HD 6870",
+        "NVIDIA GeForce GTX 550 or ATI Radeon HD 6XXX or higher"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5 2.5GHz / AMD FX-8320 3.4GHz",
+        "Intel Core i7 or equivalent"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 550 Ti / AMD Radeon HD 6870",
+        "NVIDIA GeForce GTX 770 or AMD R9 280"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 128,
+    "title": "Pillars of Eternity",
+    "sources": [
+      "https://store.steampowered.com/app/291650/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows Vista 64-bit",
+        "Windows Vista 64-bit or newer"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-2100T / AMD Phenom II 540",
+        "Intel Core i3-2100T @ 2.50 GHz / AMD Phenom II X3 B73"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 650 Ti / AMD Radeon HD 7750",
+        "ATI Radeon HD 4850 or NVIDIA GeForce 9600 GT"
+      ],
+      "minimum_storage": [
+        "22 GB",
+        "14 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-2100T / AMD Phenom II 540",
+        "Intel Core i5-2400 @ 3.10 GHz / AMD Phenom II X6 1100T"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "8 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 650 Ti / AMD Radeon HD 7750",
+        "Radeon HD 7700 or NVIDIA GeForce GTX 570"
+      ],
+      "recommended_storage": [
+        "22 GB",
+        "14 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 129,
+    "title": "Pathfinder: Wrath of the Righteous",
+    "sources": [
+      "https://store.steampowered.com/app/1184370/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-4690 / AMD Ryzen 5 1600",
+        "Intel(R) Core(TM) i3-2310M CPU @ 2.10GHz"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "6 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1050 / AMD Radeon RX 560",
+        "NVIDIA GeForce 940M"
+      ],
+      "minimum_storage": [
+        "60 GB",
+        "50 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4690 / AMD Ryzen 5 1600",
+        "Intel Core i7 CPU 920 @ 2.67GHz"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1050 / AMD Radeon RX 560",
+        "NVIDIA GeForce GTX 1050 Ti"
+      ],
+      "recommended_storage": [
+        "60 GB",
+        "50 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 130,
+    "title": "The Witcher 2: Assassins of Kings - Enhanced Edition",
+    "sources": [
+      "https://store.steampowered.com/app/20920/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core 2 Duo 2.2GHz / AMD Athlon 64 X2 5000+",
+        "Intel 2.2 GHz Dual-Core or AMD 2.5 GHz Dual-Core"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "XP 1.5 GB, else 2 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce 8800GTS 512MB / ATI Radeon HD 4850",
+        "GeForce 8800 (512 MB) or Radeon HD3850 (512 MB). Resolution: 1280x720."
+      ],
+      "minimum_storage": [
+        "25 GB",
+        "25GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core 2 Duo 2.2GHz / AMD Athlon 64 X2 5000+",
+        "Intel or AMD Quad-Core"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "XP 3 GB, else 4 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce 8800GTS 512MB / ATI Radeon HD 4850",
+        "GeForce 260 (1 GB) or Radeon HD 4850 (1 GB). Resolution: 1440x900."
+      ],
+      "recommended_storage": [
+        "25 GB",
+        "25GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 131,
+    "title": "Half-Life 2",
+    "sources": [
+      "https://store.steampowered.com/app/220/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Pentium 4 3.0GHz / AMD Athlon 64 3200+",
+        "1.7 Ghz"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "512 MB"
+      ],
+      "minimum_gpu": [
+        "DirectX 9 compatible 128MB VRAM",
+        "DirectX 8.1 level Graphics Card (requires support for SSE)"
+      ],
+      "minimum_storage": [
+        "30 GB",
+        "6500 MB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 132,
+    "title": "Half-Life: Alyx",
+    "sources": [
+      "https://store.steampowered.com/app/546560/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-7500 / AMD Ryzen 5 1600",
+        "Core i5-7500 / Ryzen 5 1600"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD RX 580 8GB",
+        "GTX 1060 / RX 580 - 6GB VRAM"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 133,
+    "title": "Portal",
+    "sources": [
+      "https://store.steampowered.com/app/400/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Pentium 4 3.0GHz / AMD Athlon 64 3200+",
+        "1.7 GHz with SSE"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "512 MB"
+      ],
+      "minimum_gpu": [
+        "DirectX 9 compatible 128MB VRAM",
+        "DirectX 8.1"
+      ],
+      "recommended_cpu": [
+        "Pentium 4 3.0GHz / AMD Athlon 64 3200+",
+        "Pentium 4 3 GHz"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "1 GB"
+      ],
+      "recommended_gpu": [
+        "DirectX 9 compatible 128MB VRAM",
+        "DirectX 9"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 134,
+    "title": "Left 4 Dead 2",
+    "sources": [
+      "https://store.steampowered.com/app/550/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Pentium 4 3.0GHz / AMD Athlon 64 3200+",
+        "Pentium 4 3.0GHz"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "2 GB"
+      ],
+      "minimum_gpu": [
+        "DirectX 9 compatible 128MB VRAM",
+        "Video card with 128 MB, Shader model 2.0. ATI X800, NVidia 6600 or better"
+      ],
+      "recommended_cpu": [
+        "Pentium 4 3.0GHz / AMD Athlon 64 3200+",
+        "Intel core 2 duo 2.4GHz"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "2 GB"
+      ],
+      "recommended_gpu": [
+        "DirectX 9 compatible 128MB VRAM",
+        "Video Card Shader model 3.0. NVidia 7600, ATI X1600 or better"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 135,
+    "title": "Team Fortress 2",
+    "sources": [
+      "https://store.steampowered.com/app/440/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Pentium 4 3.0GHz / AMD Athlon 64 3200+",
+        "1.7 GHz Processor or better"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "512 MB"
+      ],
+      "recommended_cpu": [
+        "Pentium 4 3.0GHz / AMD Athlon 64 3200+",
+        "Pentium 4 processor (3.0GHz, or better)"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "1 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 136,
+    "title": "Destiny 2",
+    "sources": [
+      "https://store.steampowered.com/app/1085660/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64-bit (latest Service Pack)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-3250 / AMD FX-4350",
+        "Intel Core i3 3250 3.5 GHz or Intel Pentium G4560 3.5 GHz / AMD FX-4350 4.2 GHz"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon HD 7850",
+        "NVIDIA GeForce GTX 660 2GB or GTX 1050 2GB / AMD Radeon HD 7850 2GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-3250 / AMD FX-4350",
+        "Processor Intel Core i5 2400 3.4 GHz or i5 7400 3.5 GHz / AMD Ryzen R5 1600X 3.6 GHz"
+      ],
+      "recommended_ram": [
+        "6 GB",
+        "8 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon HD 7850",
+        "NVIDIA GeForce GTX 970 4GB or GTX 1060 6GB / AMD R9 390 8GB Memory 8 GB RAM"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 137,
+    "title": "Warframe",
+    "sources": [
+      "https://store.steampowered.com/app/230410/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-4460 / AMD Ryzen 5 1600",
+        "Intel Core i7 860, Intel Core i5 750, or AMD FX-4100 (SSE 4.2 support required)"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon RX 5500 XT",
+        "DirectX 11+ capable Graphics Card"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_storage": [
+        "50 GB",
+        "75 GB"
+      ],
+      "recommended_storage": [
+        "50 GB",
+        "75 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 138,
+    "title": "THE FINALS",
+    "sources": [
+      "https://store.steampowered.com/app/2073850/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 or later 64-bit (latest update)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-6600K / AMD Ryzen 5 1600",
+        "Intel Core i5-6600K or AMD Ryzen R5 1600 processor"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon RX 580",
+        "NVIDIA GeForce GTX 1050 Ti or AMD Radeon RX 580"
+      ],
+      "minimum_storage": [
+        "50 GB",
+        "92 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-6600K / AMD Ryzen 5 1600",
+        "Intel Core i5-9600K or AMD Ryzen 5 3600 processor"
+      ],
+      "recommended_ram": [
+        "12 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon RX 580",
+        "NVIDIA GeForce RTX 2070 or AMD Radeon RX 5700 XT"
+      ],
+      "recommended_storage": [
+        "50 GB",
+        "92 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 139,
+    "title": "Doom: The Dark Ages",
+    "sources": [
+      "https://store.steampowered.com/app/3017860/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64-Bit / Windows 11 64-Bit"
+      ],
+      "minimum_cpu": [
+        "AMD Ryzen 7 3700X / Intel Core i7-10700K",
+        "8C/16T at 3.2 GHz, Zen 2 / Intel 10th gen (Ryzen 7 3700X / Core i7-10700K)"
+      ],
+      "minimum_gpu": [
+        "NVIDIA RTX 2060 Super / AMD RX 6700 XT",
+        "Hardware ray tracing, 8 GB (RTX 2060 SUPER / RX 6600)"
+      ],
+      "recommended_cpu": [
+        "AMD Ryzen 7 3700X / Intel Core i7-10700K",
+        "8C/16T at 3.2 GHz, Zen 3 / Intel 12th gen (Ryzen 7 5700X / Core i7-12700K)"
+      ],
+      "recommended_ram": [
+        "16 GB",
+        "32 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA RTX 2060 Super / AMD RX 6700 XT",
+        "Hardware ray tracing, 10 GB (RTX 3080 / RX 6800)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 140,
+    "title": "Metro Exodus",
+    "sources": [
+      "https://store.steampowered.com/app/412020/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-4440 / AMD FX-8300",
+        "Intel Core i5-4440 or equivalent"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon RX 470",
+        "GeForce GTX 670 / GeForce GTX 1050 / AMD Radeon HD 7870"
+      ],
+      "minimum_storage": [
+        "90 GB",
+        "59 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4440 / AMD FX-8300",
+        "Intel Core i7-4770k or equivalent"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon RX 470",
+        "GeForce GTX 1070 / GeForce RTX 2060 / AMD RX VEGA 56"
+      ],
+      "recommended_storage": [
+        "90 GB",
+        "59 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 141,
+    "title": "Nioh 2",
+    "sources": [
+      "https://store.steampowered.com/app/1325200/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-4460 / AMD Ryzen 3 1200",
+        "Intel Core i5 4460 or over"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "6 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD Radeon RX 570",
+        "NVIDIA GeForce GTX 970 or over, VRAM 4GB or over"
+      ],
+      "minimum_storage": [
+        "80 GB",
+        "85 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4460 / AMD Ryzen 3 1200",
+        "Intel Core i7 6700K or over"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD Radeon RX 570",
+        "NVIDIA GeForce GTX 1660 SUPER or over, VRAM 6GB or over"
+      ],
+      "recommended_storage": [
+        "80 GB",
+        "85 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 142,
+    "title": "Wo Long: Fallen Dynasty",
+    "sources": [
+      "https://store.steampowered.com/app/1448440/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10, Windows 11, 64bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-7500 / AMD Ryzen 5 1400",
+        "Intel Core i5-8400、AMD Ryzen 5 3400G"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1650 / AMD Radeon RX 5700 XT",
+        "GeForce GTX 1650 4GB、Radeon RX 570 4GB"
+      ],
+      "minimum_storage": [
+        "80 GB",
+        "60 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-7500 / AMD Ryzen 5 1400",
+        "Intel Core i7-8700、AMD Ryzen 5 3600XT"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1650 / AMD Radeon RX 5700 XT",
+        "GeForce RTX 2060 6GB、Radeon RX 5700XT 8GB"
+      ],
+      "recommended_storage": [
+        "80 GB",
+        "60 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 143,
+    "title": "Rise of the Ronin",
+    "sources": [
+      "https://store.steampowered.com/app/1340990/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10/11 64bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 3400G",
+        "Intel Core i5-10400 or better, AMD Ryzen 5 1600 or better"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 5500 XT",
+        "NVIDIA GeForce GTX 1060 (VRAM 6GB) or better, AMD Radeon RX 5500 XT (VRAM 8GB) or better"
+      ],
+      "minimum_storage": [
+        "150 GB",
+        "155 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 3400G",
+        "Intel Core i5-10600K or better, AMD Ryzen 5 5600X or better"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 5500 XT",
+        "NVIDIA GeForce RTX 2080 Super (VRAM 8GB) or better, AMD Radeon RX 6700XT (VRAM 12GB) or better"
+      ],
+      "recommended_storage": [
+        "150 GB",
+        "155 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 144,
+    "title": "Blasphemous",
+    "sources": [
+      "https://store.steampowered.com/app/774361/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i3-4160 / AMD A8-7600",
+        "Intel Core2 Duo E8400 or AMD Phenom II x2 550"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 750 Ti / AMD Radeon R7 360",
+        "GeForce GTX 260 or Radeon HD 4850"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-4160 / AMD A8-7600",
+        "Intel Core i5-750 or AMD Phenom II x4 945"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 750 Ti / AMD Radeon R7 360",
+        "GeForce GTX 650 or Radeon HD 5770"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 145,
+    "title": "Katana ZERO",
+    "sources": [
+      "https://store.steampowered.com/app/460950/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "Windows 7, 8, 8.1, 10 x64"
+      ],
+      "minimum_cpu": [
+        "Intel Core 2 Duo E5200 / AMD Athlon 64 X2 6000+",
+        "Intel Pentium E2180 (2 * 2000) or equivalent"
+      ],
+      "minimum_ram": [
+        "2 GB",
+        "1 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce 9500GT / AMD Radeon HD 5450",
+        "GeForce 7600 GT (256 MB)"
+      ],
+      "minimum_storage": [
+        "400 MB",
+        "200 MB"
+      ],
+      "recommended_cpu": [
+        "Intel Core 2 Duo E5200 / AMD Athlon 64 X2 6000+",
+        "Intel Core i3-3240 (2 * 3400) or equivalent"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce 9500GT / AMD Radeon HD 5450",
+        "GeForce 8800 GTS (512 MB)"
+      ],
+      "recommended_storage": [
+        "400 MB",
+        "200 MB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 146,
+    "title": "Resident Evil 2 Remake",
+    "sources": [
+      "https://store.steampowered.com/app/883710/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "WINDOWS 10 (64-BIT Required)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-4460 / AMD FX-8300",
+        "Intel Core i5-4460 or AMD FX-6300 or better"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 760 / AMD Radeon R7 260x",
+        "NVIDIA GeForce GTX 960 or AMD Radeon RX 460"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4460 / AMD FX-8300",
+        "Intel Core i7-3770 or AMD FX-9590 or better"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 760 / AMD Radeon R7 260x",
+        "NVIDIA GeForce GTX 1060 or AMD Radeon RX 480 with 3GB VRAM"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 147,
+    "title": "Resident Evil 7 biohazard",
+    "sources": [
+      "https://store.steampowered.com/app/418370/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "WINDOWS 10 (64-BIT Required)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-4460 / AMD FX-6300",
+        "Intel Core i5-4460, 2.70GHz or AMD FX-6300 or better"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 760 / AMD Radeon R7 260x",
+        "NVIDIA GeForce GTX 960 or AMD Radeon RX 460"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4460 / AMD FX-6300",
+        "Intel Core i7 3770 3.4GHz or AMD equivalent or better"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 760 / AMD Radeon R7 260x",
+        "NVIDIA GeForce GTX 1060 with 3GB VRAM"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 148,
+    "title": "Silent Hill 2 Remake",
+    "sources": [
+      "https://store.steampowered.com/app/2124490/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 x64"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 3600X",
+        "Intel Core i7-6700K | AMD Ryzen 5 3600"
+      ],
+      "minimum_gpu": [
+        "NVIDIA RTX 2060 / AMD Radeon RX 6600 XT",
+        "NVIDIA GeForce GTX 1070 Ti or AMD Radeon RX 5700 or Intel Arc A750"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 3600X",
+        "Intel Core i7-8700K | AMD Ryzen 5 3600X"
+      ],
+      "recommended_gpu": [
+        "NVIDIA RTX 2060 / AMD Radeon RX 6600 XT",
+        "NVIDIA GeForce 2080RTX or AMD Radeon 6800XT"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 149,
+    "title": "Dead Space Remake",
+    "sources": [
+      "https://store.steampowered.com/app/1693980/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Window 10 64-bit +"
+      ],
+      "minimum_cpu": [
+        "AMD Ryzen 5 2600X / Intel Core i5-8600",
+        "Ryzen 5 2600x, Core i5 8600"
+      ],
+      "minimum_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 5700",
+        "AMD RX 5700, GTX 1070"
+      ],
+      "recommended_cpu": [
+        "AMD Ryzen 5 2600X / Intel Core i5-8600",
+        "Ryzen 5 5600X,Core i5 11600K"
+      ],
+      "recommended_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 5700",
+        "Radeon RX 6700 XT, Geforce RTX 2070"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 150,
+    "title": "Alien: Isolation",
+    "sources": [
+      "https://store.steampowered.com/app/214490/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-4430 / AMD FX-6300",
+        "3.16Ghz Intel Core 2 Duo E8500"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 750 Ti / AMD Radeon R9 270X",
+        "1GB (AMD Radeon HD 5550 or Nvidia GeForce GT 430)"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4430 / AMD FX-6300",
+        "AMD: Phenom II X4 955 - 4 Core, 3.2 GHz or Intel: Core 2 Quad Q9650 - 4 Core, 3.0 GHz"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 750 Ti / AMD Radeon R9 270X",
+        "2GB (AMD GPU: AMD Radeon R9 200 Series or Nvidia GPU: Nvidia GeForce GTX660)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 151,
+    "title": "Outlast",
+    "sources": [
+      "https://store.steampowered.com/app/238320/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i3-530 / AMD FX 4100",
+        "2.2 GHz Dual Core CPU"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "2 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 260 / AMD Radeon HD 5770",
+        "512 MB NVIDIA GeForce 9800GTX / ATI Radeon HD 3xxx series"
+      ],
+      "minimum_storage": [
+        "10 GB",
+        "5 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-530 / AMD FX 4100",
+        "2.8 GHz Quad Core CPU"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "3 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 260 / AMD Radeon HD 5770",
+        "1GB NVIDIA GTX 460 / ATI Radeon HD 6850 or better"
+      ],
+      "recommended_storage": [
+        "10 GB",
+        "5 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 152,
+    "title": "Phasmophobia",
+    "sources": [
+      "https://store.steampowered.com/app/739630/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64Bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-4590 / AMD Ryzen 5 1600",
+        "Intel Core i5-4590 / AMD Ryzen 5 2600"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 970 / AMD Radeon R9 290",
+        "NVIDIA GTX 970 / AMD Radeon R9 390"
+      ],
+      "minimum_storage": [
+        "17 GB",
+        "21 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4590 / AMD Ryzen 5 1600",
+        "Intel Core i5-10600 / AMD Ryzen 5 3600"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 970 / AMD Radeon R9 290",
+        "NVIDIA RTX 2060 / AMD Radeon RX 5700"
+      ],
+      "recommended_storage": [
+        "17 GB",
+        "21 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 153,
+    "title": "Dead by Daylight",
+    "sources": [
+      "https://store.steampowered.com/app/381210/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64-bit Operating System"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-4170 / AMD FX-8300",
+        "Intel Core i3-4170 or AMD FX-8120"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 460 / AMD Radeon HD 6850",
+        "DX11 Compatible GeForce GTX 460 1GB or AMD HD 6850 1GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-4170 / AMD FX-8300",
+        "Intel Core i3-4170 or AMD FX-8300 or higher"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 460 / AMD Radeon HD 6850",
+        "DX11 Compatible GeForce 760 or AMD HD 8800 or higher with 4GB of RAM"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 154,
+    "title": "Hollow Knight: Silksong",
+    "sources": [
+      "https://store.steampowered.com/app/1030300/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 version 21H1 (build 19043) or newer"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-760 / AMD Athlon 64 X2 6400+",
+        "Intel Core i3-3240, AMD FX-4300"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce 9800GTX / AMD Radeon HD 4870",
+        "GeForce GTX 560 Ti (1GB), Radeon HD 7750 (1GB)"
+      ],
+      "minimum_storage": [
+        "20 GB",
+        "8 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-760 / AMD Athlon 64 X2 6400+",
+        "Intel Core i5-3470"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce 9800GTX / AMD Radeon HD 4870",
+        "GeForce GTX 1050 (2GB), Radeon R9 380 (2GB)"
+      ],
+      "recommended_storage": [
+        "20 GB",
+        "8 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 155,
+    "title": "Ori and the Blind Forest: Definitive Edition",
+    "sources": [
+      "https://store.steampowered.com/app/387290/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i3-4130 / AMD FX 4350",
+        "Intel Core 2 Duo E4500 @ 2.2GHz or AMD Athlon 64 X2 5600+ @ 2.8 GHz"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 460 / AMD Radeon HD 7750",
+        "GeForce 240 GT or Radeon HD 6570 – 1024 MB (1 gig)"
+      ],
+      "minimum_storage": [
+        "8 GB",
+        "11 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-4130 / AMD FX 4350",
+        "Intel Core i5 2300 or AMD FX6120"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 460 / AMD Radeon HD 7750",
+        "GeForce GTX 550 Ti or Radeon HD 6770"
+      ],
+      "recommended_storage": [
+        "8 GB",
+        "11 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 156,
+    "title": "Sea of Stars",
+    "sources": [
+      "https://store.steampowered.com/app/1244090/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-2300 / AMD FX-4350",
+        "Intel Core 2 Duo E8600 or AMD Phenom II X4 945"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 660 / AMD Radeon HD 7950",
+        "AMD Radeon R5 230 or Nvidia GeForce GT 520"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-2300 / AMD FX-4350",
+        "AMD FX 4300 or Intel Core i3 2120"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 660 / AMD Radeon HD 7950",
+        "AMD Radeon R5 340X or Nvidia GeForce GTS 450"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 157,
+    "title": "Cult of the Lamb",
+    "sources": [
+      "https://store.steampowered.com/app/1313140/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-6600K / AMD Ryzen 5 1600",
+        "Intel Core i3-3240 (2 * 3400); AMD FX-4300 (4 * 3800)"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon RX 560",
+        "GeForce GTX 560 Ti (1024 VRAM); Radeon HD 7750 (1024 VRAM)"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-6600K / AMD Ryzen 5 1600",
+        "Intel Core i5-3470"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1050 Ti / AMD Radeon RX 560",
+        "GeForce GTX 1050 (2048 VRAM); Radeon R9 380 (2048 VRAM)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 158,
+    "title": "Vampire Survivors",
+    "sources": [
+      "https://store.steampowered.com/app/1794680/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-2340UE / AMD Athlon II X2 260",
+        "x64 architecture with SSE2 instruction set support"
+      ],
+      "minimum_ram": [
+        "2 GB",
+        "1 GB"
+      ],
+      "minimum_gpu": [
+        "Intel HD Graphics 3000 / AMD Radeon HD 6450",
+        "DX11, DX12 capable"
+      ],
+      "minimum_storage": [
+        "600 MB",
+        "2500 MB"
+      ],
+      "recommended_storage": [
+        "600 MB",
+        "2500 MB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 159,
+    "title": "Inscryption",
+    "sources": [
+      "https://store.steampowered.com/app/1092790/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-3570 / AMD FX-8350",
+        "Intel Core i5-760 (4 * 2800); AMD Athlon II X4 645 AM3 (4 * 3100)"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 660 / AMD Radeon HD 7870",
+        "GeForce GTX 550 Ti (3072 VRAM); Radeon HD 6850 (1024 VRAM)"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-3570 / AMD FX-8350",
+        "Intel Core i5-3470 (4 * 3200); AMD FX-4350 (4 * 4200)"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "8 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 660 / AMD Radeon HD 7870",
+        "GeForce GTX 1050 2048 VRAM; Radeon RX 460 4096 VRAM"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 160,
+    "title": "Undertale",
+    "sources": [
+      "https://store.steampowered.com/app/391540/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "Windows XP, Vista, 7, 8, or 10"
+      ],
+      "minimum_gpu": [
+        "Intel HD Graphics 4000",
+        "128MB"
+      ],
+      "recommended_cpu": [
+        "Intel Core 2 Duo 2GHz / AMD Athlon X2 2GHz",
+        "2GHz+"
+      ],
+      "recommended_ram": [
+        "2 GB",
+        "3 GB"
+      ],
+      "recommended_gpu": [
+        "Intel HD Graphics 4000",
+        "512MB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 161,
+    "title": "Firewatch",
+    "sources": [
+      "https://store.steampowered.com/app/383870/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "Windows 7 or higher 64bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3 2.0GHz / AMD Phenom II X4 40",
+        "Intel Core i3 2.00 GHz or AMD equivalent"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce 450 / AMD Radeon HD 5750",
+        "NVIDIA GeForce 450 or higher with 1GB Memory"
+      ],
+      "minimum_storage": [
+        "5 GB",
+        "4 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 162,
+    "title": "What Remains of Edith Finch",
+    "sources": [
+      "https://store.steampowered.com/app/501300/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-3240 / AMD Athlon X4 740",
+        "Intel i3 2125 3.30 GHz or later"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 750 Ti / AMD Radeon HD 7770",
+        "GeForce GTX 750/AMD Radeon 7790 or later"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 163,
+    "title": "Life is Strange",
+    "sources": [
+      "https://store.steampowered.com/app/319630/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "Windows Vista"
+      ],
+      "minimum_cpu": [
+        "Intel Core 2 Quad Q6600 / AMD Phenom X4 9850",
+        "Dual Core 2.0GHz or equivalent"
+      ],
+      "minimum_ram": [
+        "6 GB",
+        "2 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 650 / AMD Radeon HD 7770",
+        "ATI or NVidia card w/ 512 MB RAM (not recommended for Intel HD Graphics cards)"
+      ],
+      "recommended_cpu": [
+        "Intel Core 2 Quad Q6600 / AMD Phenom X4 9850",
+        "Dual Core 3.0GHz or equivalent"
+      ],
+      "recommended_ram": [
+        "6 GB",
+        "2 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 650 / AMD Radeon HD 7770",
+        "ATI or NVidia card w/ 1024 MB RAM (NVIDIA GeForce GTX 260 or ATI HD 4890)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 164,
+    "title": "The Walking Dead",
+    "sources": [
+      "https://store.steampowered.com/app/207610/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "XP Service Pack 3"
+      ],
+      "minimum_cpu": [
+        "Intel Core 2 Duo 2.3GHz / AMD Athlon 64 X2 4800+",
+        "2.0 GHz Pentium 4 or equivalent"
+      ],
+      "minimum_storage": [
+        "3 GB",
+        "2 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GeForce 8800GT / AMD Radeon HD 4770",
+        "ATI or nVidia card with 512 MB RAM (not supported on Intel integrated graphics)"
+      ],
+      "recommended_cpu": [
+        "Intel Core 2 Duo 2.3GHz / AMD Athlon 64 X2 4800+",
+        "Core 2 Duo 2GHz or equivalent"
+      ],
+      "recommended_storage": [
+        "3 GB",
+        "2 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GeForce 8800GT / AMD Radeon HD 4770",
+        "ATI or nVidia card with 1024 MB RAM"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 165,
+    "title": "Until Dawn",
+    "sources": [
+      "https://store.steampowered.com/app/2172010/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10, 11"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 1600",
+        "Intel Core i7 4790K / AMD Ryzen 5 1500x (or similar processor with AVX support)"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1660 Ti / AMD RX 5700 XT",
+        "NVIDIA GeForce GTX 1660 / Radeon RX 470 (or equivalent card with minimum 6GB VRAM)"
+      ],
+      "minimum_storage": [
+        "40 GB",
+        "70 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 1600",
+        "Intel Core i5 8600 / AMD Ryzen 7 2700X"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1660 Ti / AMD RX 5700 XT",
+        "NVIDIA GeForce RTX 2060 / AMD Radeon RX 6600XT"
+      ],
+      "recommended_storage": [
+        "40 GB",
+        "70 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 166,
+    "title": "Cities: Skylines",
+    "sources": [
+      "https://store.steampowered.com/app/255710/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "Windows 10 Home 64 Bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core 2 Duo 3GHz / AMD Athlon 64 X2 6400+",
+        "Intel Core I7 930 | AMD FX 6350"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 260 / AMD Radeon HD 5670",
+        "Nvidia GeForce GTS 450 (1 GB) | AMD R7 250 (2 GB) | Intel Iris Xe G7 (Tiger Lake)"
+      ],
+      "recommended_cpu": [
+        "Intel Core 2 Duo 3GHz / AMD Athlon 64 X2 6400+",
+        "Intel Core I7 2700K | AMD Ryzen 7 2700X"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 260 / AMD Radeon HD 5670",
+        "Nvidia GeForce GTX 580 (1.5 GB) | AMD Radeon RX 560 (4 GB)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 167,
+    "title": "Cities: Skylines II",
+    "sources": [
+      "https://store.steampowered.com/app/949230/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 Home 64 Bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-12600K / AMD Ryzen 5 7600X",
+        "Intel Core i7-6700K | AMD Ryzen 5 2600X"
+      ],
+      "minimum_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 5700 XT",
+        "Nvidia GeForce GTX 970 (4 GB) | AMD Radeon RX 480 (8 GB)"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-12600K / AMD Ryzen 5 7600X",
+        "Intel Core i5-12600K | AMD Ryzen 7 5800X"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 5700 XT",
+        "Nvidia GeForce RTX 3080 (10 GB) | AMD Radeon RX 6800 XT (16 GB)"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 168,
+    "title": "Factorio",
+    "sources": [
+      "https://store.steampowered.com/app/427520/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 11, 10"
+      ],
+      "minimum_cpu": [
+        "Quad core 3GHz 64-bit",
+        "Quad core 3Ghz+"
+      ],
+      "minimum_gpu": [
+        "DirectX 11 compatible 4GB VRAM",
+        "DirectX 11 capable GPU with 1GB VRAM - GeForce GTX 750 Ti, Radeon R7 360 or Intel UHD Graphics 730"
+      ],
+      "minimum_storage": [
+        "3 GB",
+        "5 GB"
+      ],
+      "recommended_cpu": [
+        "Quad core 3GHz 64-bit",
+        "Quad core 4Ghz+ from 2020 or newer"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "DirectX 11 compatible 4GB VRAM",
+        "DirectX 11 capable GPU with 4 GB VRAM - GeForce GTX 1050 Ti, Radeon RX 570, Intel Arc"
+      ],
+      "recommended_storage": [
+        "3 GB",
+        "10 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 169,
+    "title": "Satisfactory",
+    "sources": [
+      "https://store.steampowered.com/app/526870/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 or later (64-Bit)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-10400 / AMD Ryzen 5 3600",
+        "i5-3570 3.4 GHz 4 Core"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA RTX 2060 Super / AMD RX 5700 XT",
+        "Nvidia GTX 1650/GTX 1050-ti, or AMD RX 470/RX 570, or equivalent performance & VRAM"
+      ],
+      "minimum_storage": [
+        "30 GB",
+        "20 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-10400 / AMD Ryzen 5 3600",
+        "Ryzen 5 5600X﻿ or ﻿i5-12400 ﻿or equivalent performance, 6 physical cores minimum"
+      ],
+      "recommended_gpu": [
+        "NVIDIA RTX 2060 Super / AMD RX 5700 XT",
+        "Nvidia RTX 2070﻿ or RX 5700, or equivalent performance & VRAM"
+      ],
+      "recommended_storage": [
+        "30 GB",
+        "20 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 170,
+    "title": "RimWorld",
+    "sources": [
+      "https://store.steampowered.com/app/294100/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Core i5-4460 3.2GHz / AMD A10-7850K",
+        "Core 2 Duo"
+      ],
+      "minimum_gpu": [
+        "DirectX 11 compatible 1GB VRAM",
+        "Intel HD Graphics 4000 or other shader model 4.0"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 171,
+    "title": "Dwarf Fortress",
+    "sources": [
+      "https://store.steampowered.com/app/975370/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-9400 / AMD Ryzen 5 2600",
+        "Dual Core CPU - 2.4GHz+"
+      ],
+      "minimum_gpu": [
+        "DirectX 11 compatible 1GB VRAM",
+        "1GB of VRAM: Intel HD 3000 GPU / AMD HD 5450 / Nvidia 9400 GT"
+      ],
+      "minimum_storage": [
+        "1 GB",
+        "500 MB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-9400 / AMD Ryzen 5 2600",
+        "Dual Core CPU - 4GHz+"
+      ],
+      "recommended_storage": [
+        "1 GB",
+        "500 MB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 172,
+    "title": "Age of Empires II: Definitive Edition",
+    "sources": [
+      "https://store.steampowered.com/app/813780/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core 2 Duo / AMD Athlon 64 X2 5600+",
+        "Intel Core 2 Duo or AMD Athlon 64x2 5600+"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GT 1030 / AMD Radeon HD 6850",
+        "NVIDIA GeForce GT 420 or ATI Radeon HD 6850 or Intel HD Graphics 4000 or better with 2 GB VRAM"
+      ],
+      "minimum_storage": [
+        "30 GB",
+        "15 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core 2 Duo / AMD Athlon 64 X2 5600+",
+        "2.4 Ghz i5 or greater or AMD equivalent"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GT 1030 / AMD Radeon HD 6850",
+        "Nvidia GTX 650 or AMD HD 5850 or better"
+      ],
+      "recommended_storage": [
+        "30 GB",
+        "15 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 173,
+    "title": "Age of Empires IV",
+    "sources": [
+      "https://store.steampowered.com/app/1466860/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64bit | Windows 11 64bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-6300U / AMD Ryzen 5 2400G",
+        "Intel Core i5-6300U or AMD Ryzen 5 2400G | CPU with AVX support required"
+      ],
+      "minimum_gpu": [
+        "Intel HD 520 / AMD Radeon Vega 8",
+        "Intel HD 520 or AMD Radeon RX Vega 11"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-6300U / AMD Ryzen 5 2400G",
+        "3.6 GHz 6-core (Intel i5) or AMD Ryzen 5 1600 | CPU with AVX support required"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "Intel HD 520 / AMD Radeon Vega 8",
+        "Nvidia GeForce 970 GPU or AMD Radeon RX 570 GPU with 4GB of VRAM"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 174,
+    "title": "Sid Meier's Civilization VI",
+    "sources": [
+      "https://store.steampowered.com/app/289070/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i3 2.5GHz / AMD Phenom II X4 40",
+        "Intel Core i3 2.5 Ghz or AMD Phenom II 2.6 Ghz or greater"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 550 Ti / AMD Radeon HD 7790",
+        "1 GB & AMD 5570 or nVidia 450 or Intel Integrated Graphics 530"
+      ],
+      "minimum_storage": [
+        "30 GB",
+        "17 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3 2.5GHz / AMD Phenom II X4 40",
+        "Fourth Generation Intel Core i5 2.5 Ghz or AMD FX8350 4.0 Ghz or greater"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 550 Ti / AMD Radeon HD 7790",
+        "2GB & AMD 7970 or nVidia 770 or greater"
+      ],
+      "recommended_storage": [
+        "30 GB",
+        "23 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 175,
+    "title": "Sid Meier's Civilization VII",
+    "sources": [
+      "https://store.steampowered.com/app/1295660/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Win 10 64 Bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-10400 / AMD Ryzen 5 3600X",
+        "Intel i5-4690 / Intel i3-10100 / AMD Ryzen 3 1200"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA RTX 2060 / AMD Radeon RX 6600",
+        "NVIDIA GTX 1050 / AMD RX 460 / Intel Arc A380"
+      ],
+      "minimum_storage": [
+        "40 GB",
+        "20 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA RTX 2060 / AMD Radeon RX 6600",
+        "NVIDIA RTX 2060 / AMD RX 6600 / Intel Arc A750"
+      ],
+      "recommended_storage": [
+        "40 GB",
+        "20 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 176,
+    "title": "Total War: WARHAMMER III",
+    "sources": [
+      "https://store.steampowered.com/app/1142710/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-6600 / AMD Ryzen 5 2600X",
+        "Intel i3/Ryzen 3 series"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "6 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1660 / AMD RX 580",
+        "Nvidia GTX 900/AMD RX 400 series | Intel Iris Xe Graphics"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-6600 / AMD Ryzen 5 2600X",
+        "Intel i5/Ryzen 5 series"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1660 / AMD RX 580",
+        "Nvidia GeForce GTX 1660 Ti/AMD RX 5600-XT/Intel Arc A750"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 177,
+    "title": "StarCraft II: Wings of Liberty",
+    "sources": [
+      "https://kr.shop.battle.net/en-us/product/starcraft-ii"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-650 / AMD Phenom II X4 940",
+        "Core 2 Duo / Athlon 64 X2 5600+"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 650 / AMD Radeon HD 7790",
+        "GeForce 7600 GT / Radeon HD 2600 XT / Intel HD 3000"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "2 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-650 / AMD Phenom II X4 940",
+        "Intel Core i5 / AMD FX series"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 650 / AMD Radeon HD 7790",
+        "GTX 650 / Radeon HD 7790"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 178,
+    "title": "Crusader Kings III",
+    "sources": [
+      "https://store.steampowered.com/app/1158310/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 Home 64 bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-2120 / AMD FX 6350",
+        "Intel Core i5-750 | AMD FX 4300"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 660 / AMD Radeon R7 370",
+        "GTX 660 / Radeon HD 7870 / Intel Arc A310 / Iris Plus G7 / Radeon Vega 11"
+      ],
+      "minimum_storage": [
+        "8 GB",
+        "20 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-2120 / AMD FX 6350",
+        "Intel Core i5-8400 | AMD Ryzen 5 1600X"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 660 / AMD Radeon R7 370",
+        "NVIDIA GeForce GTX 970 | AMD Radeon RX 480 | Intel Arc A580"
+      ],
+      "recommended_storage": [
+        "8 GB",
+        "20 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 179,
+    "title": "XCOM 2",
+    "sources": [
+      "https://store.steampowered.com/app/268500/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core 2 Duo 2.4GHz / AMD Athlon 64 X2 5200+",
+        "Intel Core 2 Duo E4700 2.6 GHz or AMD Phenom 9950 Quad Core 2.6 GHz"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 460 / AMD Radeon HD 5850",
+        "1GB ATI Radeon HD 5770, 1GB NVIDIA GeForce GTX 460 or better"
+      ],
+      "recommended_cpu": [
+        "Intel Core 2 Duo 2.4GHz / AMD Athlon 64 X2 5200+",
+        "3GHz Quad Core"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "8 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 460 / AMD Radeon HD 5850",
+        "2GB ATI Radeon HD 7970, 2GB NVIDIA GeForce GTX 770 or better"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 180,
+    "title": "Rust",
+    "sources": [
+      "https://store.steampowered.com/app/252490/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 11 64bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-3770 / AMD FX-9590",
+        "AMD Ryzen 5 1400 or Intel Core i5-6600"
+      ],
+      "minimum_ram": [
+        "10 GB",
+        "12 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 670 2GB / AMD Radeon R9 280",
+        "AMD Radeon RX 470, NVIDIA GeForce GTX 1060, Intel Arc A580"
+      ],
+      "minimum_storage": [
+        "20 GB",
+        "45 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-3770 / AMD FX-9590",
+        "AMD Ryzen 7 3700X or Intel Core i7-6700K"
+      ],
+      "recommended_ram": [
+        "10 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 670 2GB / AMD Radeon R9 280",
+        "AMD Radeon RX 6600XT, NVIDIA GeForce RTX 3060, Intel Arc B580"
+      ],
+      "recommended_storage": [
+        "20 GB",
+        "45 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 181,
+    "title": "ARK: Survival Evolved",
+    "sources": [
+      "https://store.steampowered.com/app/346110/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-2400 / AMD FX-8320",
+        "Intel Core i5-2400/AMD FX-8320 or better"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 670 / AMD Radeon HD 7870",
+        "NVIDIA GTX 670 2GB/AMD Radeon HD 7870 2GB or better"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 182,
+    "title": "Sons of the Forest",
+    "sources": [
+      "https://store.steampowered.com/app/1326470/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "64-bit Windows 10"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 3600",
+        "INTEL CORE I5-8400 or AMD RYZEN 3 3300X"
+      ],
+      "minimum_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 5700 XT",
+        "NVIDIA GeForce GTX 1060 3GB or AMD Radeon RX 570 4GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 3600",
+        "INTEL CORE I7-8700K or AMD RYZEN 5 3600X"
+      ],
+      "recommended_ram": [
+        "12 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA RTX 2060 / AMD RX 5700 XT",
+        "NVIDIA GeForce 1080Ti or AMD Radeon RX 5700 XT"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 183,
+    "title": "The Forest",
+    "sources": [
+      "https://store.steampowered.com/app/242760/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "Windows 7"
+      ],
+      "minimum_cpu": [
+        "Intel Core Duo 2.4GHz / AMD Athlon 64 X2 4800+",
+        "Intel Dual-Core 2.4 GHz"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 560 / AMD Radeon HD 5850",
+        "NVIDIA GeForce 8800GT"
+      ],
+      "recommended_cpu": [
+        "Intel Core Duo 2.4GHz / AMD Athlon 64 X2 4800+",
+        "Quad Core Processor"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 560 / AMD Radeon HD 5850",
+        "NVIDIA GeForce GTX 560"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 184,
+    "title": "Fall Guys",
+    "sources": [
+      "https://store.steampowered.com/app/1097150/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64bit only"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5 2.8GHz / AMD FX 8320",
+        "Intel Core i5 or AMD equivalent"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 660 / AMD Radeon HD 7950",
+        "NVIDIA GTX 660 or AMD Radeon HD 7950"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 185,
+    "title": "Among Us",
+    "sources": [
+      "https://store.steampowered.com/app/945360/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 7 64-bit",
+        "Windows 10 x32bit"
+      ],
+      "minimum_cpu": [
+        "SSE2 instruction set support",
+        "INTEL i3-4330"
+      ],
+      "minimum_ram": [
+        "2 GB",
+        "1 GB"
+      ],
+      "minimum_gpu": [
+        "DirectX 10 compatible 1GB VRAM",
+        "INTEL HD Graphics 4600"
+      ],
+      "recommended_cpu": [
+        "SSE2 instruction set support",
+        "INTEL i3-4330"
+      ],
+      "recommended_ram": [
+        "2 GB",
+        "4 GB"
+      ],
+      "recommended_gpu": [
+        "DirectX 10 compatible 1GB VRAM",
+        "Nvidia GTX 650"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 186,
+    "title": "EA SPORTS FC 25",
+    "sources": [
+      "https://store.steampowered.com/app/2669320/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 - 64-Bit (Latest Update)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-6600K / AMD Ryzen 5 1600",
+        "AMD Ryzen 5 1600 or Intel Core i5 6600k"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1660 / AMD RX 5600 XT",
+        "AMD RX 570 or Nvidia GTX 1050 Ti"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-6600K / AMD Ryzen 5 1600",
+        "AMD Ryzen 7 2700X or Intel Core i7 6700"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "12 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1660 / AMD RX 5600 XT",
+        "AMD RX 5600 XT or Nvidia GTX 1660"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 187,
+    "title": "Forza Motorsport",
+    "sources": [
+      "https://store.steampowered.com/app/2440510/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 version 19041 or higher"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 3600",
+        "Intel i5-8400 or AMD Ryzen 5 1600"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 5500 XT",
+        "NVidia GTX 1060 or AMD RX 5500 XT or Intel A380"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 3600",
+        "Intel i5-11600k or AMD Ryzen 5 5600X"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 5500 XT",
+        "NVidia RTX 2080 TI or AMD RX 6800 XT or Intel A770"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 188,
+    "title": "F1 24",
+    "sources": [
+      "https://store.steampowered.com/app/2488620/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64-bit Version 21H1 or newer"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-9600K / AMD Ryzen 5 2600X",
+        "Intel Core i3-2130 | Core i5-9600k (VR) or AMD FX 4300 | Ryzen 5 2600X (VR)"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1660 Ti / AMD RX 590",
+        "GTX 1060 6 GB / RX 480 8 GB, VR 1660 Ti / RX 590, RT RTX 2060 / 6700 XT, Arc A380 VR/RT"
+      ],
+      "minimum_storage": [
+        "80 GB",
+        "100 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-9600K / AMD Ryzen 5 2600X",
+        "Intel Core i5-9600k or AMD Ryzen 5 2600X"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1660 Ti / AMD RX 590",
+        "RTX 2070 / RX 6600 XT, VR 2070 / RX 6700 XT, RT RTX 3070 / RX 6800, Arc A580 VR/RT"
+      ],
+      "recommended_storage": [
+        "80 GB",
+        "100 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 189,
+    "title": "Beat Saber",
+    "sources": [
+      "https://store.steampowered.com/app/620980/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10/11 (64bit)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5 Skylake / AMD Ryzen 5 1500X",
+        "Intel Core i5 Sandy Bridge or equivalent"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 580",
+        "Nvidia GTX 960 or equivalent"
+      ],
+      "minimum_storage": [
+        "1 GB",
+        "200 MB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5 Skylake / AMD Ryzen 5 1500X",
+        "Intel Core i7 Skylake or equivalent"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 580",
+        "Nvidia GTX 1060 or equivalent"
+      ],
+      "recommended_storage": [
+        "1 GB",
+        "200 MB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 190,
+    "title": "World of warcraft",
+    "sources": [
+      "https://worldofwarcraft.blizzard.com/en-gb/news/20151237",
+      "https://us.shop.battle.net/en-us/product/world-of-warcraft-service-character-transfer",
+      "https://eu.shop.battle.net/en-us/product/world-of-warcraft-subscription"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-4590 / AMD Ryzen 5 1600",
+        "4 cores, 3 GHz, Intel Haswell / Ryzen Zen"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 580",
+        "DirectX 12, 3 GB, GTX 900 series / AMD GCN 4th gen / Iris Xe"
+      ],
+      "minimum_storage": [
+        "128 GB",
+        "128 GB SSD"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4590 / AMD Ryzen 5 1600",
+        "6 cores, 3.5 GHz, Intel Coffee Lake / Ryzen Zen 2"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 580",
+        "DirectX 12, 8 GB, GeForce RTX / AMD RDNA 2 / Intel Arc 7"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_storage": [
+        "128 GB",
+        "128 GB SSD"
+      ],
+      "detailed_description": [
+        null,
+        "Choose a race and class, then explore Azeroth through local quests and longer campaigns. A priest can keep a party alive through a difficult encounter, while a warrior might hold an enemy's attention so the group can attack safely.\n\nAt higher levels, join a guild to tackle raids, test a small team in timed dungeons or compete in battlegrounds. Gathering, crafting and collecting mounts offer quieter ways to spend time between expeditions."
+      ]
+    },
+    "add": {
+      "genres": [
+        "MMO",
+        "RPG",
+        "Open World"
+      ],
+      "platforms": [
+        "PC"
+      ],
+      "modes": [
+        "MMO",
+        "Multiplayer",
+        "Co-op",
+        "PvE",
+        "PvP"
+      ],
+      "story": [
+        "Open Ended"
+      ]
+    }
+  },
+  {
+    "id": 191,
+    "title": "Final Fantasy XIV Online",
+    "sources": [
+      "https://store.steampowered.com/app/39210/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 11 64 bit"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-4500 / AMD A6-3620",
+        "Intel Corei5-8400 or higher"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 750 / AMD Radeon R7 260X",
+        "NVIDIA GeForce GTX 970 or higher, AMD Radeon RX 480 or higher"
+      ],
+      "minimum_storage": [
+        "100 GB",
+        "140 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-4500 / AMD A6-3620",
+        "Intel Corei7-9700 or higher"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 750 / AMD Radeon R7 260X",
+        "NVIDIA GeForce RTX 2060 or higher, AMD Radeon RX 5600 XT or higher"
+      ],
+      "recommended_storage": [
+        "100 GB",
+        "140 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 192,
+    "title": "The Elder Scrolls Online",
+    "sources": [
+      "https://store.steampowered.com/app/306130/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5 2300 / AMD FX 4350",
+        "Intel Core i5 2300 or AMD FX4350"
+      ],
+      "minimum_ram": [
+        "8 GB",
+        "4 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 470 / AMD Radeon HD 6870",
+        "Direct X 11.0 compliant video card with 1GB RAM (NVIDIA GeForce 560 or AMD Radeon 6870)"
+      ],
+      "minimum_storage": [
+        "85 GB",
+        "180 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5 2300 / AMD FX 4350",
+        "Intel Core i5 2300 or AMD FX4350"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 470 / AMD Radeon HD 6870",
+        "DirectX 11, 4 GB, GeForce GTX 970 / Radeon RX 570 or better"
+      ],
+      "recommended_storage": [
+        "85 GB",
+        "180 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 193,
+    "title": "Guild Wars 2",
+    "sources": [
+      "https://store.steampowered.com/app/1284210/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i3-2130 / AMD Athlon 64 X2 5600+",
+        "Intel i3 3.4 GHz / AMD Athlon x4 3.8 GHz or better"
+      ],
+      "minimum_ram": [
+        "6 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 580 / AMD Radeon HD 7850",
+        "NVIDIA GeForce GTX 680 / AMD Radeon HD 7970"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-2130 / AMD Athlon 64 X2 5600+",
+        null
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 580 / AMD Radeon HD 7850",
+        null
+      ],
+      "recommended_ram": [
+        "6 GB",
+        null
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 194,
+    "title": "Genshin Impact",
+    "sources": [
+      "https://genshin.hoyoverse.com/en/news/detail/168359",
+      "https://support.hoyoverse.com/hc/en-us/articles/52089402685593-What-are-the-system-requirements-to-play-Genshin-Impact"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 1600",
+        "Intel Core i5 6th gen / AMD Ryzen"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD RX 580",
+        "GeForce GTX 1050 / Intel Iris Xe"
+      ],
+      "minimum_storage": [
+        "100 GB",
+        "110 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 1600",
+        "Intel Core i7 7th gen / AMD Ryzen 5000"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 6GB / AMD RX 580",
+        "GeForce GTX 1060 6 GB"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ],
+      "recommended_storage": [
+        "100 GB",
+        "110 GB"
+      ]
+    },
+    "add": {
+      "platforms": [
+        "Xbox Series X/S",
+        "iOS",
+        "Android"
+      ]
+    }
+  },
+  {
+    "id": 195,
+    "title": "Honkai: Star Rail",
+    "sources": [
+      "https://www.hoyolab.com/article/46814308?lang=en-us"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64-bit or newer"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 1600",
+        "Intel i5-4460 or AMD equivalent"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 580",
+        "GeForce GTX 1050"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-8400 / AMD Ryzen 5 1600",
+        "Intel i7-9700 or AMD equivalent"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon RX 580",
+        "GeForce GTX 1060 6 GB"
+      ],
+      "recommended_ram": [
+        "8 GB",
+        "16 GB"
+      ]
+    },
+    "add": {
+      "platforms": [
+        "iOS",
+        "Android"
+      ]
+    }
+  },
+  {
+    "id": 196,
+    "title": "Overwatch 2",
+    "sources": [
+      "https://store.steampowered.com/app/2357570/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 64-bit (latest Service Pack)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i3-9100 / AMD Ryzen 3 3100",
+        "Intel Core i3 or AMD Phenom X3 8650"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon R9 380",
+        "NVIDIA GeForce GTX 600 series, AMD Radeon HD 7000 series"
+      ],
+      "recommended_cpu": [
+        "Intel Core i3-9100 / AMD Ryzen 3 3100",
+        "Intel Core i7 or AMD Ryzen 5"
+      ],
+      "recommended_ram": [
+        "6 GB",
+        "8 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 1060 / AMD Radeon R9 380",
+        "NVIDIA GeForce GTX 1060/ GeForce GTX 1650 or AMD R9 380/AMD RX 6400 or Intel Arc A770"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 197,
+    "title": "Diablo IV",
+    "sources": [
+      "https://store.steampowered.com/app/2344520/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "64-bit Windows 10 version 1909 or newer"
+      ],
+      "minimum_cpu": [
+        "Intel Core i5-2500K / AMD FX-8100",
+        "Intel Core i5-2500K or AMD FX-8350"
+      ],
+      "minimum_ram": [
+        "16 GB",
+        "8 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 970 / AMD Radeon RX 470",
+        "NVIDIA GeForce GTX 660 or Intel Arc A380 or AMD Radeon R9 280"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-2500K / AMD FX-8100",
+        "Intel Core i5-4670K or AMD Ryzen 1300X"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 970 / AMD Radeon RX 470",
+        "NVIDIA GeForce GTX 970 or Intel Arc A750 or AMD Radeon RX 470"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 198,
+    "title": "Fallout 3",
+    "sources": [
+      "https://store.steampowered.com/app/22370/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core 2 Duo 2.4GHz / AMD Athlon 64 X2 4800+",
+        "2.4 Ghz Intel Pentium 4 or equivalent processor"
+      ],
+      "minimum_ram": [
+        "4 GB",
+        "XP 1 GB, Vista 2 GB"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 780 / AMD Radeon HD 4650",
+        "Direct X 9.0c compliant video card with 256MB RAM (NVIDIA 6800 or better/ATI X850 or better)"
+      ],
+      "recommended_cpu": [
+        "Intel Core 2 Duo 2.4GHz / AMD Athlon 64 X2 4800+",
+        "Intel Core 2 Duo processor"
+      ],
+      "recommended_ram": [
+        "4 GB",
+        "2 GB System"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 780 / AMD Radeon HD 4650",
+        "Direct X 9.0c compliant video card with 512MB RAM (NVIDIA 8800 series, ATI 3800 series)"
+      ],
+      "minimum_storage": [
+        "10 GB",
+        "7 GB"
+      ],
+      "recommended_storage": [
+        "10 GB",
+        "7 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 199,
+    "title": "Fallout 76",
+    "sources": [
+      "https://store.steampowered.com/app/1151340/"
+    ],
+    "changes": {
+      "minimum_cpu": [
+        "Intel Core i5-6600k / AMD Ryzen 3 1300X",
+        "Intel Core i5-6600k 3.5 GHz /AMD Ryzen 3 1300X 3.5 GHz or equivalent"
+      ],
+      "minimum_gpu": [
+        "NVIDIA GTX 780 / AMD Radeon R9 285",
+        "NVIDIA GTX 780 3GB /AMD Radeon R9 285 2GB or equivalent"
+      ],
+      "minimum_storage": [
+        "60 GB",
+        "96 GB"
+      ],
+      "recommended_cpu": [
+        "Intel Core i5-6600k / AMD Ryzen 3 1300X",
+        "Intel Core i7-4790 3.6 GHz /AMD Ryzen 5 1500X 3.5 GHz"
+      ],
+      "recommended_gpu": [
+        "NVIDIA GTX 780 / AMD Radeon R9 285",
+        "NVIDIA GTX 970 4GB /AMD R9 290X 4GB"
+      ],
+      "recommended_storage": [
+        "60 GB",
+        "96 GB"
+      ]
+    },
+    "add": {}
+  },
+  {
+    "id": 200,
+    "title": "The Elder Scrolls IV: Oblivion Remastered",
+    "sources": [
+      "https://store.steampowered.com/app/2623190/"
+    ],
+    "changes": {
+      "operating_system": [
+        "Windows 10 64-bit",
+        "Windows 10 version 21H1 (10.0.19043)"
+      ],
+      "minimum_cpu": [
+        "Intel Core i7-6800K / AMD Ryzen 5 2600X",
+        "AMD Ryzen 5 2600X, Intel Core i7-6800K"
+      ],
+      "minimum_gpu": [
+        "NVIDIA RTX 2070 / AMD RX 6700 XT",
+        "AMD Radeon RX 5700, NVIDIA GeForce 1070 Ti"
+      ],
+      "recommended_cpu": [
+        "Intel Core i7-6800K / AMD Ryzen 5 2600X",
+        "AMD Ryzen 5 3600X, Intel Core i5-10600K"
+      ],
+      "recommended_ram": [
+        "16 GB",
+        "32 GB"
+      ],
+      "recommended_gpu": [
+        "NVIDIA RTX 2070 / AMD RX 6700 XT",
+        "AMD Radeon RX 6800XT or NVIDIA RTX 2080"
+      ]
+    },
+    "add": {}
+  }
+]

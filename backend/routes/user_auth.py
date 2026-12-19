@@ -164,13 +164,16 @@ async def user_login(
             )
     except Exception as exc:
         _logger.error("Supabase auth request error: %s", exc)
-        err_msg = str(exc)
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
-            detail=f"Authentication service unavailable: {err_msg}" if err_msg else "Authentication service unavailable"
+            detail="Authentication service unavailable"
         )
 
     # 4. Handle Authentication Result
+    if res.status_code == 429:
+        raise HTTPException(429, "Please wait before signing in again")
+    if res.status_code >= 500:
+        raise HTTPException(502, "Authentication service unavailable")
     if res.status_code == 200:
         clear_login_failures(ip, ident, db)
         data = res.json()

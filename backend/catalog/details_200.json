@@ -1,0 +1,3624 @@
+[
+  {
+    "steam_id": 4000,
+    "name": "Garry's Mod",
+    "story": "Sandbox",
+    "overview": "Weld a thruster to a bathtub and see how far it flies. Community maps and scripted modes turn those same tools into detective games, races and roleplay servers.",
+    "engine": "Source",
+    "engine_source": "https://steamdb.info/app/4000/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "2 GHz Processor or better",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "1GB dedicated VRAM or better",
+      "minimum_storage": "10 GB",
+      "recommended_cpu": "2.5 GHz Processor or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "4GB dedicated VRAM or better",
+      "recommended_storage": "25 GB"
+    }
+  },
+  {
+    "steam_id": 227300,
+    "name": "Euro Truck Simulator 2",
+    "story": "Sandbox",
+    "overview": "A heavy trailer changes how you approach every junction. Take contracts across Europe, plan rest stops and spend your earnings on garages, trucks and drivers.",
+    "engine": "Prism3D",
+    "engine_source": "https://steamdb.info/app/227300/",
+    "requirements": {
+      "operating_system": "Windows 10 64-bit",
+      "minimum_cpu": "Intel Core i5-6400 or AMD Ryzen 3 1200 or similar",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 660 or AMD Radeon RX 460 or Intel HD 630 (2GB VRAM)",
+      "minimum_storage": "25 GB",
+      "recommended_cpu": "Intel Core i5-9600 or AMD Ryzen 5 3600 or similar",
+      "recommended_ram": "12 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1660 or AMD Radeon RX 590 (2GB VRAM)",
+      "recommended_storage": "25 GB"
+    }
+  },
+  {
+    "steam_id": 322170,
+    "name": "Geometry Dash",
+    "story": "No Story",
+    "overview": "Each jump follows the soundtrack, but switches in gravity and movement keep changing what a tap does. Practice checkpoints let you rehearse a difficult passage before attempting a clean run.",
+    "engine": "Cocos2d-x",
+    "engine_source": "https://steamdb.info/app/322170/",
+    "requirements": {
+      "operating_system": "Windows XP",
+      "minimum_cpu": "2.0+ GHz",
+      "minimum_ram": "512 MB",
+      "minimum_gpu": "OpenGL 2.0 support",
+      "minimum_storage": "100 MB"
+    }
+  },
+  {
+    "steam_id": 250900,
+    "name": "The Binding of Isaac: Rebirth",
+    "story": "Procedural",
+    "overview": "Rooms, bosses and pickups change between attempts. A single item can transform how your tears behave, and combining several can turn a shaky start into a spectacular run.",
+    "engine": "Custom C++ engine",
+    "engine_source": "https://www.reddit.com/r/bindingofisaac/comments/bvxjhp",
+    "requirements": {
+      "operating_system": "XP",
+      "minimum_cpu": "Core 2 Duo",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "Discreet video card",
+      "minimum_storage": "449 MB",
+      "recommended_cpu": "2.4 GHz Quad Core 2.0 (or higher)",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Intel HD 4000+, Radeon HD 4650+ or GeForce 2xx series+",
+      "recommended_storage": "449 MB"
+    }
+  },
+  {
+    "steam_id": 218620,
+    "name": "PAYDAY 2",
+    "story": "No Story",
+    "overview": "Choose a loadout and decide how long to stay quiet. Once the alarm sounds, holding a drill site and moving bags to the getaway vehicle become a team effort.",
+    "engine": "Diesel 2.0",
+    "engine_source": "https://en.gamegpu.com/test-gpu/action-fps-tps/payday-2-test-gpu",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "2 GHz Intel Dual Core 64-bit Processor",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "NVIDIA & AMD (1GB VRAM)",
+      "minimum_storage": "32 GB",
+      "recommended_cpu": "2.3 GHz Intel Quad Core 64-bit Processor",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA & AMD (2GB VRAM)",
+      "recommended_storage": "32 GB"
+    }
+  },
+  {
+    "steam_id": 284160,
+    "name": "BeamNG.drive",
+    "story": "Sandbox",
+    "overview": "Individual vehicle components flex and break under stress. Recreate a collision in slow motion, navigate a rocky trail or compare how different suspensions handle the same landing.",
+    "engine": "Torque3D (modified)",
+    "engine_source": "https://www.youtube.com/watch?v=X77cThD4vj8",
+    "requirements": {
+      "operating_system": "Windows 10 64 Bit",
+      "minimum_cpu": "AMD Ryzen 5 1600 / Intel Core i5 8400",
+      "minimum_ram": "16 GB",
+      "minimum_gpu": "Minimum 6GB VRAM (AMD Radeon RX 570 / Nvidia GeForce GTX 1060)",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "AMD Ryzen 7 3700X / Intel Core i7 9700",
+      "recommended_ram": "32 GB",
+      "recommended_gpu": "Minimum 8GB VRAM (AMD RX 6700 / Nvidia GeForce RTX 3060)",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 322330,
+    "name": "Don't Starve Together",
+    "story": "Sandbox",
+    "overview": "Split the work of gathering food, scouting and keeping a fire alive. Winter changes which resources are available, so a comfortable camp can become a liability overnight.",
+    "engine": "Klei custom engine",
+    "engine_source": "https://kleiforums.com/forums/topic/144983-servers-should-allow-push-to-talk-or-proximity-voice-chat/",
+    "requirements": {
+      "operating_system": "Windows Vista/Windows 7/Windows 8",
+      "minimum_cpu": "1.7+ GHz or better",
+      "minimum_ram": "1 GB",
+      "minimum_gpu": "Radeon HD5450 or better; 256 MB or higher",
+      "minimum_storage": "3 GB"
+    }
+  },
+  {
+    "steam_id": 108600,
+    "name": "Project Zomboid",
+    "story": "Sandbox",
+    "overview": "A broken window can save time and leave a house exposed. In towns across Kentucky, noise, exhaustion and a dwindling water supply shape each trip away from shelter.",
+    "engine": "Custom Java engine",
+    "engine_source": "https://theindiestone.com/forums/topic/84071-lwjgl-runtime-query/",
+    "requirements": {
+      "operating_system": "Windows 10 / 11 - 64 Bit",
+      "minimum_cpu": "Intel 2.77GHz Quad-core",
+      "minimum_ram": "8Gb Ram",
+      "minimum_storage": "10Gb",
+      "minimum_gpu": "Dedicated GPU with 4 GB VRAM, OpenGL 2.1 and GLSL 1.2"
+    }
+  },
+  {
+    "steam_id": 239140,
+    "name": "Dying Light",
+    "story": "Linear",
+    "overview": "Climb across Harran in daylight to find supplies and unlock safer routes. At night, more dangerous infected turn a familiar rooftop shortcut into a desperate escape.",
+    "engine": "Chrome Engine",
+    "engine_source": "https://steamdb.info/app/239140/",
+    "requirements": {
+      "operating_system": "Windows 7 64-bit / Windows 8 64-bit / Windows 8.1 64-bit",
+      "minimum_cpu": "Intel Core i5-2500 @3.3 GHz / AMD FX-8320 @3.5 GHz",
+      "minimum_ram": "4 GB RAM DDR3",
+      "minimum_storage": "40 GB free space",
+      "minimum_gpu": "NVIDIA GeForce GTX 560 / AMD Radeon HD 6870 (1GB VRAM)",
+      "recommended_cpu": "Intel Core i5-4670K @3.4 GHz / AMD FX-8350 @4.0 GHz",
+      "recommended_ram": "8 GB RAM DDR3",
+      "recommended_storage": "40 GB free space",
+      "recommended_gpu": "NVIDIA GeForce GTX 780 / AMD Radeon R9 290 (2GB VRAM)"
+    }
+  },
+  {
+    "steam_id": 3241660,
+    "name": "R.E.P.O.",
+    "story": "Procedural",
+    "overview": "Fragile valuables swing and collide as you carry them. Coordinate lifts over voice chat and weigh the risk of another trip against the cost of breaking your haul.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/3241660/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Core i5 6600",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "GTX 970",
+      "minimum_storage": "1 GB",
+      "recommended_cpu": "Intel Core i7 8700",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GTX 1070",
+      "recommended_storage": "1 GB"
+    }
+  },
+  {
+    "steam_id": 291550,
+    "name": "Brawlhalla",
+    "story": "No Story",
+    "overview": "Damage sends opponents flying farther with each hit. Weapons dropped into the arena change your available attacks, and a well-timed recovery can reverse a fight offstage.",
+    "engine": "Adobe AIR",
+    "engine_source": "https://steamdb.info/app/291550/",
+    "requirements": {
+      "minimum_ram": "2 GB",
+      "minimum_storage": "800 MB",
+      "recommended_ram": "4 GB",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 221100,
+    "name": "DayZ",
+    "story": "Sandbox",
+    "overview": "Finding a working water pump can matter more than finding a rifle. Read the landscape, treat injuries and decide whether a stranger on the road is worth approaching.",
+    "engine": "Real Virtuality / Enfusion",
+    "engine_source": "https://www.youtube.com/watch?v=zyxbRjk7eHU",
+    "requirements": {
+      "operating_system": "Windows 10 64-bit",
+      "minimum_cpu": "Intel Core i5-4430 or AMD Ryzen 5 2600 Six-Core",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 760 or AMD R9 270X",
+      "minimum_storage": "25 GB",
+      "recommended_cpu": "Intel Core i5-6600K or AMD R5 1600X",
+      "recommended_ram": "12 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1060 or AMD RX 580",
+      "recommended_storage": "30 GB"
+    }
+  },
+  {
+    "steam_id": 648800,
+    "name": "Raft",
+    "story": "Sandbox",
+    "overview": "Hook debris from the current to expand your floating home. Radio signals lead to abandoned settlements, while dives beneath nearby reefs provide materials for the next voyage.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/648800/",
+    "requirements": {
+      "operating_system": "Windows 7 or later",
+      "minimum_cpu": "Intel Core i5 2.6GHz or similar",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "GeForce GTX 700 series or similar",
+      "minimum_storage": "10 GB",
+      "recommended_cpu": "Intel Core i5-6600 3.3GHz or similar",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GeForce GTX 1050 series or similar",
+      "recommended_storage": "10 GB"
+    }
+  },
+  {
+    "steam_id": 251570,
+    "name": "7 Days to Die",
+    "story": "Sandbox",
+    "overview": "Fortifications need to withstand a horde that can tear through walls. Spend daylight scavenging and testing escape routes before the next blood moon puts the base under pressure.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/251570/",
+    "requirements": {
+      "operating_system": "Windows 10 or higher (64-bit)",
+      "minimum_cpu": "2.8 Ghz Quad Core CPU",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "2 GB Dedicated Memory",
+      "minimum_storage": "15 GB",
+      "recommended_cpu": "3.2 Ghz Quad Core CPU or faster",
+      "recommended_ram": "12 GB",
+      "recommended_gpu": "4 GB Dedicated Memory",
+      "recommended_storage": "15 GB"
+    }
+  },
+  {
+    "steam_id": 394360,
+    "name": "Hearts of Iron IV",
+    "story": "Sandbox",
+    "overview": "Factories, supply lines and research choices shape what an army can do. Draw battle plans across a front and adjust production when an advance outruns its logistics.",
+    "engine": "Clausewitz",
+    "engine_source": "https://en.wikipedia.org/wiki/Hearts_of_Iron_IV",
+    "requirements": {
+      "operating_system": "Windows 10 Home 64 Bit",
+      "minimum_cpu": "Intel Core i5 750 | AMD FX 4300",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GTX 470 (1.28 GB), HD 5850 (1 GB), Iris Xe G7 (Tiger Lake) or Radeon RX Vega 11",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "Intel Core i5 2500K | AMD Ryzen 3 2200G",
+      "recommended_ram": "6 GB",
+      "recommended_gpu": "Nvidia GeForce GTX 570 (1.28GB) | AMD Radeon HD 7970 (3GB) | Intel Iris Xe G7 (Tiger Lake)",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 1222140,
+    "name": "Detroit: Become Human",
+    "story": "Branching",
+    "overview": "Three androids encounter different sides of Detroit. An overlooked clue or a missed opportunity can close an entire path, and the story continues even when a protagonist dies.",
+    "engine": "Quantic Dream in-house engine",
+    "engine_source": "https://carolinebitterly.com/2016-Detroit.html",
+    "requirements": {
+      "operating_system": "Windows 10 (64 bit)",
+      "minimum_cpu": "Intel Core i5-2300 @ 2.8 GHz or AMD Ryzen 3 1200 @ 3.1GHz or AMD FX-8350 @ 4.2GHz",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "Nvidia GeForce GTX 780 or AMD HD 7950 with 3GB VRAM minimum (Support of Vulkan 1.1 required)",
+      "minimum_storage": "55 GB",
+      "recommended_cpu": "Intel Core i5-6600 @ 3.3 GHz or AMD Ryzen 3 1300 X @ 3.4 GHz",
+      "recommended_ram": "12 GB",
+      "recommended_gpu": "Nvidia GeForce GTX 1060 or AMD Radeon RX 580 with 4GB VRAM minimum (Support of Vulkan 1.1 required)",
+      "recommended_storage": "55 GB"
+    }
+  },
+  {
+    "steam_id": 632360,
+    "name": "Risk of Rain 2",
+    "story": "Procedural",
+    "overview": "Search each stage for equipment before activating its teleporter. Difficulty keeps rising with time, making every detour a bet on whether the next item is worth the delay.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/632360/",
+    "requirements": {
+      "operating_system": "Windows 7 or newer, 64-bit",
+      "minimum_cpu": "Intel Core i3-6100 / AMD FX-8350",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GTX 580 / AMD HD 7870",
+      "minimum_storage": "4 GB",
+      "recommended_cpu": "Intel Core i5-4670K / AMD Ryzen 5 1500X",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "GTX 680 / AMD HD 7970",
+      "recommended_storage": "4 GB"
+    }
+  },
+  {
+    "steam_id": 238960,
+    "name": "Path of Exile",
+    "story": "Linear",
+    "overview": "Socket skill gems into equipment and link them to supports that change how attacks work. A shared passive tree lets two characters with the same starting class develop very different strengths.",
+    "engine": "Grinding Gear Games proprietary engine",
+    "engine_source": "https://www.youtube.com/watch?v=Qxn7p2Hdqy0",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Quad core 2.6GHz x86-compatible",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 650 Ti or ATI Radeon HD 7850",
+      "minimum_storage": "40 GB",
+      "recommended_cpu": "Quad core 3.2GHz x64-compatible",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1050 Ti or ATI Radeon RX560",
+      "recommended_storage": "40 GB"
+    }
+  },
+  {
+    "steam_id": 1144200,
+    "name": "Ready or Not",
+    "story": "Linear",
+    "overview": "Check corners, issue commands and separate civilians from armed suspects. A successful operation depends on restraint and evidence collection as much as speed and accuracy.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/1144200/",
+    "requirements": {
+      "operating_system": "Windows 10, Windows 11",
+      "minimum_cpu": "Intel Core i5-4430 / AMD FX-6300",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 960 2GB / AMD Radeon R7 370 2GB",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "AMD Ryzen 5-1600 / Intel Core i5-7600K",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Nvidia GTX 1060 6GB or better",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 1229490,
+    "name": "ULTRAKILL",
+    "story": "Linear",
+    "overview": "Swap weapons midair and parry incoming attacks as you descend through Hell. Fresh blood restores health at close range, giving an injured player a reason to push forward.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1229490/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "2.4 GHz Dual Core Processor Or Higher",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GeForce GTX 560 Or Equivalent",
+      "minimum_storage": "3 GB",
+      "recommended_cpu": "3.1 GHz Quad Core Processor Or Higher",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Geforce GTX 970 Or Equivalent",
+      "recommended_storage": "3 GB"
+    }
+  },
+  {
+    "steam_id": 107410,
+    "name": "Arma 3",
+    "story": "Sandbox",
+    "overview": "Read a map, coordinate infantry with vehicles and judge distance before opening fire. The scenario editor lets groups build their own operations across large Mediterranean islands.",
+    "engine": "Real Virtuality",
+    "engine_source": "https://steamdb.info/app/107410/",
+    "requirements": {
+      "operating_system": "Windows 10 (64-bit)",
+      "minimum_cpu": "Intel Core quad-core or AMD Athlon quad-core",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 660 or AMD Radeon HD 7850 or Intel HD Graphics 4000, with 1 GB video memory",
+      "minimum_storage": "50 GB",
+      "recommended_cpu": "Intel Core i7-7700K or AMD Ryzen 3 3300X or better",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1060 or AMD Radeon RX 580, with 6 GB VRAM, or better",
+      "recommended_storage": "80 GB"
+    }
+  },
+  {
+    "steam_id": 261550,
+    "name": "Mount & Blade II: Bannerlord",
+    "story": "Sandbox",
+    "overview": "Recruit a small warband, trade between towns and build political influence. In battle, you can direct formations from a hillside or join the cavalry charge yourself.",
+    "engine": "TaleWorlds engine",
+    "engine_source": "https://www.taleworlds.com/en/Games/Bannerlord/Blog/25",
+    "requirements": {
+      "operating_system": "Windows 7 (64-bit only)",
+      "minimum_cpu": "Intel Core i3-8100 / AMD Ryzen 3 1200 / Snapdragon X Elite",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "Intel UHD Graphics 630 / NVIDIA GeForce GTX 660 2GB / AMD Radeon HD 7850 2GB",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "Intel Core i5-9600K / AMD Ryzen 5 3600X",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1060 3GB / AMD Radeon RX 580",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 49520,
+    "name": "Borderlands 2",
+    "story": "Linear",
+    "overview": "Pick a Vault Hunter and build around a signature ability. Elemental weapons help break different defenses as you follow Handsome Jack across Pandora alone or with friends.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/49520/",
+    "requirements": {
+      "operating_system": "Windows XP SP3",
+      "minimum_cpu": "2.4 GHz Dual Core Processor",
+      "minimum_ram": "2 GB",
+      "minimum_storage": "13 GB free",
+      "minimum_gpu": "NVIDIA GeForce 8500 /ATI Radeon HD 2600",
+      "recommended_cpu": "2.3 GHz Quad Core processor",
+      "recommended_ram": "2 GB",
+      "recommended_storage": "20 GB free",
+      "recommended_gpu": "NVIDIA GeForce GTX 560 / ATI Radeon HD 5850"
+    }
+  },
+  {
+    "steam_id": 1238840,
+    "name": "Battlefield 1",
+    "story": "Linear",
+    "overview": "Short campaigns move between soldiers and fronts of the First World War. In multiplayer, infantry, aircraft and armored vehicles compete for control of changing battle lines.",
+    "engine": "Frostbite",
+    "engine_source": "https://steamdb.info/app/1238840/",
+    "requirements": {
+      "operating_system": "64-bit Windows 10",
+      "minimum_cpu": "Processor (AMD): AMD FX-6350 Processor (Intel): Intel Core i5 6600K",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "Graphics card (AMD): AMD Radeon HD 7850 2GB Graphics card (NVIDIA): NVIDIA GeForce GTX 660 2GB",
+      "minimum_storage": "50 GB",
+      "recommended_cpu": "Processor (AMD): AMD FX 8350 Wraith Processor (Intel): Intel Core i7 4790 or equivalent",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "Graphics card (AMD): AMD Radeon RX 480 4GB Graphics card (NVIDIA): NVIDIA GeForce GTX 1060 3GB",
+      "recommended_storage": "50 GB"
+    }
+  },
+  {
+    "steam_id": 1222670,
+    "name": "The Sims 4",
+    "story": "Sandbox",
+    "overview": "Design a household down to its floor plan, then watch personalities collide. Careers, friendships and everyday needs give you reasons to remodel as generations pass.",
+    "engine": "SmartSim",
+    "engine_source": "https://en.wikipedia.org/wiki/The_Sims_4",
+    "requirements": {
+      "operating_system": "64 Bit Required. Windows 10",
+      "minimum_cpu": "3.3 GHz Intel Core i3-3220 (2 cores, 4 threads), AMD Ryzen 3 1200 3.1 GHz (4 cores) or better",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "128 MB, Pixel Shader 3.0, GeForce 6600 / Radeon X1300 / Intel GMA X4500 or better",
+      "minimum_storage": "26 GB",
+      "recommended_cpu": "Intel core i5 (4 cores), AMD Ryzen 5 or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "1 GB of Video RAM, NVIDIA GTX 650, AMD Radeon HD 7750, or better",
+      "recommended_storage": "51 GB"
+    }
+  },
+  {
+    "steam_id": 203160,
+    "name": "Tomb Raider Game of the Year",
+    "story": "Linear",
+    "overview": "Shipwrecked on Yamatai, Lara learns to cross cliffs and navigate ruined settlements. New tools open shortcuts and optional tombs in areas you have already visited.",
+    "engine": "Crystal Engine (modified)",
+    "engine_source": "https://en.gamegpu.com/test-gpu/action-fps-tps/tomb-raider-test-gpu?highlight=Wzc3NzAsImMiXQ%3D%3D",
+    "requirements": {
+      "operating_system": "Windows XP Service Pack 3, Windows Vista,7,8 (32bit/64bit)",
+      "minimum_cpu": "Dual core CPU: AMD Athlon64 X2 2.1 Ghz (4050+), Intel Core2 Duo 1.86 Ghz (E6300)",
+      "minimum_ram": "1 GB (Vista 2 GB)",
+      "minimum_gpu": "DirectX 9 graphics card with 512Mb Video RAM: AMD Radeon HD 2600 XT, nVidia 8600",
+      "minimum_storage": "12 GB HD space",
+      "recommended_cpu": "Quad core CPU: AMD Phenom II X4 955, Intel Core i5-750",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "DirectX 11 graphics card with 1GB Video RAM: AMD Radeon HD 5870, nVidia GTX 480",
+      "recommended_storage": "12 GB HD space"
+    }
+  },
+  {
+    "steam_id": 477160,
+    "name": "Human Fall Flat",
+    "story": "No Story",
+    "overview": "Control each arm separately to grab ledges, ropes and other players. Wobbly movement makes even a simple job like getting a crate across a gap an exercise in improvisation.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/477160/",
+    "requirements": {
+      "operating_system": "Windows XP/Vista/7/8/8.1/10 x86 and x64",
+      "minimum_cpu": "Core 2 Duo E6750 or Athlon 64 X2 6000+ or equivalent",
+      "minimum_ram": "1024 MB",
+      "minimum_gpu": "GeForce GT 740 (2048 MB) or equivalent | Radeon HD 5770 (1024 MB)",
+      "minimum_storage": "500 MB",
+      "recommended_cpu": "Intel Core2 Quad Q9300 (4 * 2500) or equivalent | AMD A10-5800K APU (4*3800) or equivalent",
+      "recommended_ram": "2048 MB",
+      "recommended_gpu": "GeForce GTX 460 (1024 MB) or equivalent | Radeon HD 7770 (1024 MB)",
+      "recommended_storage": "500 MB"
+    }
+  },
+  {
+    "steam_id": 270880,
+    "name": "American Truck Simulator",
+    "story": "Sandbox",
+    "overview": "Choose a freight contract, couple a trailer and follow highways through the United States. Precise parking earns extra experience, while longer routes demand careful fuel and rest planning.",
+    "engine": "Prism3D",
+    "engine_source": "https://steamdb.info/app/270880/",
+    "requirements": {
+      "operating_system": "Windows 10 64-bit",
+      "minimum_cpu": "Intel Core i5-6400 or AMD Ryzen 3 1200 or similar",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 660 or AMD Radeon RX 460 or Intel HD 630 (2GB VRAM)",
+      "minimum_storage": "25 GB",
+      "recommended_cpu": "Intel Core i5-9600 or AMD Ryzen 5 3600 or similar",
+      "recommended_ram": "12 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1660 or AMD Radeon RX 590 (2GB VRAM)",
+      "recommended_storage": "25 GB"
+    }
+  },
+  {
+    "steam_id": 1332010,
+    "name": "Stray",
+    "story": "Linear",
+    "overview": "A small drone translates conversations and interacts with machinery while the cat explores rooftops and narrow passages. Following the robots' clues gradually reveals what happened to the sealed city.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/1332010/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Intel Core i5-2300 | AMD FX-6350",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 650 Ti, 2 GB | AMD Radeon R7 360, 2 GB",
+      "minimum_storage": "10 GB",
+      "recommended_cpu": "Intel Core i5-8400 | AMD Ryzen 5 2600",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 780, 3 GB | AMD Radeon R9 290X, 4 GB",
+      "recommended_storage": "10 GB"
+    }
+  },
+  {
+    "steam_id": 518790,
+    "name": "theHunter: Call of the Wild",
+    "story": "Sandbox",
+    "overview": "Follow tracks and calls through large reserves. Wind direction, cover and the way an animal moves all affect whether you can close the distance for a clean shot.",
+    "engine": "Apex Engine",
+    "engine_source": "https://steamdb.info/app/518790/",
+    "requirements": {
+      "operating_system": "64bit OS - Windows 7",
+      "minimum_cpu": "Intel i3-4170",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "NVIDIA GTX 660 / ATI HD7870 - 1GB VRAM",
+      "minimum_storage": "140 GB",
+      "recommended_cpu": "Intel i7 quad-core",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVidia GTX 760 / R9 270x - 4GB VRAM",
+      "recommended_storage": "140 GB"
+    }
+  },
+  {
+    "steam_id": 2183900,
+    "name": "Warhammer 40,000: Space Marine 2",
+    "story": "Linear",
+    "overview": "As Titus, alternate between gunfire and close combat to break through Tyranid swarms. Separate operations let a squad combine specialized classes on missions connected to the campaign.",
+    "engine": "Swarm Engine",
+    "engine_source": "https://en.wikipedia.org/wiki/Warhammer_40%2C000%3A_Space_Marine_2",
+    "requirements": {
+      "operating_system": "Windows 10 (1903 min)/11 64-bit",
+      "minimum_cpu": "AMD Ryzen 5 2600X / Intel Core i5-8600K",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "6 GB VRAM, AMD Radeon RX 580 / Nvidia GeForce GTX 1060",
+      "minimum_storage": "75 GB",
+      "recommended_cpu": "AMD Ryzen 7 5800X / Intel Core i7-12700",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "8 GB VRAM, AMD Radeon RX 6800 XT / Nvidia GeForce RTX 3070",
+      "recommended_storage": "75 GB"
+    }
+  },
+  {
+    "steam_id": 393380,
+    "name": "Squad",
+    "story": "No Story",
+    "overview": "Squad leaders coordinate by radio while infantry build forward positions and crews move supplies. Keeping a spawn point supplied can determine who controls the next objective.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/393380/",
+    "requirements": {
+      "operating_system": "Windows 10 (x64)",
+      "minimum_cpu": "Intel Core i5-8400, AMD Ryzen 3600",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "Nvidia GTX 1060 6GB, AMD Radeon RX 580 with at least 6GB of VRAM",
+      "minimum_storage": "65 GB",
+      "recommended_cpu": "Intel Core i5-12400, AMD Ryzen 5600",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "Nvidia GeForce RTX 3060, AMD Radeon RX 6600 XT",
+      "recommended_storage": "65 GB"
+    }
+  },
+  {
+    "steam_id": 508440,
+    "name": "Totally Accurate Battle Simulator",
+    "story": "Sandbox",
+    "overview": "Spend a fixed budget on an army and watch the simulation unfold. Moving a single unit or changing the terrain can turn an orderly formation into a chain reaction.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/508440/",
+    "requirements": {
+      "operating_system": "Windows 7",
+      "minimum_cpu": "Intel Core i5-2400 @ 3.1 GHz or AMD FX-6300 @ 3.5 GHz or equivalent",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 670 or AMD R9 270 (2GB VRAM with Shader Model 5.0 or better)",
+      "minimum_storage": "4 GB",
+      "recommended_cpu": "Intel Core i7-4770 @ 3.4 GHz or AMD Ryzen 5 1600 @ 3.2 GHz or equivalent",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 970 or AMD R9 290X (4GB VRAM with Shader Model 5.0 or better)",
+      "recommended_storage": "6 GB"
+    }
+  },
+  {
+    "steam_id": 3590,
+    "name": "Plants vs. Zombies GOTY Edition",
+    "story": "Linear",
+    "overview": "Sunflowers fund your defenses, but every row needs protection. Night stages, pools and rooftops change where plants can grow and which combinations can stop the next wave.",
+    "engine": "PopCap Games Framework",
+    "engine_source": "https://steamdb.info/app/3590/",
+    "requirements": {
+      "operating_system": "Windows XP/Vista/7",
+      "minimum_cpu": "1.2GHz+ processor",
+      "minimum_ram": "1GB of",
+      "minimum_gpu": "128MB of video memory, 16-bit or 32-bit color quality",
+      "minimum_storage": "65+ MB"
+    }
+  },
+  {
+    "steam_id": 311210,
+    "name": "Call of Duty: Black Ops III",
+    "story": "Linear",
+    "overview": "Cybernetic abilities open different routes through campaign encounters. Competitive multiplayer adds specialist powers, while Zombies asks a team to manage points and defenses across increasingly dangerous rounds.",
+    "engine": "IW Engine",
+    "engine_source": "https://steamdb.info/app/311210/",
+    "requirements": {
+      "operating_system": "Windows 7 64-Bit / Windows 8 64-Bit / Windows 8.1 64-Bit",
+      "minimum_cpu": "Intel Core i3-530 @ 2.93 GHz / AMD Phenom II X4 810 @ 2.60 GHz",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 470 @ 1GB / ATI Radeon HD 6970 @ 1GB",
+      "minimum_storage": "100 GB"
+    }
+  },
+  {
+    "steam_id": 433340,
+    "name": "Slime Rancher",
+    "story": "Sandbox",
+    "overview": "Collect slimes with a vacuum pack, learn their diets and sell the plorts they produce. Mixing species can save space, but careless feeding puts an entire ranch at risk.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/433340/",
+    "requirements": {
+      "operating_system": "Windows 7+",
+      "minimum_cpu": "2.2GHz Dual Core",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "512MB VRAM",
+      "minimum_storage": "1 GB"
+    }
+  },
+  {
+    "steam_id": 457140,
+    "name": "Oxygen Not Included",
+    "story": "Sandbox",
+    "overview": "Trace gases, liquids and heat through a colony carved into rock. A machine that solves an oxygen shortage can create a temperature problem several cycles later.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/457140/",
+    "requirements": {
+      "operating_system": "Windows 10 version 21H1 or later",
+      "minimum_cpu": "Dual Core 2 GHz",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "Intel HD 4600 (AMD or NVIDIA equivalent)",
+      "minimum_storage": "3 GB",
+      "recommended_cpu": "Intel Core i7-8700K or equivalent",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "Dedicated graphic card with 2GB VRAM",
+      "recommended_storage": "3 GB"
+    }
+  },
+  {
+    "steam_id": 534380,
+    "name": "Dying Light 2 Stay Human: Reloaded Edition",
+    "story": "Branching",
+    "overview": "Parkour links rooftops above streets full of infected. Assigning infrastructure to a faction changes the tools available in a district and influences the city's future.",
+    "engine": "C-Engine",
+    "engine_source": "https://techland.net/news/dying-light-2-at-e3-2018",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Intel Core i3-9100 / AMD Ryzen 3 2300X",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 1050 Ti / AMD Radeon RX 560 (4GB VRAM)",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "AMD / Intel CPU running at 3.6 GHz or higher: AMD Ryzen 5 3600X or Intel i5-8600K or newer",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce RTX 2060 6GB or AMD RX Vega 56 8GB or newer",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 48700,
+    "name": "Mount & Blade: Warband",
+    "story": "Sandbox",
+    "overview": "Build a reputation in Calradia by taking contracts or serving a ruler. Companions develop useful skills, and a strong army can eventually support a claim to a kingdom.",
+    "engine": "TaleWorlds in-house engine",
+    "engine_source": "https://www.taleworlds.com/en/Games/Bannerlord/Blog/47",
+    "requirements": {
+      "operating_system": "Windows XP",
+      "minimum_cpu": "Intel Pentium 4 2.0 GHz or AMD 2.5 GHz",
+      "minimum_ram": "512MB",
+      "minimum_gpu": "3D graphics card with 64MB RAM",
+      "minimum_storage": "100 MB",
+      "recommended_cpu": "Intel Core Duo 2.0 GHz or AMD Athlon 64 X2 3600+",
+      "recommended_ram": "1GB",
+      "recommended_gpu": "NVIDIA GeForce FX 5200, ATI Radeon 9600, or better",
+      "recommended_storage": "100MB"
+    }
+  },
+  {
+    "steam_id": 240,
+    "name": "Counter-Strike: Source",
+    "story": "No Story",
+    "overview": "One team plants a bomb or guards hostages while the other tries to intervene. Shared round economies make saving a weapon a tactical decision with consequences for teammates.",
+    "engine": "Source",
+    "engine_source": "https://steamdb.info/app/240/",
+    "requirements": {
+      "operating_system": "Windows XP / Vista / 7",
+      "minimum_cpu": "1.7 GHz with SSE",
+      "minimum_ram": "512 MB",
+      "minimum_gpu": "DirectX 8.1",
+      "recommended_cpu": "Pentium 4 3 GHz+",
+      "recommended_ram": "1 GB",
+      "recommended_gpu": "DirectX 9"
+    }
+  },
+  {
+    "steam_id": 262060,
+    "name": "Darkest Dungeon",
+    "story": "Procedural",
+    "overview": "Choose a party order before entering a dungeon, because each skill works from specific positions. Survivors bring stress and afflictions home, forcing difficult decisions about the next expedition.",
+    "engine": "Red Hook custom C++ engine",
+    "engine_source": "https://80.lv/articles/red-hook-studios-talks-about-the-creation-of-darkest-dungeon",
+    "requirements": {
+      "operating_system": "Windows XP",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "Open GL 3.2+ Compliant",
+      "minimum_storage": "2 GB",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "Open GL 3.2+ Compliant",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 362890,
+    "name": "Black Mesa",
+    "story": "Linear",
+    "overview": "Follow Gordon Freeman from the research facility to the alien landscapes of Xen. Redesigned encounters and expanded environments give familiar weapons new uses in this retelling of Half-Life.",
+    "engine": "Source",
+    "engine_source": "https://steamdb.info/app/362890/",
+    "requirements": {
+      "operating_system": "Windows 10 or Newer",
+      "minimum_cpu": "2.6 Dual Core Processor or Greater",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "2 GB Dedicated Video Card or Greater",
+      "minimum_storage": "35 GB",
+      "recommended_cpu": "3.2 Quad Core Processor or Greater",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "4 GB Dedicated Video Card or Greater",
+      "recommended_storage": "35 GB"
+    }
+  },
+  {
+    "steam_id": 244210,
+    "name": "Assetto Corsa",
+    "story": "No Story",
+    "overview": "Learn braking points on laser-scanned circuits and adjust tire pressures, gearing and suspension. Switching from a road car to a racing prototype changes how much speed each corner can carry.",
+    "engine": "Kunos proprietary engine",
+    "engine_source": "https://www.reddit.com/r/assettocorsa/comments/1bvo0ty",
+    "requirements": {
+      "operating_system": "Windows 7 Sp1 - 8 - 8.1 - 10",
+      "minimum_cpu": "AMD Athlon X2 2.8 GHZ, Intel Core 2 Duo 2.4 GHZ",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "DirectX 10.1 (e.g. AMD Radeon HD 6450, Nvidia GeForce GT 460)",
+      "minimum_storage": "15 GB",
+      "recommended_cpu": "AMD Six-Core CPU, Intel Quad-Core CPU",
+      "recommended_ram": "6 GB",
+      "recommended_gpu": "DirectX 11 (e.g. AMD Radeon 290x, Nvidia GeForce GTX 970)",
+      "recommended_storage": "30 GB"
+    }
+  },
+  {
+    "steam_id": 1167630,
+    "name": "Teardown",
+    "story": "Sandbox",
+    "overview": "Break through buildings and position vehicles before touching the first alarm. Once the countdown begins, the route you prepared becomes a race through the wreckage.",
+    "engine": "Custom voxel engine",
+    "engine_source": "https://www.teardowngame.com/faq.html",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Quad Core CPU",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 1060 or similar. 4 Gb VRAM.",
+      "minimum_storage": "12 GB",
+      "recommended_cpu": "Intel Core i7 or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1080 or similar. 4 Gb VRAM.",
+      "recommended_storage": "12 GB"
+    }
+  },
+  {
+    "steam_id": 8930,
+    "name": "Sid Meier's Civilization V",
+    "story": "Sandbox",
+    "overview": "Expand across a hex map and decide which technologies and policies will support your ambitions. A cultural or scientific victory can reward very different investments from a military campaign.",
+    "engine": "Firaxis in-house engine",
+    "engine_source": "https://aspyr.com/games/sid-meiers-civilization-v",
+    "requirements": {
+      "operating_system": "Windows Vista SP2/ Windows 7",
+      "minimum_cpu": "Intel Core 2 Duo 1.8 GHz or AMD Athlon X2 64 2.0 GHz",
+      "minimum_ram": "2GB",
+      "minimum_gpu": "256 MB ATI HD 2600 XT / GeForce 7900 GS or Core i3 integrated graphics or better",
+      "minimum_storage": "8 GB Free",
+      "recommended_cpu": "1.8 GHz Quad Core CPU",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "512 MB ATI 4800 series or better, 512 MB nVidia 9800 series or better",
+      "recommended_storage": "8 GB Free"
+    }
+  },
+  {
+    "steam_id": 391220,
+    "name": "Rise of the Tomb Raider",
+    "story": "Linear",
+    "overview": "Lara searches Siberia for a lost city while a rival organization closes in. Optional challenge tombs trade firefights for puzzles involving water, machinery and the landscape.",
+    "engine": "Foundation",
+    "engine_source": "https://en.wikipedia.org/wiki/Rise_of_the_Tomb_Raider",
+    "requirements": {
+      "operating_system": "Windows 7 64bit",
+      "minimum_cpu": "Intel Core i3-2100 or AMD equivalent",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "NVIDIA GTX 650 2GB or AMD HD7770 2GB",
+      "minimum_storage": "25 GB",
+      "recommended_cpu": "Intel Core i7-3770K",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GTX 980Ti 2560x1440 or NVIDIA GTX 970 1920x1080",
+      "recommended_storage": "25 GB"
+    }
+  },
+  {
+    "steam_id": 281990,
+    "name": "Stellaris",
+    "story": "Sandbox",
+    "overview": "Survey nearby systems and make first contact with alien societies. Ethics and diplomacy shape your empire's options when borders meet and a crisis spreads across the galaxy.",
+    "engine": "Clausewitz",
+    "engine_source": "https://steamdb.info/app/281990/",
+    "requirements": {
+      "operating_system": "Windows 10 Home 64 Bit",
+      "minimum_cpu": "Intel iCore i3-530 or AMD FX-6350",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GTX 460 / Radeon HD 5870 (1 GB VRAM) / RX Vega 11 / Intel HD 4600",
+      "minimum_storage": "10 GB",
+      "recommended_cpu": "Intel iCore i5-3570K or AMD Ryzen 5 2400G",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "Nvidia GeForce GTX 560 Ti (1GB VRAM) or AMD Radeon R7 370 (2 GB VRAM)",
+      "recommended_storage": "10 GB"
+    }
+  },
+  {
+    "steam_id": 220200,
+    "name": "Kerbal Space Program",
+    "story": "Sandbox",
+    "overview": "Assemble stages in the hangar and test whether the craft can reach orbit. Maneuver nodes help plan transfers, but a safe return also depends on fuel, heat and parachutes.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/220200/",
+    "requirements": {
+      "operating_system": "Windows 7 SP1+",
+      "minimum_cpu": "Core 2 Duo 2.0 Ghz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "DX10 (SM 4.0) capable, 512MB VRAM",
+      "minimum_storage": "3 GB HD space",
+      "recommended_cpu": "Core i5",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "DX10 (SM 4.0) capable, 1GB VRAM",
+      "recommended_storage": "4 GB HD space"
+    }
+  },
+  {
+    "steam_id": 601150,
+    "name": "Devil May Cry 5",
+    "story": "Linear",
+    "overview": "Nero, Dante and V share a campaign but approach combat differently. Switch weapons, time evasions and vary attacks to keep the style rank climbing through each encounter.",
+    "engine": "RE Engine",
+    "engine_source": "https://steamdb.info/app/601150/",
+    "requirements": {
+      "operating_system": "WINDOWS 10 (64-BIT Required)",
+      "minimum_cpu": "Intel Core i5-4460, AMD FX-6300, or better",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 760 or AMD Radeon R7 260x with 2GB Video RAM, or better",
+      "minimum_storage": "35 GB",
+      "recommended_cpu": "Intel Core i7-3770, AMD FX-9590, or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1060 with 6GB VRAM, AMD Radeon RX 480 with 8GB VRAM, or better",
+      "recommended_storage": "35 GB"
+    }
+  },
+  {
+    "steam_id": 70,
+    "name": "Half-Life",
+    "story": "Linear",
+    "overview": "A failed experiment cuts Gordon Freeman off from the surface. The escape unfolds through laboratories and industrial spaces where machinery, alien creatures and military squads often collide.",
+    "engine": "GoldSrc",
+    "engine_source": "https://steamdb.info/app/70/",
+    "requirements": {
+      "operating_system": "Windows XP",
+      "minimum_cpu": "500 MHz",
+      "minimum_ram": "96 MB",
+      "minimum_gpu": "16 MB",
+      "recommended_cpu": "800 MHz",
+      "recommended_ram": "128 MB",
+      "recommended_gpu": "32 MB+"
+    }
+  },
+  {
+    "steam_id": 1222680,
+    "name": "Need for Speed Heat",
+    "story": "Linear",
+    "overview": "Daytime races earn money for parts, while illegal night events build reputation. A long pursuit can wipe out the night's gains before you reach a garage.",
+    "engine": "Frostbite",
+    "engine_source": "https://steamdb.info/app/1222680/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "FX-6350 or Equivalent; Core i5-3570 or Equivalent",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "AMD: Radeon 7970/Radeon R9 280x or Equivalent; NVIDIA: GeForce GTX 760 or Equivalent",
+      "minimum_storage": "50 GB",
+      "recommended_cpu": "Ryzen 3 1300X or Equivalent; Core i7-4790 or Equivalent",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "AMD: Radeon RX 480 or Equivalent; NVIDIA: GeForce GTX 1060 or Equivalent",
+      "recommended_storage": "50 GB"
+    }
+  },
+  {
+    "steam_id": 1942280,
+    "name": "Brotato",
+    "story": "Procedural",
+    "overview": "Equip up to six weapons and survive short waves in a crowded arena. Each character changes the value of familiar upgrades, from extra range to harvesting more resources.",
+    "engine": "Godot",
+    "engine_source": "https://steamdb.info/app/1942280/",
+    "requirements": {
+      "operating_system": "Windows 7+",
+      "minimum_cpu": "2 Ghz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "128MB, OpenGL 3+",
+      "minimum_storage": "200 MB"
+    }
+  },
+  {
+    "steam_id": 361420,
+    "name": "ASTRONEER",
+    "story": "Sandbox",
+    "overview": "Reshape terrain and extend oxygen lines into caves to gather resources. A network of printers, power sources and launch sites eventually connects bases across several planets.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/361420/",
+    "requirements": {
+      "operating_system": "Windows 10 (64-bit)",
+      "minimum_cpu": "X64 Dual Core CPU, 2+ GHz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Discrete Non Mobile GPU with 1 GB Ram",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "X64 Quad Core CPU, 3+ GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Discrete Non Mobile GPU with 2 GB RAM",
+      "recommended_storage": "4 GB"
+    }
+  },
+  {
+    "steam_id": 2622380,
+    "name": "ELDEN RING NIGHTREIGN",
+    "story": "Procedural",
+    "overview": "A shrinking safe zone pushes the party toward a boss each night. Choose which camps to raid and how to distribute weapons before confronting the expedition's Nightlord.",
+    "engine": "FromSoftware in-house engine",
+    "engine_source": "https://www.global-esports.news/new-world/elden-ring-nightreign-at-least-the-pc-requirements-should-be-a-piece-of-cake-for-most-people/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Intel Core i5-10600 / AMD RYZEN 5 5500",
+      "minimum_ram": "12 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 1060 3GB / AMD Radeon RX 580 4GB",
+      "minimum_storage": "30 GB",
+      "recommended_cpu": "Intel Core i5-11500 / AMD RYZEN 5 5600",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1070 8GB / AMD Radeon RX Vega-56 8GB",
+      "recommended_storage": "30 GB"
+    }
+  },
+  {
+    "steam_id": 2835570,
+    "name": "Buckshot Roulette",
+    "story": "No Story",
+    "overview": "Track the number of live and blank shells as a shotgun changes hands. Items reveal information or alter the stakes, turning a dangerous guess into a calculated move.",
+    "engine": "Godot",
+    "engine_source": "https://80.lv/articles/buckshot-roulette-developer-on-making-the-game-solo-feedback-success",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Intel Core i3",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "Relatively modern dedicated graphics card (Vulkan support required)",
+      "minimum_storage": "500 MB",
+      "recommended_cpu": "Intel Core i5",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "Relatively modern dedicated graphics card (Vulkan support required)",
+      "recommended_storage": "500 MB"
+    }
+  },
+  {
+    "steam_id": 219150,
+    "name": "Hotline Miami",
+    "story": "Linear",
+    "overview": "A mask changes your abilities before each assignment. Rooms can be cleared in seconds, but a missed throw or a noisy shot can send you back to the doorway.",
+    "engine": "GameMaker",
+    "engine_source": "https://steamdb.info/app/219150/",
+    "requirements": {
+      "operating_system": "Microsoft Windows XP / Vista / 7",
+      "minimum_cpu": "1.2GHz processor",
+      "minimum_ram": "512 MB",
+      "minimum_gpu": "DirectX 8-compatible graphics card with at least 32MB of video memory",
+      "minimum_storage": "250 MB HD space",
+      "recommended_cpu": "1.4GHz processor or faster",
+      "recommended_ram": "1 GB",
+      "recommended_gpu": "DirectX 8-compatible graphics card with at least 32MB of video memory",
+      "recommended_storage": "250 MB HD space"
+    }
+  },
+  {
+    "steam_id": 323190,
+    "name": "Frostpunk",
+    "story": "Branching",
+    "overview": "A generator keeps the last city warm as temperatures fall. Decide who works, who receives treatment and which emergency laws will outlast the immediate crisis.",
+    "engine": "Liquid",
+    "engine_source": "https://steamdb.info/app/323190/",
+    "requirements": {
+      "operating_system": "Windows 7/8/10 64-bit",
+      "minimum_cpu": "3.2 GHz Dual Core Processor",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GeForce GTX 660, Radeon R7 370 or equivalent with 2 GB of video RAM",
+      "minimum_storage": "8 GB",
+      "recommended_cpu": "3.2 GHz Quad Core Processor",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GeForce 970, Radeon RX 580 or equivalent with 4GB of video RAM",
+      "recommended_storage": "8 GB"
+    }
+  },
+  {
+    "steam_id": 204360,
+    "name": "Castle Crashers",
+    "story": "Linear",
+    "overview": "Choose a knight and fight across hand-drawn battlefields with melee attacks and magic. Friends can revive each other during a level and then compete for its reward.",
+    "engine": "The Behemoth custom engine",
+    "engine_source": "https://www.reddit.com/r/vitahacks/comments/1xil20f/updated_castle_crashers_vita_edition/",
+    "requirements": {
+      "operating_system": "Microsoft Windows 10",
+      "minimum_cpu": "Intel Core 2 Duo 2GHz+ or better",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "2GB RAM",
+      "minimum_storage": "512 MB HD space"
+    }
+  },
+  {
+    "steam_id": 397540,
+    "name": "Borderlands 3",
+    "story": "Linear",
+    "overview": "Leave Pandora to hunt Vaults across several planets. Weapons with alternate firing modes and flexible character builds give a group many ways to handle the same boss.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/397540/",
+    "requirements": {
+      "operating_system": "Windows 7/10 (latest service pack)",
+      "minimum_cpu": "AMD FX-8350 or Intel i5-3570",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "AMD Radeon HD 7970 or NVIDIA GeForce GTX 680 2 GB",
+      "minimum_storage": "75 GB",
+      "recommended_cpu": "AMD Ryzen 5 2600 (Intel i7-4770)",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "AMD Radeon RX 590 or NVIDIA GeForce GTX 1060 6GB",
+      "recommended_storage": "75 GB"
+    }
+  },
+  {
+    "steam_id": 582160,
+    "name": "Assassin's Creed Origins",
+    "story": "Linear",
+    "overview": "Bayek's search for answers takes him through Ptolemaic Egypt. Scout forts from above with Senu, investigate local conflicts and choose a route through each guarded area.",
+    "engine": "Anvil",
+    "engine_source": "https://steamdb.info/app/582160/",
+    "requirements": {
+      "operating_system": "Windows 10 (64-bit versions only)",
+      "minimum_cpu": "Intel Core i5-2400s @ 2.5 GHz or AMD FX-6350 @ 3.9 GHz or equivalent",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 660 or AMD R9 270 (2048 MB VRAM with Shader Model 5.0 or better)",
+      "minimum_storage": "42 GB",
+      "recommended_cpu": "Intel Core i7- 3770 @ 3.5 GHz or AMD FX-8350 @ 4.0 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 760 or AMD R9 280X (3GB VRAM with Shader Model 5.0 or better)",
+      "recommended_storage": "42 GB"
+    }
+  },
+  {
+    "steam_id": 1304930,
+    "name": "The Outlast Trials",
+    "story": "Open Ended",
+    "overview": "Inside Murkoff's facility, complete unsettling tasks while enemies patrol the rooms. Teammates can distract pursuers or provide cover when a trial forces someone to stand still.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/1304930/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Intel Core i7-3770 or AMD Ryzen 5 1400",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 650 Ti, 2 GB or Radeon R7 360, 2 GB or Intel Arc A310, 4GB",
+      "minimum_storage": "80 GB",
+      "recommended_cpu": "Intel Core i7-6700K or AMD Ryzen 5 2600X",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1660, 6 GB or AMD Radeon RX Vega 56, 8 GB or Intel Arc A580, 8GB",
+      "recommended_storage": "80 GB"
+    }
+  },
+  {
+    "steam_id": 305620,
+    "name": "The Long Dark",
+    "story": "Open Ended",
+    "overview": "Exposure, hunger and fatigue make even a short walk across a frozen lake a decision worth planning. Choose a guided survival story or set your own goals in the wilderness.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/305620/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Dual-Core Intel i5 CPU @ 2GHz+",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Intel 4xxx Series w/ 512MB VRAM or better",
+      "minimum_storage": "7 GB",
+      "recommended_cpu": "Intel i7 CPU @ 2.6GHz or higher",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "nVidia GTX 555 w/ 1GB VRAM or better",
+      "recommended_storage": "7 GB"
+    }
+  },
+  {
+    "steam_id": 1604030,
+    "name": "V Rising",
+    "story": "Sandbox",
+    "overview": "Hunt powerful enemies to unlock abilities and crafting stations. The castle offers shelter during daylight, but an expedition that runs late can leave you stranded between patches of shade.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1604030/",
+    "requirements": {
+      "operating_system": "Windows 10 64 bit",
+      "minimum_cpu": "Intel Core i5-6600, 3.3 GHz or AMD Ryzen 5 1500X, 3.5 GHz",
+      "minimum_ram": "12 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 750 Ti (Maxwell or newer), 2 GB or AMD Radeon R7 360, 2 GB",
+      "minimum_storage": "19 GB",
+      "recommended_cpu": "Intel Core i5-11600K, 3.9 GHz or AMD Ryzen 5 5600X, 3.7 GHz",
+      "recommended_ram": "12 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1070, 8 GB or AMD Radeon RX 590, 8 GB",
+      "recommended_storage": "19 GB"
+    }
+  },
+  {
+    "steam_id": 233860,
+    "name": "Kenshi",
+    "story": "Sandbox",
+    "overview": "Start as a vulnerable wanderer and build a squad through experience. Trade routes, faction disputes and injuries create personal histories without prescribing a final destination.",
+    "engine": "OGRE",
+    "engine_source": "https://steamdb.info/app/233860/",
+    "requirements": {
+      "operating_system": "64-bit Windows",
+      "minimum_cpu": "Dual-core 64-bit",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "Pixel shader 5.0 capable card",
+      "minimum_storage": "14GB HD space",
+      "recommended_cpu": "Quad-core 64-bit",
+      "recommended_ram": "16 GB",
+      "recommended_storage": "14 GB SSD"
+    }
+  },
+  {
+    "steam_id": 219740,
+    "name": "Don't Starve",
+    "story": "Procedural",
+    "overview": "Explore a different wilderness on each attempt. Learn what to gather before dusk, prepare for seasonal changes and keep an eye on sanity as well as hunger.",
+    "engine": "Klei custom engine",
+    "engine_source": "https://www.gamedeveloper.com/design/road-to-the-igf-klei-entertainment-s-i-don-t-starve-i-",
+    "requirements": {
+      "operating_system": "Windows XP/Vista/Windows 7/Windows 8",
+      "minimum_cpu": "1.7+ GHz or better",
+      "minimum_ram": "1+ gigs of RAM GB",
+      "minimum_gpu": "Radeon HD5450 or better; 256 MB or higher",
+      "minimum_storage": "500 MB HD space"
+    }
+  },
+  {
+    "steam_id": 1203620,
+    "name": "Enshrouded",
+    "story": "Sandbox",
+    "overview": "Venture into the deadly Shroud on a timer, then return with resources to strengthen a settlement. Rescued craftspeople unlock equipment for longer trips into dangerous regions.",
+    "engine": "Holistic",
+    "engine_source": "https://enshrouded.zendesk.com/hc/en-us/articles/9223654187805-Frequently-Asked-Questions",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Intel Core i5-6400 (2.7 GHz 4 Core) / AMD Ryzen 5 1500X (3.5 GHz 4 Core) or equivalent",
+      "minimum_ram": "16 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 1060 (req. 6GB VRAM) / AMD Radeon RX 580 (req. 6GB VRAM) / Intel ARC A380",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "Intel i7-8700 (3.7 GHz 6 Core) / AMD Ryzen 7 2700X (3.7 GHz 8 Core) or equivalent",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA RTX 2070 Super (req. 6GB VRAM) / AMD Radeon RX 6700 XT (req. 6GB VRAM) / Intel ARC A770",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 674940,
+    "name": "Stick Fight: The Game",
+    "story": "No Story",
+    "overview": "Gravity and moving platforms are as dangerous as the weapons scattered across each stage. Short rounds reward anyone who can improvise when the floor gives way.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/674940/",
+    "requirements": {
+      "operating_system": "10, 8, 7",
+      "minimum_cpu": "2GHz",
+      "minimum_ram": "1 GB",
+      "minimum_storage": "400 MB"
+    }
+  },
+  {
+    "steam_id": 1643320,
+    "name": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+    "story": "Branching",
+    "overview": "Travel through the Chornobyl Exclusion Zone as Skif. Anomaly fields conceal valuable artifacts, while competing factions offer deals that can change which routes remain open.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/1643320/",
+    "requirements": {
+      "operating_system": "Windows 10 x64 / Windows 11 x64",
+      "minimum_cpu": "Intel Core i7-7700K / AMD Ryzen 5 1600X",
+      "minimum_ram": "16 GB",
+      "minimum_gpu": "Nvidia GeForce GTX 1060 6GB / AMD Radeon RX 580 8GB / Intel Arc A750",
+      "minimum_storage": "160 GB",
+      "recommended_cpu": "Intel Core i7-11700 / AMD Ryzen 7 5800X",
+      "recommended_ram": "32 GB",
+      "recommended_gpu": "Nvidia GeForce RTX 3070 Ti / Nvidia GeForce RTX 4070 / AMD Radeon RX 6800 XT",
+      "recommended_storage": "160 GB"
+    }
+  },
+  {
+    "steam_id": 244850,
+    "name": "Space Engineers",
+    "story": "Sandbox",
+    "overview": "Build a mining craft block by block and account for mass, thrust and power. Docking it with a station tests whether the connectors and cargo systems actually line up.",
+    "engine": "VRAGE 2",
+    "engine_source": "https://en.wikipedia.org/wiki/Space_Engineers",
+    "requirements": {
+      "operating_system": "Microsoft Windows 10 (latest SP) 64-bit",
+      "minimum_cpu": "Intel i5 @ 3.0 GHz or higher (or AMD equivalent)",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "Geforce 750/Radeon R9 270X or higher",
+      "minimum_storage": "35 GB",
+      "recommended_cpu": "Intel Quad Core i7 @ 4.5 GHz or higher (or AMD equivalent)",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "Geforce 1070 GTX / Radeon RX Vega 56 or higher",
+      "recommended_storage": "35 GB"
+    }
+  },
+  {
+    "steam_id": 848450,
+    "name": "Subnautica: Below Zero",
+    "story": "Linear",
+    "overview": "Robin dives beneath the ice to investigate her sister's fate. New equipment makes deeper routes possible, while trips onto land exchange oxygen management for a struggle against the cold.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/848450/",
+    "requirements": {
+      "operating_system": "Windows 7 64-bit",
+      "minimum_cpu": "Intel Core i3 4XXX series / AMD Ryzen 3 2.6ghz+",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "Intel HD 530 or better",
+      "minimum_storage": "15 GB",
+      "recommended_cpu": "Intel Core i5 4XXX series/ AMD Ryzen 5 @ 3Ghz +",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Nvidia 1050 Ti / AMD Radeon 570, 4GB VRAM",
+      "recommended_storage": "15 GB"
+    }
+  },
+  {
+    "steam_id": 581320,
+    "name": "Insurgency: Sandstorm",
+    "story": "No Story",
+    "overview": "Move between objectives with limited ammunition and few chances to recover from a hit. Smoke, suppressive fire and coordinated movement help a squad cross exposed streets.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/581320/",
+    "requirements": {
+      "operating_system": "Windows 10/11 (64 bits)",
+      "minimum_cpu": "Intel Core i5-4440 (3.10GHz)/AMD FX-6300 (3.50GHz)",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 760/AMD Radeon HD 7970",
+      "minimum_storage": "40 GB",
+      "recommended_cpu": "Intel Core i7-8700 (3.20GHz)/AMD Ryzen 7 2700 (3.20GHz)",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 980/AMD Radeon R9 390X",
+      "recommended_storage": "40 GB"
+    }
+  },
+  {
+    "steam_id": 225540,
+    "name": "Just Cause 3",
+    "story": "Linear",
+    "overview": "Rico returns to Medici with a wingsuit and a grappling hook. Tether vehicles to structures or chain aerial maneuvers together to dismantle military installations across the islands.",
+    "engine": "Apex Engine",
+    "engine_source": "https://steamdb.info/app/225540/",
+    "requirements": {
+      "operating_system": "Vista SP2 / Windows 7.1 SP1 / Windows 8.1 (64-bit Operating System Required)",
+      "minimum_cpu": "Intel Core i5-2500k, 3.3GHz / AMD Phenom II X6 1075T 3GHz",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 670 (2GB) / AMD Radeon HD 7870 (2GB)",
+      "minimum_storage": "54 GB",
+      "recommended_cpu": "Intel Core i7-3770, 3.4 GHz / AMD FX-8350, 4.0 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 780 (3GB) / AMD R9 290 (4GB)",
+      "recommended_storage": "54 GB"
+    }
+  },
+  {
+    "steam_id": 286690,
+    "name": "METRO 2033 Redux",
+    "story": "Linear",
+    "overview": "Leave the relative safety of Moscow's underground stations to travel through tunnels and ruined streets. Filters keep your mask working, and valuable ammunition can double as currency.",
+    "engine": "4A Engine",
+    "engine_source": "https://www.youtube.com/watch?v=zdc2H3hsxGs",
+    "requirements": {
+      "operating_system": "Windows 10 or Windows 11 (64-bit)",
+      "minimum_cpu": "Intel Core i5-4690, AMD Ryzen 3 1200, or better",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Nvidia GTX 750 Ti 2 GB, AMD Radeon R7 260X 2 GB, or better",
+      "minimum_storage": "20 GB",
+      "recommended_cpu": "Intel Core i5-8600, AMD Ryzen 5 3600, or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Nvidia GTX 1660 6 GB, AMD Radeon RX 590 8 GB, or better",
+      "recommended_storage": "20 GB"
+    }
+  },
+  {
+    "steam_id": 219990,
+    "name": "Grim Dawn",
+    "story": "Branching",
+    "overview": "Combine two character masteries to specialize a survivor of a supernatural catastrophe. Choosing allies opens faction rewards and can turn another group into a lasting enemy.",
+    "engine": "Titan Quest engine (modified)",
+    "engine_source": "https://www.grimdawn.com/guide/about/introduction/",
+    "requirements": {
+      "operating_system": "Windows XP / Windows Vista / Windows 7 / Windows 8 / Windows 10",
+      "minimum_cpu": "x86 compatible 2.3GHz or faster processor (Intel 2nd generation core i-series or equivalent)",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "512MB NVIDIA GeForce 6800 series or ATI Radeon X800 series or better",
+      "minimum_storage": "5 GB",
+      "recommended_cpu": "x86 compatible 3.2GHz or faster processor (Intel 4th generation core i-series or better)",
+      "recommended_ram": "6 GB",
+      "recommended_gpu": "1.5GB NVIDIA GeForce 500 series or ATI Radeon 6000 series or better",
+      "recommended_storage": "5 GB"
+    }
+  },
+  {
+    "steam_id": 613100,
+    "name": "House Flipper",
+    "story": "Sandbox",
+    "overview": "Small cleaning and repair jobs fund the purchase of neglected properties. Knock down walls, install fixtures and choose furnishings with the preferences of prospective buyers in mind.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/613100/",
+    "requirements": {
+      "operating_system": "Windows 7 (64-bit) or newer",
+      "minimum_cpu": "Intel Core i3 3,20GHz / AMD Phenom II X4 955 3,2 GHz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GeForce GTX 560 / AMD R7-260X",
+      "minimum_storage": "6 GB",
+      "recommended_cpu": "Intel Core i5-8400 / AMD Ryzen 5 1600",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GeForce GTX 970 / AMD Radeon RX 580",
+      "recommended_storage": "6 GB"
+    }
+  },
+  {
+    "steam_id": 1454400,
+    "name": "Cookie Clicker",
+    "story": "Open Ended",
+    "overview": "Manual clicks give way to automated production as the bakery expands. A prestige reset trades current output for permanent benefits, changing the best time to start over.",
+    "engine": "Electron",
+    "engine_source": "https://www.pcgamingwiki.com/wiki/Cookie_Clicker",
+    "requirements": {
+      "operating_system": "Microsoft Windows Server 2008, Windows 7, or Windows 8 Classic",
+      "minimum_cpu": "2.33 GHz x86 or faster, Intel Atom 1.6 GHz or faster for netbooks",
+      "minimum_ram": "512 MB",
+      "minimum_storage": "350 MB"
+    }
+  },
+  {
+    "steam_id": 686810,
+    "name": "Hell Let Loose",
+    "story": "No Story",
+    "overview": "Infantry, armor and reconnaissance units share a shifting front. Officers place spawn points and relay orders, so losing an outpost can matter more than losing a firefight.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/686810/",
+    "requirements": {
+      "operating_system": "Windows 10 64bit",
+      "minimum_cpu": "Intel Core i5-6600/AMD Ryzen 3 1300X",
+      "minimum_ram": "12 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 960 4GB/AMD Radeon R9 380 4GB",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "Intel Core i5-8400/AMD Ryzen 5 2600X",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1060 6GB /AMD Radeon RX 590 8GB",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 1217060,
+    "name": "Gunfire Reborn",
+    "story": "Procedural",
+    "overview": "Pick a hero and combine weapon effects with scrolls and temporary talents. Random rooms and rewards push each run in a different direction, especially with a cooperative team.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1217060/",
+    "requirements": {
+      "operating_system": "Windows 7",
+      "minimum_cpu": "Intel Core i5-6400 / AMD FX-8320",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "GTX 960 / R9 280",
+      "minimum_storage": "4 GB",
+      "recommended_cpu": "Intel Core i5-7500 / AMD Ryzen 5 1400",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GTX 1060 / R9 390",
+      "recommended_storage": "4 GB"
+    }
+  },
+  {
+    "steam_id": 1366540,
+    "name": "Dyson Sphere Program",
+    "story": "Sandbox",
+    "overview": "Start with a few conveyors and automate increasingly complex components. Interstellar logistics eventually let entire planets supply the construction of a structure around a star.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1366540/",
+    "requirements": {
+      "operating_system": "Windows 7(64-Bit)",
+      "minimum_cpu": "i3-530 2.93GHZ 2 Core",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "Dedicated graphics card, GTX 750 Ti 2GB",
+      "minimum_storage": "5 GB",
+      "recommended_cpu": "i9 11900KF8 Core",
+      "recommended_ram": "32 GB",
+      "recommended_gpu": "Dedicated graphics card, GTX 2070",
+      "recommended_storage": "20 GB"
+    }
+  },
+  {
+    "steam_id": 683320,
+    "name": "GRIS",
+    "story": "Linear",
+    "overview": "Color returns in stages as Gris moves through a changing landscape. Her dress takes on new properties that let her withstand storms, break obstacles and reach unfamiliar spaces.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/683320/",
+    "requirements": {
+      "operating_system": "Windows 7 or later",
+      "minimum_cpu": "Core 2 Duo E6750 or Athlon 64 X2 5000+ or equivalent",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Geforce GT 430 (1024 MB) / Radeon HD 5570 (1024 MB)",
+      "minimum_storage": "4 GB"
+    }
+  },
+  {
+    "steam_id": 460930,
+    "name": "Tom Clancy's Ghost Recon Wildlands",
+    "story": "Open Ended",
+    "overview": "Gather intelligence on a cartel across Bolivia and choose which branch to disrupt first. Recon drones and synchronized shots help a squad clear an outpost before reinforcements arrive.",
+    "engine": "Anvil",
+    "engine_source": "https://steamdb.info/app/460930/",
+    "requirements": {
+      "operating_system": "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS",
+      "minimum_cpu": "Intel Core i5-2400S @ 2.5 GHz or AMD FX-4320 @ 4 GHz or equivalent",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX660 / AMD R9 270X (2GB VRAM with Shader Model 5.0 or better)",
+      "minimum_storage": "50 GB",
+      "recommended_cpu": "Intel Core i7- 3770@ 3.5 GHz or AMD FX-8350 @ 4 GHz or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX970/GTX 1060 or AMD R9 390/RX480 (4GB VRAM with Shader Model 5.0 or better)",
+      "recommended_storage": "50 GB"
+    }
+  },
+  {
+    "steam_id": 236850,
+    "name": "Europa Universalis IV",
+    "story": "Sandbox",
+    "overview": "Steer a country through centuries of trade, war and diplomacy. A successful conquest can leave hostile neighbors and an economy that needs years to recover.",
+    "engine": "Clausewitz",
+    "engine_source": "https://steamdb.info/app/236850/",
+    "requirements": {
+      "operating_system": "Windows 10 Home 64 bit",
+      "minimum_cpu": "Intel Core i3-2105 / AMD FX 4300",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "1 GB RAM",
+      "minimum_storage": "6 GB HD space",
+      "recommended_cpu": "Intel Core i3 3240 / AMD FX 8120",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "1 GB RAM",
+      "recommended_storage": "6 GB HD space"
+    }
+  },
+  {
+    "steam_id": 635260,
+    "name": "CarX Drift Racing Online",
+    "story": "No Story",
+    "overview": "Tune a car for controlled slides, then link corners without losing the drift. Tandem driving adds the challenge of matching another driver's speed, angle and line.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/635260/",
+    "requirements": {
+      "operating_system": "Windows 10 or higher",
+      "minimum_cpu": "Intel Core i5-6400 or AMD Ryzen 5 1600",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "GeForce GTX 960 4GB / AMD RX 470 4 GB",
+      "minimum_storage": "8 GB",
+      "recommended_cpu": "Intel Core I5-9400F or AMD Ryzen 5 2600",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "GeForce GTX 1060 3 Gb / AMD RX 580 4GB",
+      "recommended_storage": "8 GB"
+    }
+  },
+  {
+    "steam_id": 222880,
+    "name": "Insurgency",
+    "story": "No Story",
+    "overview": "Capture objectives on foot with a limited equipment budget. Choosing a heavier vest or an extra magazine affects how quickly you can move when a firefight shifts position.",
+    "engine": "Source",
+    "engine_source": "https://steamdb.info/app/222880/",
+    "requirements": {
+      "operating_system": "Windows 7",
+      "minimum_cpu": "Intel Core 2 Duo E6600 or AMD Phenom X3 8750 processor or better",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "512 MB, DirectX 9 and Pixel Shader 3.0",
+      "minimum_storage": "10 GB HD space",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Video card 2048 MB or more",
+      "recommended_storage": "10 GB SSD"
+    }
+  },
+  {
+    "steam_id": 594570,
+    "name": "Total War: WARHAMMER II",
+    "story": "Sandbox",
+    "overview": "Choose a faction with its own campaign rules and battlefield strengths. Manage settlements and diplomacy between real-time battles where flying monsters can bypass a carefully prepared front line.",
+    "engine": "Warscape",
+    "engine_source": "https://steamdb.info/app/594570/",
+    "requirements": {
+      "operating_system": "Windows 7 64Bit",
+      "minimum_cpu": "Intel Core 2 Duo 3.0Ghz",
+      "minimum_ram": "5 GB",
+      "minimum_gpu": "NVIDIA GTX 460 1GB | AMD Radeon HD 5770 1GB | Intel HD4000 @720p",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "Intel Core i5-4570 3.20GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 770 4GB | AMD Radeon R9 290X 4GB @1080p",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 356190,
+    "name": "Middle-earth: Shadow of War",
+    "story": "Linear",
+    "overview": "Build an army from the ranks of enemy captains and lead it against fortified strongholds. Rivals remember earlier encounters and can return with scars, new abilities or a grudge.",
+    "engine": "LithTech",
+    "engine_source": "https://steamdb.info/app/356190/",
+    "requirements": {
+      "operating_system": "Windows 7 SP1 with Platform Update",
+      "minimum_cpu": "AMD FX-4350, 4.2 GHz / Intel Core i5-2300, 2.80 GHz",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "AMD HD 7870, 2 GB / NVIDIA GTX 660, 2 GB",
+      "minimum_storage": "70 GB",
+      "recommended_cpu": "AMD FX-8350, 4.0 GHz / Intel Core i7-3770, 3.4 GHz",
+      "recommended_ram": "12 GB",
+      "recommended_gpu": "AMD RX 480, 4 GB or RX580, 4GB / NVIDIA GTX 970, 4GB or GTX1060, 6GB",
+      "recommended_storage": "70 GB"
+    }
+  },
+  {
+    "steam_id": 211820,
+    "name": "Starbound",
+    "story": "Sandbox",
+    "overview": "Repair a damaged ship and travel between procedurally generated planets. Gather materials below the surface, furnish settlements and follow clues to the history of the galaxy.",
+    "engine": "Chucklefish custom engine",
+    "engine_source": "https://playstarbound.com/faq/",
+    "requirements": {
+      "operating_system": "Windows XP or later",
+      "minimum_cpu": "Core 2 Duo",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "256 MB graphics memory and directx 9.0c compatible gpu",
+      "minimum_storage": "3 GB",
+      "recommended_cpu": "Core i3",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "Discrete GPU capable of directx 9.0c",
+      "recommended_storage": "4 GB"
+    }
+  },
+  {
+    "steam_id": 1150690,
+    "name": "OMORI",
+    "story": "Branching",
+    "overview": "Explore a colorful dream world with friends and confront memories that intrude on it. Emotions affect turn-based combat, and ordinary decisions can lead the story down different paths.",
+    "engine": "RPG Maker",
+    "engine_source": "https://steamdb.info/app/1150690/",
+    "requirements": {
+      "operating_system": "Microsoft Windows 8.1 (32bit/64bit)",
+      "minimum_cpu": "Intel N4100 (or similar) or better",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "DirectX 9/OpenGL 4.1 capable GPU",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "Intel Core i3-6100 or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "OpenGL ES 2.0 hardware driver support required for WebGL acceleration",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 1237950,
+    "name": "STAR WARS Battlefront II",
+    "story": "Linear",
+    "overview": "Follow an Imperial special forces commander through the aftermath of Endor. Multiplayer shifts between eras, with battle points unlocking reinforcements, vehicles and iconic heroes during a match.",
+    "engine": "Frostbite",
+    "engine_source": "https://steamdb.info/app/1237950/",
+    "requirements": {
+      "operating_system": "64-bit Windows 10",
+      "minimum_cpu": "Processor (AMD): AMD FX 6350 Processor (Intel): Intel Core i5 6600K",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "Graphics card (AMD): AMD Radeon HD 7850 2GB Graphics card (NVIDIA): NVIDIA GeForce GTX 660 2GB",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "Processor (AMD): AMD FX 8350 Wraith Processor (Intel): Intel Core i7 6700 or equivalent",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "Graphics card (AMD): AMD Radeon RX 480 4GB Graphics card (NVIDIA): NVIDIA GeForce GTX 1060 3GB",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 2001120,
+    "name": "Split Fiction",
+    "story": "Linear",
+    "overview": "Two writers become trapped in each other's unfinished stories. One partner's new ability often creates the path the other needs, and optional side stories introduce additional cooperative challenges.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/2001120/",
+    "requirements": {
+      "operating_system": "64 bit Windows 10/11",
+      "minimum_cpu": "Intel Core i5-6600K or AMD Ryzen 5 2600X",
+      "minimum_ram": "16 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 970 - 4GB or Radeon RX 470 - 4GB",
+      "minimum_storage": "85 GB",
+      "recommended_cpu": "Intel Core i7-11700k or AMD Ryzen 7 5800X",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce RTX 3070 - 8GB or AMD Radeon 6700 XT - 12GB",
+      "recommended_storage": "85 GB"
+    }
+  },
+  {
+    "steam_id": 232090,
+    "name": "Killing Floor 2",
+    "story": "No Story",
+    "overview": "Hold off successive waves of specimens and spend the interval at a trader. Different perks specialize in jobs such as healing, controlling crowds or bringing down heavily armored threats.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/232090/",
+    "requirements": {
+      "operating_system": "Win7 64-bit, Win8/8.1 64-bit",
+      "minimum_cpu": "Core 2 Duo E8200 2.66GHz or Phenom II X2 545",
+      "minimum_ram": "3 GB",
+      "minimum_gpu": "GeForce GTS 250 or Radeon HD 4830",
+      "minimum_storage": "80 GB",
+      "recommended_cpu": "Core 2 Quad Q9550 2.83GHz or Phenom II X4 955",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "GeForce GTX 560 or Radeon HD 6950",
+      "recommended_storage": "100 GB"
+    }
+  },
+  {
+    "steam_id": 552500,
+    "name": "Warhammer: Vermintide 2",
+    "story": "Linear",
+    "overview": "Four heroes fight through Skaven and Chaos forces on missions around Helmgart. Blocking, dodging and rescuing pinned allies keep the group together when a horde closes in.",
+    "engine": "Bitsquid",
+    "engine_source": "https://steamdb.info/app/552500/",
+    "requirements": {
+      "operating_system": "64-bit Windows 10",
+      "minimum_cpu": "Intel Core i5-2300 @ 2.80 GHz / AMD FX-4350 @ 4.2 GHz",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 460 or AMD Radeon HD 5870",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "Intel Core i7- 3770 @ 3.5 GHz or AMD FX-8350 @ 4 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 970/1060 or ATI Radeon R9 series",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 282070,
+    "name": "This War of Mine",
+    "story": "Branching",
+    "overview": "Manage a civilian shelter by day and send one survivor out to scavenge at night. Taking medicine from another household may solve one emergency and leave lasting consequences.",
+    "engine": "Liquid Engine",
+    "engine_source": "https://80.lv/articles/this-war-of-mine-a-game-about-civilians-in-war",
+    "requirements": {
+      "operating_system": "Windows 7/8/10",
+      "minimum_cpu": "2.4 GHz Dual Core",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "GeForce GTX 260, Radeon HD 5770, 1024 MB, Shader Model 3.0",
+      "recommended_cpu": "2.5+ GHz Quad Core",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "NVIDIA GTX 660 or better, Radeon HD 7950 or better, Shader Model 3.0"
+    }
+  },
+  {
+    "steam_id": 311690,
+    "name": "Enter the Gungeon",
+    "story": "Procedural",
+    "overview": "Roll through bullet patterns and flip tables for cover as you descend through shifting chambers. Deciding which locks deserve a scarce key can shape the weapons available for a boss.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/311690/",
+    "requirements": {
+      "operating_system": "Windows 7 or later",
+      "minimum_cpu": "Intel Core 2 Duo E6320 (2*1866) or equivalent",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "GeForce 7600 GS (512 MB) or equivalent",
+      "minimum_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 636480,
+    "name": "Ravenfield",
+    "story": "No Story",
+    "overview": "Join a team of computer-controlled soldiers and fight over flags on land, at sea or in the air. Custom maps and loadouts change the scale of each battle.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/636480/",
+    "requirements": {
+      "operating_system": "Windows 7 SP1",
+      "minimum_cpu": "32-bit, 2 GHz or Faster",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Intel HD 4000",
+      "minimum_storage": "1 GB",
+      "recommended_cpu": "64-bit, 3 GHz or Faster",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Geforce GTX 750",
+      "recommended_storage": "1 GB"
+    }
+  },
+  {
+    "steam_id": 761890,
+    "name": "Albion Online",
+    "story": "Sandbox",
+    "overview": "Equipment determines the skills you bring into combat. Gather materials, craft gear or transport goods across dangerous territory where a defeat can cost everything in your inventory.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/761890/",
+    "requirements": {
+      "operating_system": "Windows 10 or 11 (64-bit)",
+      "minimum_cpu": "Intel/AMD CPU with SSE2",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Graphics card with DirectX 10 support or better",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "Intel/AMD CPU with SSE2",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Graphics card with DirectX 10 support or better"
+    }
+  },
+  {
+    "steam_id": 703080,
+    "name": "Planet Zoo",
+    "story": "Sandbox",
+    "overview": "Design habitats around each species' social needs, terrain and climate. Viewing areas attract visitors, but an animal may also need places to retreat from crowds.",
+    "engine": "Cobra",
+    "engine_source": "https://steamdb.info/app/703080/",
+    "requirements": {
+      "operating_system": "Windows 7 (SP1+)/8.1/10 64bit",
+      "minimum_cpu": "Intel i5-2500 / AMD FX-6350",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 770 (2GB) / AMD Radeon R9 270X (2GB)",
+      "minimum_storage": "16 GB",
+      "recommended_cpu": "Intel i7-4770k / AMD Ryzen 5 1600",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1070 (8GB) or AMD Radeon RX 580 (8GB)",
+      "recommended_storage": "16 GB"
+    }
+  },
+  {
+    "steam_id": 20900,
+    "name": "The Witcher: Enhanced Edition Director's Cut",
+    "story": "Branching",
+    "overview": "Investigate a stolen secret as Geralt in a city divided by political and racial conflict. Decisions often reveal their consequences hours later, after easy solutions have disappeared.",
+    "engine": "Aurora",
+    "engine_source": "https://steamdb.info/app/20900/",
+    "requirements": {
+      "operating_system": "Microsoft Windows /XP/Vista",
+      "minimum_cpu": "Pentium 4 2.4 GHz / Athlon 64 2800+",
+      "minimum_gpu": "GeForce 6600 / Radeon 9800",
+      "minimum_ram": "1 GB",
+      "minimum_storage": "15 GB Free",
+      "recommended_cpu": "Pentium 4 3 GHz / Athlon 64 3000+",
+      "recommended_gpu": "GeForce 7800 GTX / Radeon X1950 XT",
+      "recommended_ram": "2 GB"
+    }
+  },
+  {
+    "steam_id": 588430,
+    "name": "Fallout Shelter",
+    "story": "Sandbox",
+    "overview": "Assign residents to rooms that suit their abilities and balance power, food and water production. Training and expeditions improve the vault's chances against raids and internal emergencies.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/588430/",
+    "requirements": {
+      "operating_system": "Windows 7 64 bit",
+      "minimum_cpu": "Intel Core 2 Quad CPU Q9550 @2.83GHZ",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "NVIDIA GeForce GTS 250 1Ghz, Radeon HD 6970 1GHz",
+      "minimum_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 629760,
+    "name": "MORDHAU",
+    "story": "No Story",
+    "overview": "Control the direction and timing of medieval weapon swings. Feints, chambers and footwork reward reading an opponent, while large battles add cavalry and siege equipment to the fight.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/629760/",
+    "requirements": {
+      "operating_system": "Windows 10 64 Bit (latest update)",
+      "minimum_cpu": "Intel Core i5 - 4670 or AMD equivalent",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GTX 680 or AMD equivalent",
+      "minimum_storage": "40 GB",
+      "recommended_cpu": "Intel Core i5 - 6600k or AMD equivalent",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GTX 1060 or AMD equivalent",
+      "recommended_storage": "40 GB"
+    }
+  },
+  {
+    "steam_id": 335300,
+    "name": "DARK SOULS II: Scholar of the First Sin",
+    "story": "Linear",
+    "overview": "Explore Drangleic in search of relief from an undead curse. Limited healing and the risk of losing unspent souls make each shortcut back to a bonfire especially valuable.",
+    "engine": "FromSoftware in-house engine",
+    "engine_source": "https://en.gamegpu.com/test-gpu/rpgrolevye/dark-souls-ii-scholar-of-the-first-sin-test-gpu",
+    "requirements": {
+      "operating_system": "Windows 7 SP1 64bit, Windows 8.1 64bit",
+      "minimum_cpu": "AMD A8 3870 3,6 Ghz or Intel Core  i3 2100 3.1Ghz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 465 / ATI Radeon TM HD 6870",
+      "minimum_storage": "23 GB",
+      "recommended_cpu": "AMD FX 8150 3.6 GHz or Intel Core i7 2600 3.4 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 750, ATI Radeon HD 7850",
+      "recommended_storage": "23 GB"
+    }
+  },
+  {
+    "steam_id": 239030,
+    "name": "Papers, Please",
+    "story": "Branching",
+    "overview": "Compare passports, work permits and fingerprints against a growing rulebook. Each mistake reduces your pay, while the needs of your family compete with the stories of people at the border.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/patchnotes/10706289/",
+    "requirements": {
+      "operating_system": "Windows XP or later",
+      "minimum_cpu": "1.5 GHz Core2Duo",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "OpenGL 1.4 or better",
+      "minimum_storage": "100 MB"
+    }
+  },
+  {
+    "steam_id": 815370,
+    "name": "Green Hell",
+    "story": "Open Ended",
+    "overview": "Search the Amazon for food, clean water and medicinal plants. Inspect individual limbs for injuries and parasites, then decide whether to treat a wound now or risk another expedition.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/815370/",
+    "requirements": {
+      "operating_system": "Windows 7/8/10 64-bit",
+      "minimum_cpu": "3.2 GHz Dual Core Processor",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GeForce GTX 660, Radeon RX 460 or equivalent with 2 GB of video RAM",
+      "minimum_storage": "8 GB",
+      "recommended_cpu": "3.2 GHz Dual Core Processor",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GeForce 970, Radeon RX 580 or equivalent with 4GB of video RAM",
+      "recommended_storage": "8 GB"
+    }
+  },
+  {
+    "steam_id": 1222700,
+    "name": "A Way Out",
+    "story": "Linear",
+    "overview": "Two players take the roles of prisoners planning an escape. A split screen shows both perspectives, even when one character is in a conversation and the other is slipping past guards.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/1222700/",
+    "requirements": {
+      "operating_system": "Windows 7 64-bit, 8.1 64-bit or Windows 10 64-bit",
+      "minimum_cpu": "Intel core i3-2100T @ 2.5GHz/AMD FX 6100, or better",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 650Ti 2GB, AMD Radeon HD 7750 2GB",
+      "minimum_storage": "25 GB",
+      "recommended_cpu": "Intel Core i5 3570K; AMD Ryzen 3 1300x or equivalent",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "Nvidia GTX 960; AMD R9 290 or equivalent",
+      "recommended_storage": "25 GB"
+    }
+  },
+  {
+    "steam_id": 304430,
+    "name": "INSIDE",
+    "story": "Linear",
+    "overview": "Guide a boy through farms, factories and laboratories without spoken instructions. Watch how guards and machinery respond to movement to work out when to run and when to stay still.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/304430/",
+    "requirements": {
+      "operating_system": "Windows 10 (64-bit OS required)",
+      "minimum_cpu": "Intel Core 2 Quad Q6600 @ 2.4 GHz, AMD FX 8120 @ 3.1 GHz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "NVIDIA GT 630 / 650m, AMD Radeon HD6570 or equivalent",
+      "minimum_storage": "3 GB",
+      "recommended_cpu": "Intel i7 920 @ 2.7 GHz, AMD Phenom II 945 @ 3.0 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GTX 660, Radeon R9-270",
+      "recommended_storage": "3 GB"
+    }
+  },
+  {
+    "steam_id": 1286830,
+    "name": "STAR WARS: The Old Republic",
+    "story": "Branching",
+    "overview": "Choose a class story on either side of a galactic conflict. Dialogue choices shape relationships with companions, and group flashpoints bring several players into a shared mission.",
+    "engine": "HeroEngine (modified)",
+    "engine_source": "https://www.mobygames.com/game/54477/star-wars-the-old-republic/",
+    "requirements": {
+      "operating_system": "Windows 10 or later – 64-bit",
+      "minimum_cpu": "AMD Athlon 64 X2 Dual-Core 4000+ or better / Intel Core 2 Duo 2.0GHz or better",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "1 GB VRAM, Shader 3.0 or better (Intel HD 3000 / Radeon HD 7450 / GeForce 610)",
+      "minimum_storage": "75 GB"
+    }
+  },
+  {
+    "steam_id": 1284190,
+    "name": "The Planet Crafter",
+    "story": "Sandbox",
+    "overview": "Raise heat, pressure and oxygen on a barren world. As ice melts and new lakes form, the low ground that sheltered your first base may disappear underwater.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1284190/",
+    "requirements": {
+      "operating_system": "Windows 10 - 64-bit",
+      "minimum_cpu": "Intel Core2 Duo 2.4GHz or equivalent",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "3GB VRAM",
+      "minimum_storage": "4 GB",
+      "recommended_cpu": "Intel HD Graphics 5000 or better, OpenGL Support required",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "6GB VRAM",
+      "recommended_storage": "4 GB"
+    }
+  },
+  {
+    "steam_id": 307690,
+    "name": "Sleeping Dogs: Definitive Edition",
+    "story": "Linear",
+    "overview": "Undercover officer Wei Shen balances police duties with loyalty to a Hong Kong triad. Street fights reward well-timed counters and creative use of objects in the environment.",
+    "engine": "United Front Games proprietary engine",
+    "engine_source": "https://www.kylejensen.net/projects/sleeping-dogs",
+    "requirements": {
+      "operating_system": "Windows Vista 64bit, Window 7 64bit, Windows 8 64bit (32bit O/S not supported)",
+      "minimum_cpu": "Core 2 Duo 2.4GHz or Athlon X2 2.7GHz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "DirectX 10/11, Radeon 3870 / GeForce 8800 GT (512 MB) / Intel HD 2500",
+      "minimum_storage": "20 GB",
+      "recommended_cpu": "Core i5-2300, Phenom II X4 940 or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "DirectX 10/11, Radeon 7750 / GeForce GTX 560 (1 GB) / Intel HD 4000",
+      "recommended_storage": "20 GB"
+    }
+  },
+  {
+    "steam_id": 206440,
+    "name": "To the Moon",
+    "story": "Linear",
+    "overview": "Two specialists travel backward through a dying man's memories to understand his wish to visit the moon. Objects that connect one memory to another gradually acquire new meaning.",
+    "engine": "RPG Maker",
+    "engine_source": "https://steamdb.info/app/206440/",
+    "requirements": {
+      "operating_system": "Windows 98, XP, Vista, 7, 8, 10, 11",
+      "minimum_cpu": "Intel Pentium III 800 MHz",
+      "minimum_ram": "512 MB",
+      "minimum_gpu": "1024x768 High Color +"
+    }
+  },
+  {
+    "steam_id": 1363080,
+    "name": "Manor Lords",
+    "story": "Sandbox",
+    "overview": "Lay out roads and plots around a medieval settlement, then assign families to seasonal work. Calling up a militia for battle takes the same people away from fields and workshops.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/1363080/",
+    "requirements": {
+      "operating_system": "Windows 10 (64-bit)",
+      "minimum_cpu": "Intel Core i5-4670 (quad-core) / AMD FX-Series FX-4350 (quad-core)",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 1050 (2 GB) / AMD Radeon RX-460 (4 GB) / Intel Arc A380 (6 GB)",
+      "minimum_storage": "15 GB",
+      "recommended_cpu": "Intel Core i5-7600 (quad-core) / AMD Ryzen 3 2200G (quad-core)",
+      "recommended_ram": "12 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1060 (6 GB) / AMD Radeon RX 580 (8 GB) / Intel Arc A580 (8 GB)",
+      "recommended_storage": "15 GB"
+    }
+  },
+  {
+    "steam_id": 287390,
+    "name": "METRO Last Light Redux",
+    "story": "Linear",
+    "overview": "As Artyom, cross territory contested by rival factions beneath Moscow. Extinguishing lights and avoiding patrols can conserve the ammunition and filters needed for trips to the surface.",
+    "engine": "4A Engine",
+    "engine_source": "https://store.steampowered.com/app/287390/Metus_Last_Light_Redux/?l=english",
+    "requirements": {
+      "operating_system": "Windows 10 or Windows 11 (64-bit)",
+      "minimum_cpu": "Intel Core i5-4690, AMD Ryzen 3 1200, or better",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Nvidia GTX 750 Ti 2 GB, AMD Radeon R7 260X 2 GB, or better",
+      "minimum_storage": "20 GB",
+      "recommended_cpu": "Intel Core i5-8600, AMD Ryzen 5 3600, or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Nvidia GTX 1660 6 GB, AMD Radeon RX 590 8 GB, or better",
+      "recommended_storage": "20 GB"
+    }
+  },
+  {
+    "steam_id": 203770,
+    "name": "Crusader Kings II",
+    "story": "Sandbox",
+    "overview": "Guide a dynasty through marriages, rivalries and succession crises. A ruler's death changes the character you control and can divide a carefully assembled realm among several heirs.",
+    "engine": "Clausewitz",
+    "engine_source": "https://steamdb.info/app/203770/",
+    "requirements": {
+      "operating_system": "Win7 64-bit",
+      "minimum_cpu": "Intel Pentium IV 2.4 GHz or AMD 3500+",
+      "minimum_ram": "4 GB",
+      "minimum_storage": "2 GB",
+      "minimum_gpu": "NVIDIA GeForce 8800 or ATI Radeon X1900, 512mb graphics memory required."
+    }
+  },
+  {
+    "steam_id": 235460,
+    "name": "METAL GEAR RISING: REVENGEANCE",
+    "story": "Linear",
+    "overview": "Raiden can slow the action to aim individual sword cuts. Parrying an attack creates openings to dismantle armored enemies and replenish energy by extracting their power cores.",
+    "engine": "PlatinumGames in-house engine",
+    "engine_source": "https://www.platinumgames.com/official-blog/article/4732",
+    "requirements": {
+      "operating_system": "XP or Vista or 7 or 8",
+      "minimum_cpu": "Intel Core i5 2400",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "Nvidia Geforce GTS 450",
+      "minimum_storage": "25 GB",
+      "recommended_cpu": "Intel Core i7 3770",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "Nvidia Geforce GTX 650",
+      "recommended_storage": "25 GB"
+    }
+  },
+  {
+    "steam_id": 274170,
+    "name": "Hotline Miami 2: Wrong Number",
+    "story": "Linear",
+    "overview": "Several playable characters revisit a violent period in Miami from different viewpoints. Each has restrictions or special techniques that change how you approach a building full of enemies.",
+    "engine": "GameMaker",
+    "engine_source": "https://www.pcgamingwiki.com/wiki/Company%3ADennaton_Games",
+    "requirements": {
+      "operating_system": "Microsoft Windows Vista / 7 / 8",
+      "minimum_cpu": "2.4 GHz Intel Core 2 Duo or better",
+      "minimum_ram": "1 GB",
+      "minimum_gpu": "OpenGL 3.2 compatible GPU with at least 256MB of VRAM",
+      "minimum_storage": "600 MB",
+      "recommended_cpu": "2.8 GHz Intel Core 2 Duo or better",
+      "recommended_ram": "2 GB",
+      "recommended_gpu": "OpenGL 3.2 compatible GPU with at least 512MB of VRAM",
+      "recommended_storage": "600 MB"
+    }
+  },
+  {
+    "steam_id": 205100,
+    "name": "Dishonored",
+    "story": "Branching",
+    "overview": "Framed for murder, Corvo tracks down the people behind a coup in Dunwall. Supernatural movement opens routes above the streets, and the violence you leave behind affects later missions.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/205100/",
+    "requirements": {
+      "operating_system": "Windows Vista / Windows 7",
+      "minimum_cpu": "3.0 GHz dual core or better",
+      "minimum_ram": "3 GB system",
+      "minimum_storage": "9 GB",
+      "minimum_gpu": "DirectX 9 compatible with 512 MB video RAM or better (NVIDIA GeForce GTX 460 / ATI Radeon HD 5850)",
+      "recommended_cpu": "2.4 GHz quad core or better (enhanced for multi-core processors)",
+      "recommended_ram": "4 GB system",
+      "recommended_storage": "9 GB",
+      "recommended_gpu": "DirectX 9 compatible with 768 MB video RAM or better (NVIDIA GeForce GTX 460 / ATI Radeon HD 5850)"
+    }
+  },
+  {
+    "steam_id": 349040,
+    "name": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4",
+    "story": "Linear",
+    "overview": "Relive major clashes from the final stages of the Fourth Great Ninja War. Swap active fighters during a battle and use support attacks to extend combinations or interrupt a rival.",
+    "engine": "CyberConnect2 in-house engine",
+    "engine_source": "https://steamcommunity.com/app/349040/discussions/0/451850849202011728/",
+    "requirements": {
+      "operating_system": "Windows (64bit) 7 or higher up to date",
+      "minimum_cpu": "Intel Core2 Duo, 3.0GHz - AMD Athlon 64 X2 Dual Core 6400+ 3.2GHz",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "1024 MB video card",
+      "minimum_storage": "40 GB"
+    }
+  },
+  {
+    "steam_id": 2231450,
+    "name": "Pizza Tower",
+    "story": "Linear",
+    "overview": "Race through sprawling floors as Peppino, smashing obstacles and maintaining momentum. Reaching the end of a stage starts a timed escape through the rooms you just crossed.",
+    "engine": "GameMaker",
+    "engine_source": "https://steamdb.info/app/2231450/",
+    "requirements": {
+      "operating_system": "Windows 7",
+      "minimum_cpu": "Intel or AMD Dual Core CPU",
+      "minimum_ram": "512 MB",
+      "minimum_gpu": "GeForce GT 1030 (2 GB) or equivalent",
+      "minimum_storage": "300 MB"
+    }
+  },
+  {
+    "steam_id": 1248130,
+    "name": "Farming Simulator 22",
+    "story": "Sandbox",
+    "overview": "Prepare fields, operate machinery and decide whether to sell crops immediately or process them into other goods. Seasonal growth makes the timing of equipment purchases particularly important.",
+    "engine": "GIANTS Engine",
+    "engine_source": "https://steamdb.info/app/1248130/",
+    "requirements": {
+      "operating_system": "Windows 10 Home (x64)",
+      "minimum_cpu": "Intel Core i5-3330 or AMD FX-8320 or better",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "GeForce GTX 660 or AMD Radeon R7 265 or better (min 2GB VRAM)",
+      "minimum_storage": "35 GB",
+      "recommended_cpu": "Intel Core i5-5675C or AMD Ryzen 5 1600 or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GeForce GTX 1060 or Radeon RX 570 or better (min 6GB VRAM)",
+      "recommended_storage": "35 GB"
+    }
+  },
+  {
+    "steam_id": 359320,
+    "name": "Elite Dangerous",
+    "story": "Sandbox",
+    "overview": "Pilot a ship between star systems to trade, hunt bounties or chart distant worlds. Every module competes for space and power, so a long-range explorer looks very different from a combat vessel.",
+    "engine": "Cobra",
+    "engine_source": "https://steamdb.info/app/359320/",
+    "requirements": {
+      "operating_system": "Windows 8/10 64-bit",
+      "minimum_cpu": "Quad Core CPU (4 x 2Ghz)",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "Nvidia GTX 470/AMD R7 240",
+      "minimum_storage": "25 GB",
+      "recommended_cpu": "Intel Core i7-3770K Quad Core CPU or better / AMD FX 4350 Quad Core CPU or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Nvidia GTX 770 / AMD Radeon R9 280X",
+      "recommended_storage": "25 GB"
+    }
+  },
+  {
+    "steam_id": 440900,
+    "name": "Conan Exiles Enhanced",
+    "story": "Sandbox",
+    "overview": "Survive hunger and harsh weather in the Exiled Lands before building a fortified home. Expeditions into ruins and dungeons reveal recipes, resources and threats beyond the settlement.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/440900/",
+    "requirements": {
+      "operating_system": "Windows 10 64bit",
+      "minimum_cpu": "AMD Ryzen 5 3600 or Intel Core i5-10400F",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 1650 or Radeon RX 580",
+      "minimum_storage": "115 GB",
+      "recommended_cpu": "AMD Ryzen 7 5600X or Intel Core i7-11700F",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce RTX 3060 or AMD Radeon RX 6700 or Intel Arc A750",
+      "recommended_storage": "115 GB"
+    }
+  },
+  {
+    "steam_id": 17390,
+    "name": "SPORE",
+    "story": "Open Ended",
+    "overview": "Shape a creature from its earliest life in the water through tribal society and space travel. Body parts affect survival, while later stages shift toward diplomacy and expansion.",
+    "engine": "Maxis in-house engine",
+    "engine_source": "https://escholarship.org/content/qt5wj1q3j2/qt5wj1q3j2.pdf#page=76",
+    "requirements": {
+      "operating_system": "Microsoft Windows XP with Service Pack 1 and Vista",
+      "minimum_cpu": "2.0 GHz Intel Pentium 4 or equivalent",
+      "minimum_ram": "512 MB, Vista 768 MB",
+      "minimum_gpu": "128 MB Video Card, with support for Pixel Shader 2.0",
+      "minimum_storage": "4 GB + 1 GB content"
+    }
+  },
+  {
+    "steam_id": 240720,
+    "name": "Getting Over It with Bennett Foddy",
+    "story": "No Story",
+    "overview": "A hammer is your only tool for pulling and launching yourself up a mountain of objects. The lack of checkpoints makes a familiar ledge look very different on the second climb.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/240720/",
+    "requirements": {
+      "operating_system": "Windows Vista",
+      "minimum_cpu": "2 GHz Dual Core CPU",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "Intel HD Graphics 4000 or better",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "2.5 GHz Dual Core CPU",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "Geforce GTX 970/Radeon RX470 or better",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 289650,
+    "name": "Assassin's Creed Unity",
+    "story": "Linear",
+    "overview": "Follow Arno through revolutionary Paris and investigate a conspiracy. Crowded streets provide cover, while open assassination missions let you scout entry points and create distractions before striking.",
+    "engine": "Anvil",
+    "engine_source": "https://steamdb.info/app/289650/",
+    "requirements": {
+      "operating_system": "Windows 10 (64-bit versions only)",
+      "minimum_cpu": "Intel Core i5-2500K @ 3.3 GHz or AMD FX-8350 @ 4.0 GHz",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 680 or AMD Radeon HD 7970 (2 GB VRAM)",
+      "minimum_storage": "50 GB",
+      "recommended_cpu": "Intel Core i7-3770 @ 3.4 GHz or AMD FX-8350 @ 4.0 GHz or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 780 or AMD Radeon R9 290X (3 GB VRAM)",
+      "recommended_storage": "50 GB"
+    }
+  },
+  {
+    "steam_id": 750920,
+    "name": "Shadow of the Tomb Raider: Definitive Edition",
+    "story": "Linear",
+    "overview": "Explore the Peruvian jungle as Lara races to prevent a catastrophe. Underwater tunnels, optional tombs and concealed paths reward taking time to study the terrain.",
+    "engine": "Foundation",
+    "engine_source": "https://en.wikipedia.org/wiki/Shadow_of_the_Tomb_Raider",
+    "requirements": {
+      "operating_system": "Windows 7 64 bit",
+      "minimum_cpu": "i3-3220 INTEL or AMD Equivalent",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "Nvidia GTX 660/GTX 1050 or AMD Radeon HD 7770",
+      "minimum_storage": "40 GB",
+      "recommended_cpu": "Intel Core i7 4770K, 3.40 Ghz or AMD Ryzen 5 1600, 3.20 Ghz",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "Nvidia GTX 1060 6GB or AMD Radeon RX 480, 8GB",
+      "recommended_storage": "40 GB"
+    }
+  },
+  {
+    "steam_id": 35140,
+    "name": "Batman: Arkham Asylum Game of the Year Edition",
+    "story": "Linear",
+    "overview": "Batman pursues the Joker through a locked-down asylum. Detective vision reveals clues and patrols, while gargoyles and floor grates let you isolate armed enemies without facing them directly.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/35140/",
+    "requirements": {
+      "operating_system": "Vista/XP",
+      "minimum_cpu": "3Ghz Intel or AMD or any Dual Core",
+      "minimum_ram": "1GB Ram(XP)/2GB Ram",
+      "minimum_gpu": "PCI Express SM3 NVidia 6600/ ATI 1300",
+      "minimum_storage": "8GB free space"
+    }
+  },
+  {
+    "steam_id": 752590,
+    "name": "A Plague Tale: Innocence",
+    "story": "Linear",
+    "overview": "Amicia guides her younger brother Hugo through an outbreak in medieval France. Fire keeps rats away, but moving a light source can expose another route to the swarm.",
+    "engine": "Asobo in-house engine",
+    "engine_source": "https://news.xbox.com/en-us/2022/09/28/powering-the-astounding-journey-of-a-plague-tale-requiem/",
+    "requirements": {
+      "operating_system": "Windows 7/8/10 (64 bits)",
+      "minimum_cpu": "Intel Core i3-2120 (3.3 GHz)/AMD FX-4100 X4 (3.6 GHz)",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "2 GB, GeForce GTX 660/Radeon HD 7870",
+      "minimum_storage": "50 GB",
+      "recommended_cpu": "Intel Core i5-4690 (3.5 GHz)/AMD FX-8300 (3.3 GHz)",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "4 GB, GeForce GTX 970/Radeon RX 480",
+      "recommended_storage": "50 GB"
+    }
+  },
+  {
+    "steam_id": 213670,
+    "name": "South Park: The Stick of Truth",
+    "story": "Linear",
+    "overview": "A neighborhood fantasy game escalates into a town-wide struggle. Choose a class, recruit familiar residents and time button presses to strengthen attacks or block incoming damage.",
+    "engine": "Onyx",
+    "engine_source": "https://de.wikipedia.org/wiki/South_Park%3A_Der_Stab_der_Wahrheit",
+    "requirements": {
+      "operating_system": "WindowsXP SP3, Windows Vista SP2, Windows 8 (both 32/64bit versions)",
+      "minimum_cpu": "Intel Pentium Dual-Core E2180 @ 2.0 GHz or AMD Athlon64 X2 3800+ @ 2.0 GHz",
+      "minimum_ram": "2 GB GB",
+      "minimum_gpu": "nVidia GeForce 8800GT or AMD Radeon HD2600XT (512MB VRAM with Shader Model 4.0 or higher)",
+      "minimum_storage": "6 GB",
+      "recommended_cpu": "Intel Core2Duo E4400 @ 2.0 GHz or AMD Athlon64 X2 4400+ @ 2.3 GHz or better",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "nVidia GeForce 9800GT or AMD Radeon HD4870 (512MB VRAM with Shader Model 4.0) or better",
+      "recommended_storage": "6 GB"
+    }
+  },
+  {
+    "steam_id": 414340,
+    "name": "Hellblade: Senua's Sacrifice",
+    "story": "Linear",
+    "overview": "Senua travels toward Helheim with voices accompanying her journey. Finding symbols in the landscape opens paths, while close encounters depend on reading attacks and choosing when to counter.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/414340/",
+    "requirements": {
+      "operating_system": "Windows 7, 8, 10",
+      "minimum_cpu": "Intel i5 3570K / AMD FX-8350",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "GTX 770 with 2GB VRAM / Radeon R9 280X 3GB",
+      "minimum_storage": "30 GB"
+    }
+  },
+  {
+    "steam_id": 602960,
+    "name": "Barotrauma",
+    "story": "Procedural",
+    "overview": "Crew a submarine beneath Europa's ice and divide duties between navigation, medicine and engineering. A small hull breach can flood vital systems while something outside keeps attacking.",
+    "engine": "MonoGame",
+    "engine_source": "https://steamdb.info/app/602960/",
+    "requirements": {
+      "operating_system": "Windows 7/8.1/10 (64-bit versions)",
+      "minimum_cpu": "Dual Core 2.4 GHz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "2 GB memory (dedicated VRAM or shared RAM), Shader Model 2.0+",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "Quad Core 3.0 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GeForce GTX 950 or Radeon R9 370 or equivalent with at least 2 GB VRAM",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 212680,
+    "name": "FTL: Faster Than Light",
+    "story": "Procedural",
+    "overview": "Jump between star systems ahead of a pursuing fleet. Pause combat to redirect power, move crew and seal doors when fires or boarding parties threaten the ship.",
+    "engine": "Subset Games custom engine",
+    "engine_source": "https://github.com/raysan5/custom_game_engines/blob/main/README.md",
+    "requirements": {
+      "operating_system": "Windows XP / Vista / 7",
+      "minimum_cpu": "2 GHz",
+      "minimum_ram": "1 GB",
+      "minimum_gpu": "1280x720, OpenGL 2.0 (128 MB dedicated GPU advised)",
+      "minimum_storage": "175 MB"
+    }
+  },
+  {
+    "steam_id": 1238860,
+    "name": "Battlefield 4",
+    "story": "Linear",
+    "overview": "A campaign follows a squad caught in an international crisis. In multiplayer, vehicles and destructible structures change sightlines and open new routes to contested objectives.",
+    "engine": "Frostbite",
+    "engine_source": "https://steamdb.info/app/1238860/",
+    "requirements": {
+      "operating_system": "Windows 8 32-bit",
+      "minimum_cpu": "Processor (AMD): Athlon X2 2.8 GHz Processor (Intel): Core 2 Duo 2.4 GHz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Graphics card (AMD): AMD Radeon HD 3870 Graphics card (NVIDIA): Nvidia GeForce 8800 GT",
+      "minimum_storage": "30 GB",
+      "recommended_cpu": "Processor (AMD): Six-core CPU Processor (Intel): Quad-core CPU",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Graphics card (AMD): AMD Radeon HD 7870 Graphics card (Nvidia): NVIDIA GeForce GTX 660",
+      "recommended_storage": "30 GB"
+    }
+  },
+  {
+    "steam_id": 241930,
+    "name": "Middle-earth: Shadow of Mordor",
+    "story": "Linear",
+    "overview": "Hunt captains in Mordor and gather intelligence about their vulnerabilities. An enemy who defeats you can rise through the ranks and become a more dangerous target later.",
+    "engine": "LithTech",
+    "engine_source": "https://steamdb.info/app/241930/",
+    "requirements": {
+      "operating_system": "64-bit: Vista SP2, Win 7 SP1, Win 8.1",
+      "minimum_cpu": "Intel Core i5-750, 2.67 GHz | AMD Phenom II X4 965, 3.4 GHz",
+      "minimum_ram": "3 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 460 | AMD Radeon HD 5850",
+      "minimum_storage": "44 GB",
+      "recommended_cpu": "Intel Core i7-3770, 3.4 GHz | AMD FX-8350, 4.0 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 660 | AMD Radeon HD 7950",
+      "recommended_storage": "57 GB"
+    }
+  },
+  {
+    "steam_id": 420530,
+    "name": "OneShot",
+    "story": "Branching",
+    "overview": "Help Niko carry a replacement sun across a fading world. Some puzzles ask you to look beyond the immediate scene, and the bond between player and protagonist shapes the journey.",
+    "engine": "RPG Maker XP",
+    "engine_source": "https://oneshot.wiki.gg/wiki/OneShot_%282016%29",
+    "requirements": {
+      "operating_system": "Windows Vista or later",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "OpenGL 2.1 compatible",
+      "recommended_ram": "4 GB"
+    }
+  },
+  {
+    "steam_id": 629730,
+    "name": "Blade and Sorcery",
+    "story": "Sandbox",
+    "overview": "Use motion controls to handle weapons and cast spells in virtual reality. Weight, leverage and the distance to an opponent influence how a strike or parry plays out.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/629730/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Quad Core 3GHz",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GTX 1070",
+      "recommended_cpu": "8-16 Core 4GHz",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA RTX 2070"
+    }
+  },
+  {
+    "steam_id": 728880,
+    "name": "Overcooked! 2",
+    "story": "No Story",
+    "overview": "Divide kitchen jobs among cooks and send ingredients across gaps by throwing them. A moving counter or sudden change in layout can force the whole team to switch roles mid-order.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/728880/",
+    "requirements": {
+      "operating_system": "WIN7-64 bit",
+      "minimum_cpu": "Intel i3-2100 / AMD A8-5600k",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GeForce GTX 630 / Radeon HD 6570",
+      "minimum_storage": "3 GB",
+      "recommended_cpu": "Intel i5-650 / AMD A10-5800K",
+      "recommended_gpu": "Nvidia GeForce GTX 650 / Radeon HD 7510"
+    }
+  },
+  {
+    "steam_id": 246620,
+    "name": "Plague Inc: Evolved",
+    "story": "No Story",
+    "overview": "Evolve a pathogen as it travels between countries. Visible symptoms can speed up efforts to find a cure, making the timing of mutations as important as their strength.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/246620/",
+    "requirements": {
+      "operating_system": "Windows 10 (64 Bit)",
+      "minimum_cpu": "2.0 GHz Dual Core Processor",
+      "minimum_ram": "1 GB",
+      "minimum_gpu": "Integrated Graphics (512MB)",
+      "minimum_storage": "500 MB",
+      "recommended_cpu": "3.0GHz i5 Dual Core or equivalent",
+      "recommended_ram": "2 GB",
+      "recommended_gpu": "Nvidia GeForce GTX 650 Radeon HD 3600 (1GB)",
+      "recommended_storage": "1 GB"
+    }
+  },
+  {
+    "steam_id": 389730,
+    "name": "TEKKEN 7",
+    "story": "Linear",
+    "overview": "The Mishima family conflict anchors a series of cinematic fights. In competitive matches, sidesteps, wall positioning and a late-round Rage Art can change the outcome of a duel.",
+    "engine": "Unreal Engine 4",
+    "engine_source": "https://www.bandainamcoent.com/games/tekken-7/media/1467",
+    "requirements": {
+      "operating_system": "Windows 7/8/10 (64-bit OS required)",
+      "minimum_cpu": "Intel Core i3-4160 @ 3.60GHz or equivalent",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 660 2GB, GTX 750Ti 2GB, or equivalent",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "Intel Core i5-4690 3.5 GHz or equivalent",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1060 equivalent or higher",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 500,
+    "name": "Left 4 Dead",
+    "story": "Linear",
+    "overview": "Four survivors move from safe room to safe room through an outbreak. Special infected can pin or drag someone away, making it dangerous to leave even one teammate behind.",
+    "engine": "Source",
+    "engine_source": "https://steamdb.info/app/500/",
+    "requirements": {
+      "operating_system": "Windows 7 32/64-bit / Vista 32/64 / XP",
+      "minimum_cpu": "Pentium 4 3.0GHz",
+      "minimum_ram": "1 GB",
+      "minimum_gpu": "128 MB, Shader model 2.0, ATI 9600, NVidia 6600 or better",
+      "minimum_storage": "7.5 GB",
+      "recommended_cpu": "Intel core 2 duo 2.4GHz",
+      "recommended_ram": "1 GB",
+      "recommended_gpu": "Shader model 3.0, NVidia 7600, ATI X1600 or better"
+    }
+  },
+  {
+    "steam_id": 231430,
+    "name": "Company of Heroes 2",
+    "story": "Linear",
+    "overview": "Lead squads across the Eastern Front and capture territory to secure resources. Cover, weapon facing and the timing of a retreat can preserve experienced troops for the next push.",
+    "engine": "Essence Engine",
+    "engine_source": "https://steamdb.info/app/231430/",
+    "requirements": {
+      "minimum_ram": "2GB",
+      "minimum_cpu": "2Ghz Intel Core2 Duo or equivalent",
+      "minimum_gpu": "512MB Direct3D 10 capable video card (GeForce 8800 GT or Radeon HD 2900XT)",
+      "operating_system": "32bit Vista",
+      "minimum_storage": "30 GB",
+      "recommended_ram": "4GB",
+      "recommended_cpu": "3Ghz Intel i5 quad core or equivalent",
+      "recommended_gpu": "1024 MB Direct3D 11 capable video card (GeForce GTX 470 or Radeon HD 5850)",
+      "recommended_storage": "30 GB"
+    }
+  },
+  {
+    "steam_id": 1250410,
+    "name": "Microsoft Flight Simulator (2020) 40th Anniversary Edition",
+    "story": "No Story",
+    "overview": "Choose an aircraft and fly between real airports with changing weather and daylight. Assistance settings let you focus on navigation or take responsibility for a detailed cockpit procedure.",
+    "engine": "Asobo in-house engine",
+    "engine_source": "https://www.militarydespatches.co.za/Vol%2039%20Septembert%202020.pdf#page=37",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Intel i5-4460 | AMD Ryzen 3 1200",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GTX 770 | AMD Radeon RX 570",
+      "minimum_storage": "150 GB",
+      "recommended_cpu": "Intel i5-8400 | AMD Ryzen 5 1500X",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GTX 970 | AMD Radeon RX 590",
+      "recommended_storage": "150 GB"
+    }
+  },
+  {
+    "steam_id": 1371980,
+    "name": "No Rest for the Wicked",
+    "story": "Linear",
+    "overview": "A warrior arrives on an island divided by plague and political conflict. Learn weapon timing, explore interconnected paths and invest resources in the recovery of the town of Sacrament.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1371980/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Intel Core i5-8400 / AMD Ryzen 5 2600",
+      "minimum_ram": "16 GB",
+      "minimum_gpu": "Nvidia GeForce GTX 1080 / AMD Radeon 5600 XT",
+      "minimum_storage": "46 GB",
+      "recommended_cpu": "Intel Core i7-11700K / AMD Ryzen 7 5800X",
+      "recommended_ram": "32 GB",
+      "recommended_gpu": "Nvidia GeForce RTX 2060 / AMD Radeon RX 5700 XT",
+      "recommended_storage": "46 GB"
+    }
+  },
+  {
+    "steam_id": 238460,
+    "name": "BattleBlock Theater",
+    "story": "Linear",
+    "overview": "Escape a theater by collecting gems and navigating stages full of spikes, water and traps. In cooperative play, tossing a partner across a gap can be safer than jumping.",
+    "engine": "The Behemoth proprietary engine",
+    "engine_source": "https://ryanhorn.desi/battleblock-theater",
+    "requirements": {
+      "operating_system": "Windows XP",
+      "minimum_cpu": "2.8 GHz Intel Core2 Duo or better",
+      "minimum_ram": "1 GB",
+      "minimum_gpu": "512 MB",
+      "minimum_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 493340,
+    "name": "Planet Coaster",
+    "story": "Sandbox",
+    "overview": "Build a roller coaster one stretch of track at a time and test its speed and forces. Paths, scenery and queue layouts influence how visitors experience the rest of the park.",
+    "engine": "Cobra",
+    "engine_source": "https://steamdb.info/app/493340/",
+    "requirements": {
+      "operating_system": "Windows 7 (SP1+)/8.1/10 64bit",
+      "minimum_cpu": "Intel i5-2300/AMD FX-4300",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "nVidia GTX 560 (2GB)/AMD Radeon 7850 (2GB)",
+      "minimum_storage": "8 GB",
+      "recommended_cpu": "Intel i7-4770/AMD FX-8350",
+      "recommended_ram": "12 GB",
+      "recommended_gpu": "nVidia GTX 980 (4GB)/AMD R9 380 (4GB)",
+      "recommended_storage": "8 GB"
+    }
+  },
+  {
+    "steam_id": 234140,
+    "name": "Mad Max",
+    "story": "Linear",
+    "overview": "Max and a mechanic assemble a car capable of crossing a hostile wasteland. Raid camps for scrap, weaken enemy strongholds and use a mounted harpoon to dismantle convoys.",
+    "engine": "Apex Engine",
+    "engine_source": "https://steamdb.info/app/234140/",
+    "requirements": {
+      "operating_system": "64 bit: Vista, Win 7, Win 8, Win 10",
+      "minimum_cpu": "Intel Core i5-650, 3.2 GHz or AMD Phenom II X4 965, 3.4 Ghz",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 660ti (2 GB Memory or higher) or AMD Radeon HD 7870 (2 GB Memory or higher)",
+      "minimum_storage": "32 GB",
+      "recommended_cpu": "Intel Core i7-3770, 3.4 GHz or AMD FX-8350, 4.0 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 760 (3 GB Memory or higher) or AMD Radeon HD 7970 (3 GB Memory or higher)",
+      "recommended_storage": "32 GB"
+    }
+  },
+  {
+    "steam_id": 233450,
+    "name": "Prison Architect",
+    "story": "Sandbox",
+    "overview": "Plan cells, kitchens and secure routes, then set schedules for the people inside. A bottleneck at mealtime can turn an apparently efficient floor plan into a serious security problem.",
+    "engine": "Introversion custom engine",
+    "engine_source": "https://steamcommunity.com/app/233450/discussions/0/6303323544997109186/",
+    "requirements": {
+      "operating_system": "Windows 10 Home 64 Bit",
+      "minimum_cpu": "Intel Core2 Duo 2.4Ghz or Higher / AMD 3Ghz or Higher",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "Nvidia 8600 / Radeon equivalent (2009 era)",
+      "minimum_storage": "400 MB HD space"
+    }
+  },
+  {
+    "steam_id": 33230,
+    "name": "Assassin's Creed 2",
+    "story": "Linear",
+    "overview": "Follow Ezio from Florence to Venice as he uncovers the people behind his family's betrayal. Rebuilding the family villa generates income for equipment and improvements.",
+    "engine": "Anvil",
+    "engine_source": "https://steamdb.info/app/33230/",
+    "requirements": {
+      "operating_system": "Windows XP (32-64 bits) /Windows Vista(32-64 bits)*",
+      "minimum_cpu": "Intel Core 2 Duo 1.8 GHZ or AMD Athlon X2 64 2.4GHZ",
+      "minimum_ram": "XP 1.5 GB, else 2 GB",
+      "minimum_gpu": "256 MB DirectX 9.0–compliant card with Shader Model 3.0 or higher (see supported list)",
+      "minimum_storage": "8 GB free space",
+      "recommended_cpu": "Intel Core 2 Duo E6700 2.6 GHz or AMD Athlon 64 X2 6000+ or better",
+      "recommended_ram": "XP 1.5 GB, else 2 GB",
+      "recommended_gpu": "GeForce 8800 GT or ATI Radeon HD 4700 or better",
+      "recommended_storage": "8 GB free space"
+    }
+  },
+  {
+    "steam_id": 779340,
+    "name": "Total War: THREE KINGDOMS",
+    "story": "Sandbox",
+    "overview": "Compete to reunify China through diplomacy and battlefield command. Generals form friendships and rivalries, so recruiting a capable officer can also introduce a problem at court.",
+    "engine": "Warscape",
+    "engine_source": "https://www.pcgamingwiki.com/wiki/Total_War%3A_Three_Kingdoms",
+    "requirements": {
+      "operating_system": "Windows 7 64 Bit",
+      "minimum_cpu": "Intel Core 2 Duo 3.00Ghz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GTX 650 Ti 1GB|HD 7850 1GB|Intel UHD Graphics 620",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "Intel i5-6600 | Ryzen 5 2600X",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GTX 970 | R9 Fury X 4GB VRAM",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 568220,
+    "name": "Lobotomy Corporation | Monster Management Simulation",
+    "story": "Linear",
+    "overview": "Assign employees to study unusual entities and extract energy from them. Each subject responds differently to handling, and a containment failure can trigger emergencies across several departments.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/568220/",
+    "requirements": {
+      "operating_system": "Windows 8.1 or later",
+      "minimum_cpu": "Intel(R) Core(TM) i5-3570",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "GeForce GTX 550 ti or Radeon hd 6570",
+      "minimum_storage": "6 GB"
+    }
+  },
+  {
+    "steam_id": 319510,
+    "name": "Five Nights at Freddy's",
+    "story": "Linear",
+    "overview": "Watch security cameras from a small office during the night shift. Checking lights and closing doors use the same limited power supply you need to survive until morning.",
+    "engine": "Clickteam Fusion 2.5",
+    "engine_source": "https://en.wikipedia.org/wiki/Five_Nights_at_Freddy%27s_%28video_game%29",
+    "requirements": {
+      "operating_system": "XP,Vista,Windows7",
+      "minimum_cpu": "2 GHz Intel Pentium 4 or AMD Athlon or equivalent",
+      "minimum_ram": "1 GB",
+      "minimum_gpu": "1 GB",
+      "minimum_storage": "250 MB"
+    }
+  },
+  {
+    "steam_id": 414700,
+    "name": "Outlast 2",
+    "story": "Linear",
+    "overview": "A journalist searches for his wife after a helicopter crash in rural Arizona. Night vision reveals paths in darkness, but batteries are scarce and the camera offers little protection.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/414700/",
+    "requirements": {
+      "operating_system": "Windows Vista / 7 / 8 / 10, 64-bits",
+      "minimum_cpu": "Intel Core i3-530",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "1GB VRAM, NVIDIA Geforce GTX 260 / ATI Radeon HD 4870",
+      "minimum_storage": "30 GB",
+      "recommended_cpu": "Intel Core i5",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "1.5GB VRAM, NVIDIA Geforce GTX 660 / ATI Radeon HD 7850",
+      "recommended_storage": "30 GB"
+    }
+  },
+  {
+    "steam_id": 206420,
+    "name": "Saints Row IV: Re-Elected",
+    "story": "Linear",
+    "overview": "An alien invasion traps the Saints in a simulated city. Superhuman speed and enormous jumps change how you travel between missions as you look for ways to free the crew.",
+    "engine": "Volition in-house engine",
+    "engine_source": "https://www.saintsrow.wiki/wiki/Core_Technology_Group",
+    "requirements": {
+      "operating_system": "Windows Vista (x86 or x64)",
+      "minimum_cpu": "Intel Core 2 Quad Q6600 | AMD Athlon II x3",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "NVIDIA GTX 260 | AMD Radeon HD 5800 series",
+      "minimum_storage": "10 GB",
+      "recommended_cpu": "Intel i3 2100T | AMD Phenom II x4 or higher",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "NVIDIA GTX 560 | AMD Radeon HD 6800 series or higher",
+      "recommended_storage": "10 GB"
+    }
+  },
+  {
+    "steam_id": 678950,
+    "name": "DRAGON BALL FighterZ",
+    "story": "Linear",
+    "overview": "Build a team of three fighters and call partners into a match to extend combos or cover an approach. A separate story campaign explores the appearance of an army of clones.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/678950/",
+    "requirements": {
+      "operating_system": "Windows 7/8/10 (64-bit OS required)",
+      "minimum_cpu": "AMD FX-4350, 4.2 GHz / Intel Core i5-3470, 3.20 GHz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Radeon HD 6870, 1 GB / GeForce GTX 650 Ti, 1 GB",
+      "minimum_storage": "6 GB",
+      "recommended_cpu": "AMD Ryzen 5 1400, 3.2 GHz / Intel Core i7-3770, 3.40 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Radeon HD 7870, 2 GB / GeForce GTX 660, 2 GB",
+      "recommended_storage": "6 GB"
+    }
+  },
+  {
+    "steam_id": 573090,
+    "name": "Stormworks: Build and Rescue",
+    "story": "Sandbox",
+    "overview": "Design rescue vehicles with engines, fuel systems and custom controls. Test them in rough weather, then use them to evacuate people from accidents at sea and on land.",
+    "engine": "Custom C++ engine",
+    "engine_source": "https://steamcommunity.com/app/573090/discussions/0/1751276085126198397/",
+    "requirements": {
+      "operating_system": "Windows 7 / 8 / 10",
+      "minimum_cpu": "Intel Core i5-4440 / AMD Ryzen 3 1200",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Intel HD 6000 / GeForce 550 / AMD R7 250 (AMD Radeon HD 7750)",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "Intel Core i7-6700K / Ryzen 7 3700X",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GeForce 750 Ti / AMD RX 550",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 2567870,
+    "name": "Chained Together",
+    "story": "No Story",
+    "overview": "Climb out of the depths while physically linked to your partners. A jump taken too early can pull everyone off a platform, but a taut chain can also save a fall.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/2567870/",
+    "requirements": {
+      "operating_system": "Windows 8/10/11 (64-Bit)",
+      "minimum_cpu": "Intel Core i5-6600@ 3.1 GHz or AMD R5 1600X @ 3.5 GHz or equivalent",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 1650 or equivalent",
+      "minimum_storage": "8 GB",
+      "recommended_cpu": "Intel Core i5 10400 3.1 GHz or AMD Ryzen 5 2600x 3.1 GHz",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce RTX 3060 or equivalent",
+      "recommended_storage": "8 GB"
+    }
+  },
+  {
+    "steam_id": 1206560,
+    "name": "WorldBox - God Simulator",
+    "story": "Sandbox",
+    "overview": "Shape continents, introduce species and watch settlements grow into rival kingdoms. Change the climate or unleash a disaster to see which societies adapt over generations.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1206560/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "2.0 Ghz",
+      "minimum_ram": "2.5 GB",
+      "minimum_gpu": "128mb Video Memory, capable of Shader Model 2.0+",
+      "minimum_storage": "300 MB",
+      "recommended_cpu": "Dual Core 3.0 Ghz",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "256mb Video Memory, capable of Shader Model 2.0+",
+      "recommended_storage": "300 MB"
+    }
+  },
+  {
+    "steam_id": 312660,
+    "name": "Sniper Elite 4",
+    "story": "Linear",
+    "overview": "Scout occupied Italy through binoculars and mark patrols before firing. Distance, wind and the timing of background noise affect whether a shot reaches its target without revealing your position.",
+    "engine": "Asura",
+    "engine_source": "https://steamdb.info/app/312660/",
+    "requirements": {
+      "operating_system": "64-bit Windows 7, 64-bit Windows 8.1 or 64-bit Windows 10",
+      "minimum_cpu": "Intel CPU Core i3-2100 or AMD equivalent",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "AMD Radeon HD 7870 (2GB) or NVIDIA GeForce GTX 660 (2GB)",
+      "recommended_cpu": "Intel CPU Core i7-3770 or AMD equivalent",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Nvidia GPU GeForce GTX 970 / AMD GPU Radeon RX 480"
+    }
+  },
+  {
+    "steam_id": 495420,
+    "name": "State of Decay 2: Juggernaut Edition",
+    "story": "Sandbox",
+    "overview": "Choose a home for a community of survivors and send residents out for supplies. Each has individual skills, and a death can leave the entire settlement without vital expertise.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/495420/",
+    "requirements": {
+      "operating_system": "Windows 10 64-bit",
+      "minimum_cpu": "Intel i5-2500 @2.7Ghz / AMD FX-6300",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 760 2GB / AMD Radeon HD 7870",
+      "minimum_storage": "30 GB",
+      "recommended_cpu": "Intel i5 4570 @ 3.2Ghz / AMD FX-8350",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1650 4GB / AMD Radeon R9 380",
+      "recommended_storage": "30 GB"
+    }
+  },
+  {
+    "steam_id": 424840,
+    "name": "Little Nightmares",
+    "story": "Linear",
+    "overview": "Help Six escape the Maw by climbing furniture and slipping through spaces too small for her pursuers. Ordinary household objects become obstacles at the scale of a child.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/424840/",
+    "requirements": {
+      "operating_system": "Windows 7, 64-bit",
+      "minimum_cpu": "Intel CPU Core i3",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Nvidia GTX 460",
+      "minimum_storage": "10 GB",
+      "recommended_cpu": "Intel CPU Core i7",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Nvidia GPU GeForce GTX 660",
+      "recommended_storage": "10 GB"
+    }
+  },
+  {
+    "steam_id": 265930,
+    "name": "Goat Simulator",
+    "story": "Sandbox",
+    "overview": "Explore a small town as a goat with a surprisingly useful tongue. Drag objects into traffic, launch off trampolines and look for unusual transformations hidden around the map.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/265930/",
+    "requirements": {
+      "operating_system": "Windows Vista",
+      "minimum_cpu": "2.0 GHz Dual Core Processor",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "Shader Model 3.0, 256 MB VRAM",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "2.0 GHz Quad Core Processor",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "Shader Model 3.0, 512 MB VRAM",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 1290000,
+    "name": "PowerWash Simulator",
+    "story": "No Story",
+    "overview": "Clean vehicles, playgrounds and buildings one surface at a time. Swap nozzles to balance coverage against pressure and use the dirt indicator to find the last stubborn patches.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1290000/",
+    "requirements": {
+      "operating_system": "Windows 8 (64-bit) or newer",
+      "minimum_cpu": "Intel i5-760 (4*2800), AMD Phenom II",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GeForce GTX 760, AMD R7-260X",
+      "minimum_storage": "6 GB"
+    }
+  },
+  {
+    "steam_id": 204100,
+    "name": "Max Payne 3",
+    "story": "Linear",
+    "overview": "A protection job in Sao Paulo draws Max into a kidnapping and a wider conspiracy. Slow motion buys time to line up shots while diving through rooms with little cover.",
+    "engine": "RAGE",
+    "engine_source": "https://steamdb.info/app/204100/",
+    "requirements": {
+      "operating_system": "Windows 10 64 Bit",
+      "minimum_cpu": "Intel dual-core 2.4 GHz / AMD dual-core 2.6 GHz",
+      "minimum_ram": "2 GB",
+      "minimum_storage": "35 GB",
+      "minimum_gpu": "GeForce 8600 GT 512 MB / Radeon HD 3400 512 MB"
+    }
+  },
+  {
+    "steam_id": 1621690,
+    "name": "Core Keeper",
+    "story": "Sandbox",
+    "overview": "Dig outward from a mysterious underground core to discover new biomes. Set up farms and automated production near home, then follow tunnels toward bosses guarding the next region.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1621690/",
+    "requirements": {
+      "operating_system": "Windows 10 64-bit",
+      "minimum_cpu": "Intel Core i5-2300 / AMD Ryzen 3 1200",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "GeForce GTX 460 / Radeon HD 5850",
+      "recommended_cpu": "Intel Core i5-8400 / AMD Ryzen 7 2700X",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GeForce GTX 1050 Ti / Radeon R9 280X"
+    }
+  },
+  {
+    "steam_id": 214950,
+    "name": "Total War: ROME II - Emperor Edition",
+    "story": "Sandbox",
+    "overview": "Direct an ancient faction through diplomacy, provincial development and war. Armies and fleets can combine in coastal battles where landing a force behind the defenders changes the siege.",
+    "engine": "Warscape",
+    "engine_source": "https://steamdb.info/app/214950/",
+    "requirements": {
+      "operating_system": "XP/ Vista / Windows 7 / Windows 8",
+      "minimum_cpu": "2 GHz Intel Dual Core processor / 2.6 GHz Intel Single Core processor",
+      "minimum_ram": "2GB",
+      "minimum_gpu": "512 MB DirectX 9.0c compatible card (shader model 3, vertex texture fetch support).",
+      "minimum_storage": "35 GB HD space",
+      "recommended_cpu": "2nd Generation Intel Core i5 processor (or greater)",
+      "recommended_ram": "4GB",
+      "recommended_gpu": "1024 MB DirectX 11 compatible graphics card.",
+      "recommended_storage": "35 GB HD space"
+    }
+  },
+  {
+    "steam_id": 274190,
+    "name": "Broforce",
+    "story": "Linear",
+    "overview": "Freeing a prisoner swaps your current fighter for another action hero with a different weapon. Explosive terrain makes it possible to tunnel under a base or bring it down on yourself.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/274190/",
+    "requirements": {
+      "operating_system": "Windows Vista or Later",
+      "minimum_cpu": "Intel Core Duo or faster",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "OpenGL 3.0 compliant video card",
+      "minimum_storage": "1300 MB"
+    }
+  },
+  {
+    "steam_id": 285900,
+    "name": "Gang Beasts",
+    "story": "No Story",
+    "overview": "Grab, lift and throw rivals from moving trucks, factory platforms and other unstable arenas. Hanging on with one hand can leave the other free to drag an opponent over the edge.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/285900/",
+    "requirements": {
+      "operating_system": "Windows 7",
+      "minimum_cpu": "2nd generation Core i3, AMD A6, or higher",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Nvidia 8800 GT, AMD 5670, Intel HD 3000",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "Core i5",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "SM4 1GB VRAM",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 1147560,
+    "name": "Skul: The Hero Slayer",
+    "story": "Procedural",
+    "overview": "Swap skulls to change fighting styles during a journey through enemy territory. Different combinations of skills and items make the same pair of skulls play differently across attempts.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1147560/",
+    "requirements": {
+      "operating_system": "Windows 7+",
+      "minimum_cpu": "Dual core from Intel or AMD at 2.8 GHz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Nvidia 450 GTS / Radeon HD 5750 or better",
+      "minimum_storage": "1 GB",
+      "recommended_cpu": "Dual core from Intel or AMD at 2.8 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Nvidia GTX 460 / Radeon HD 7800 or better",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 203140,
+    "name": "Hitman: Absolution",
+    "story": "Linear",
+    "overview": "Agent 47 goes on the run while protecting a young girl. Disguises provide access to guarded areas, but people wearing the same uniform can recognize an impostor.",
+    "engine": "Glacier 2",
+    "engine_source": "https://www.dailymotion.com/video/xabgx7c",
+    "requirements": {
+      "operating_system": "Windows Vista, 7",
+      "minimum_cpu": "True dual core CPU (Intel, AMD)",
+      "minimum_storage": "24GB",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "NV8600 512 Mb RAM, or AMD equivalent",
+      "recommended_cpu": "Intel Core i7 or AMD Athlon II X4",
+      "recommended_storage": "24GB",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 260 or ATI Radeon HD 5770"
+    }
+  },
+  {
+    "steam_id": 1562430,
+    "name": "DREDGE",
+    "story": "Open Ended",
+    "overview": "Fish by day, arrange oddly shaped catches in a limited hold and sell them to improve your vessel. Staying out after dark brings stranger discoveries and growing panic.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1562430/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Intel Core i3-2100 | AMD Phenom II X4 965",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Nvidia 8800 GT 512MB | Radeon HD 6570 1GB",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "Intel Core i5-2550K | AMD FX-8370",
+      "recommended_ram": "6 GB",
+      "recommended_gpu": "Nvidia GTS 450 1GB | Radeon HD 5770 1GB",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 55230,
+    "name": "Saints Row: The Third",
+    "story": "Linear",
+    "overview": "The Saints take on a criminal syndicate in Steelport. Build influence through side activities and choose how to handle major confrontations as the gang expands across the city.",
+    "engine": "Volition in-house engine",
+    "engine_source": "https://steamdb.info/app/55230/info/",
+    "requirements": {
+      "operating_system": "Windows XP",
+      "minimum_cpu": "2GHz Dual Core Processor (Intel Core 2 Duo or AMD Athlon X2) or higher",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "320 MB, Shader Model 3.0, GeForce 8800 / Radeon HD 3800 series",
+      "minimum_storage": "10GB",
+      "recommended_cpu": "Any Quad Core Processor (Intel Core i5 or AMD Phenom II X4) or 3.0+ Dual Core CPU",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "1 GB, Shader Model 4.0, GTX 400 / Radeon HD 5000 series",
+      "recommended_storage": "10 GB"
+    }
+  },
+  {
+    "steam_id": 1260320,
+    "name": "Party Animals",
+    "story": "No Story",
+    "overview": "Arenas feature hazards such as collapsing ice and moving vehicles. Grab improvised weapons or carry a dazed rival toward the edge before they regain their footing.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1260320/",
+    "requirements": {
+      "operating_system": "Windows 10, 64-bit / Windows 11, 64-bit",
+      "minimum_cpu": "Intel Core i5 / AMD equivalent",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GTX 750-Ti / AMD RX 550, 2GB VRam",
+      "minimum_storage": "12 GB",
+      "recommended_cpu": "Intel Core i5 7500K / AMD equivalent",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GTX 1060 / AMD RX 580, 4GB VRam / Intel Arc A380",
+      "recommended_storage": "12 GB"
+    }
+  },
+  {
+    "steam_id": 466560,
+    "name": "Northgard: Definitive Edition",
+    "story": "Linear",
+    "overview": "Lead a Viking clan through a campaign of exploration and rivalry. Food and firewood reserves limit how quickly you can claim territory before winter reaches the settlement.",
+    "engine": "Heaps",
+    "engine_source": "https://steamdb.info/app/466560/info/",
+    "requirements": {
+      "operating_system": "Windows Vista or better: 64 bits required",
+      "minimum_cpu": "Intel 2.0ghz Core 2 Duo or equivalent",
+      "minimum_ram": "1 GB",
+      "minimum_gpu": "Nvidia 450 GTS / Radeon HD 5750 or better",
+      "minimum_storage": "1 GB",
+      "recommended_cpu": "Intel i5 3.1 Ghz Quad core",
+      "recommended_ram": "2 GB",
+      "recommended_gpu": "Nvidia GTX 660 / Radeon HD 7800 or better",
+      "recommended_storage": "1 GB"
+    }
+  },
+  {
+    "steam_id": 346010,
+    "name": "Besiege",
+    "story": "Sandbox",
+    "overview": "Build a machine from hinges, wheels, braces and weapons to solve a series of engineering challenges. A successful launch still counts even if the contraption falls apart afterward.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/346010/",
+    "requirements": {
+      "operating_system": "Windows XP 64bit (latest SP)",
+      "minimum_cpu": "2.2Ghz Dual Core",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "1 GB Dedicated VRAM",
+      "minimum_storage": "3 GB",
+      "recommended_cpu": "4Ghz Quad Core",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "3 GB Dedicated VRAM",
+      "recommended_storage": "5 GB"
+    }
+  },
+  {
+    "steam_id": 282140,
+    "name": "SOMA",
+    "story": "Linear",
+    "overview": "Explore a damaged research facility beneath the Atlantic and piece together events from its surviving machines. Encounters with unusual inhabitants raise questions about memory, identity and consciousness.",
+    "engine": "HPL 3",
+    "engine_source": "https://frictionalgames.com/press-kit/",
+    "requirements": {
+      "operating_system": "64-bit Windows Vista",
+      "minimum_cpu": "Core i3 / AMD A6 2.4Ghz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 260 / AMD Radeon HD 5750. OpenGL 3.3",
+      "minimum_storage": "25 GB",
+      "recommended_cpu": "Core i5 / AMD FX 2.4Ghz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 480 / AMD Radeon HD 5970. OpenGL 3.3",
+      "recommended_storage": "25 GB"
+    }
+  },
+  {
+    "steam_id": 312520,
+    "name": "Rain World",
+    "story": "Open Ended",
+    "overview": "Search for food and shelter as a slugcat in a world of independent predators and prey. Learn the pipes and hiding places in each region before the next downpour arrives.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/312520/",
+    "requirements": {
+      "operating_system": "Windows 10 64-bit",
+      "minimum_cpu": "4th Gen i3 / 1st Gen Ryzen",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Intel HD (Integrated), GeForce 6 Series / Radeon R7 Series",
+      "minimum_storage": "4 GB",
+      "recommended_cpu": "6th Gen i5 / 2nd Gen Ryzen (or better)",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GeForce 7 Series / Radeon RX400 Series (or better)",
+      "recommended_storage": "4 GB"
+    }
+  },
+  {
+    "steam_id": 409710,
+    "name": "BioShock: Legacy Edition",
+    "story": "Branching",
+    "overview": "Explore Rapture through abandoned apartments and industrial corridors. Combine weapons with genetic abilities to exploit the environment, and decide the fate of the Little Sisters you encounter.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/409710/",
+    "requirements": {
+      "operating_system": "Windows 7 Service Pack 1 64-bit. Platform Update for Windows 7 SP1 and Windows Server 2008 R2 SP1",
+      "minimum_cpu": "Intel E6750 Core 2 Duo 2.66 GHz / AMD Athlon X2 2.7 GHZ",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "2GB AMD Radeon HD 7770 / 2GB NVIDIA GeForce GTX 670",
+      "minimum_storage": "25 GB",
+      "recommended_cpu": "3GHz Quad-Core",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "2GB ATI Radeon HD 7970, 2GB NVIDIA GeForce GTX 770 or better",
+      "recommended_storage": "25 GB"
+    }
+  },
+  {
+    "steam_id": 431240,
+    "name": "Golf With Your Friends",
+    "story": "No Story",
+    "overview": "Set the strength and direction of each shot on courses filled with ramps, moving obstacles and unusual surfaces. Optional collisions turn a careful putt into a chance to disrupt a rival.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/431240/",
+    "requirements": {
+      "operating_system": "Windows 7 SP1 (64-bit) or Windows 10 (64-bit)",
+      "minimum_cpu": "Intel i3-2100 / AMD FX-6300 @3.1GHz or higher",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "GTX 460 / Radeon 6870 / Intel HD Graphics 630",
+      "minimum_storage": "4 GB",
+      "recommended_cpu": "Intel i5-6600 3.3GHz / AMD FX 8350 4.0GHz",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "GTX 960 4GB VRAM / AMD R9 280 3GB VRAM",
+      "recommended_storage": "4 GB"
+    }
+  },
+  {
+    "steam_id": 286160,
+    "name": "Tabletop Simulator",
+    "story": "Sandbox",
+    "overview": "Sit around a virtual table with friends and manipulate cards, dice and pieces directly. Import custom components or use scripted setups to shorten the preparation for a long session.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/286160/",
+    "requirements": {
+      "operating_system": "Windows 10 64-bit 21H1+.",
+      "minimum_cpu": "SSE2 instruction set support.",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Graphics card with DX10 (shader model 4.0) capabilities.",
+      "minimum_storage": "3 GB"
+    }
+  },
+  {
+    "steam_id": 1790600,
+    "name": "DRAGON BALL: Sparking! ZERO",
+    "story": "Branching",
+    "overview": "Fight across large arenas with rapid movement and destructible scenery. Episode battles revisit events from several characters' perspectives and offer routes that diverge from the familiar story.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/1790600/",
+    "requirements": {
+      "operating_system": "Windows 10",
+      "minimum_cpu": "Intel Core i5-9600K / AMD Ryzen 5 2600",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "Nvidia GeForce GTX 980 / AMD Radeon RX 590 / Intel Arc A750",
+      "minimum_storage": "29 GB",
+      "recommended_cpu": "Intel Core i7-9700K / AMD Ryzen 5 3600",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "Nvidia GeForce RTX 2060 / AMD Radeon RX Vega 64",
+      "recommended_storage": "29 GB"
+    }
+  },
+  {
+    "steam_id": 21690,
+    "name": "Resident Evil 5",
+    "story": "Linear",
+    "overview": "Chris and Sheva investigate an outbreak together. Trade ammunition and healing items between their inventories, cover separate routes and reach a wounded partner before time runs out.",
+    "engine": "MT Framework",
+    "engine_source": "https://en.wikipedia.org/wiki/Resident_Evil_5",
+    "requirements": {
+      "operating_system": "Windows10",
+      "minimum_cpu": "Intel Core 2 Quad 2.4GHz or better, AMD Phenom II x4 3.4GHZ or better",
+      "minimum_ram": "4GB or better",
+      "minimum_gpu": "512 MB VRAM, NVIDIA GeForce 9800 series or better, ATI Radeon HD 7770 or better",
+      "minimum_storage": "15 GB",
+      "recommended_cpu": "Intel Core i5-3570 or better, AMD Phenom II x4 3.4GHZ or better",
+      "recommended_ram": "4GB or better",
+      "recommended_gpu": "512 MB VRAM, NVIDIA(R) GeForce GTX 650 or better, ATI Radeon HD 7770 or better",
+      "recommended_storage": "15 GB"
+    }
+  },
+  {
+    "steam_id": 1465360,
+    "name": "SnowRunner",
+    "story": "Sandbox",
+    "overview": "Haul cargo along damaged roads and through deep mud. Scout a crossing before committing a loaded truck, and use a winch or a second vehicle when the route gives way.",
+    "engine": "Swarm Engine",
+    "engine_source": "https://support.saber.games/hc/en/snowrunner/articles/snow-runner-faq-1",
+    "requirements": {
+      "operating_system": "Windows 7/8/10 (64-bit)",
+      "minimum_cpu": "Intel i3-4130 3.4 GHz / AMD Ryzen 3 2200U 3.4 GHz",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "2 GB, GeForce GTX 660 / Radeon R9 270",
+      "minimum_storage": "50 GB",
+      "recommended_cpu": "Intel i7-8700 3.2 GHz / AMD Ryzen 7 2700 3.2 GHz",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "4 GB, GeForce GTX 970 / Radeon RX 580",
+      "recommended_storage": "50 GB"
+    }
+  },
+  {
+    "steam_id": 1139900,
+    "name": "Ghostrunner",
+    "story": "Linear",
+    "overview": "Climb a tower using wall runs, grappling points and a sword. Most hits are fatal, so a room becomes a sequence of routes, dodges and attacks to rehearse at speed.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/1139900/",
+    "requirements": {
+      "operating_system": "Windows 7, 8.1, 10 x64",
+      "minimum_cpu": "Intel Core i5-2500K (4 * 3300) AMD Phenom II X4 965 (4 * 3400) or equivalent",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "GeForce GTX 1050 (2048 MB) / Radeon RX 550 (4096 MB)",
+      "minimum_storage": "22 GB",
+      "recommended_cpu": "Intel Core i7-6700K (4 * 4000) or AMD Ryzen 5 1500X (4 * 3500) or equivalent",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GeForce GTX 970 (4096 MB) or Radeon RX 5700 (8192 MB)",
+      "recommended_storage": "22 GB"
+    }
+  },
+  {
+    "steam_id": 201810,
+    "name": "Wolfenstein: The New Order",
+    "story": "Linear",
+    "overview": "Resistance fighters challenge an alternate history regime that won the Second World War. Silently taking out commanders prevents reinforcements, while dual weapons offer a louder way through.",
+    "engine": "id Tech",
+    "engine_source": "https://steamdb.info/app/201810/",
+    "requirements": {
+      "operating_system": "64-bit Windows 7/Windows 8",
+      "minimum_cpu": "Intel Core i7 or equivalent AMD",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GeForce 460, ATI Radeon HD 6850",
+      "minimum_storage": "50 GB"
+    }
+  },
+  {
+    "steam_id": 1384160,
+    "name": "GUILTY GEAR -STRIVE-",
+    "story": "No Story",
+    "overview": "Pick a fighter and manage the distance at which their attacks work best. Roman Cancels let you interrupt a move, extend a combo or recover from a risky commitment.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/1384160/",
+    "requirements": {
+      "operating_system": "Windows 8/10 (64-bit OS required)",
+      "minimum_cpu": "AMD FX-4350, 4.2 GHz / Intel Core i5-3450, 3.10 GHz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Radeon HD 6870, 1 GB / GeForce GTX 650 Ti, 1 GB",
+      "minimum_storage": "26 GB",
+      "recommended_cpu": "Intel Core i7-3770, 3.40 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "GeForce GTX 660",
+      "recommended_storage": "30 GB"
+    }
+  },
+  {
+    "steam_id": 10090,
+    "name": "Call of Duty: World at War",
+    "story": "Linear",
+    "overview": "Alternate between American and Soviet perspectives in two theaters of the Second World War. The cooperative Zombies mode turns survival into a cycle of repairing defenses and buying equipment.",
+    "engine": "IW Engine",
+    "engine_source": "https://steamdb.info/app/10090/",
+    "requirements": {
+      "operating_system": "Windows XP/Vista/7",
+      "minimum_cpu": "Pentium 4 @ 3 GHz/AMD 64 3200+",
+      "minimum_ram": "512 MB, Vista 1 GB",
+      "minimum_storage": "8 GB Free",
+      "minimum_gpu": "256 MB (nVidia GeForce 6600/ATI Radeon X1600)"
+    }
+  },
+  {
+    "steam_id": 1364780,
+    "name": "Street Fighter 6",
+    "story": "Open Ended",
+    "overview": "Create a fighter in World Tour and learn techniques from different masters. Competitive modes let you experiment with the Drive Gauge to absorb pressure or extend an attack.",
+    "engine": "RE Engine",
+    "engine_source": "https://steamdb.info/app/1364780/",
+    "requirements": {
+      "operating_system": "Windows 10 (64 bit required)",
+      "minimum_cpu": "Intel Core i5-7500 / AMD Ryzen 3 1200",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "GTX1060 (VRAM 6GB) / Radeon RX 580 (VRAM 4GB)",
+      "minimum_storage": "60 GB",
+      "recommended_cpu": "Intel Core i7 8700 / AMD Ryzen 5 3600",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "RTX2070 / Radeon RX 5700XT",
+      "recommended_storage": "60 GB"
+    }
+  },
+  {
+    "steam_id": 1657630,
+    "name": "Slime Rancher 2",
+    "story": "Sandbox",
+    "overview": "Set out from a glass conservatory to chart Rainbow Island. Collect unfamiliar slimes and resources, then build enclosures that keep hungry species fed and dangerous combinations apart.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/1657630/",
+    "requirements": {
+      "operating_system": "Windows 10 64-bit",
+      "minimum_cpu": "Intel Core i5-2500K / AMD FX-6300",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 960 2GB / AMD Radeon R9 280 3GB",
+      "minimum_storage": "8 GB",
+      "recommended_cpu": "Intel i5-8400 / AMD Ryzen 5 1500X",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce RTX 2070 / AMD RX 5700",
+      "recommended_storage": "8 GB"
+    }
+  },
+  {
+    "steam_id": 427410,
+    "name": "Abiotic Factor",
+    "story": "Sandbox",
+    "overview": "Turn office furniture and scientific equipment into tools for surviving a research facility lockdown. A cooperative group can divide responsibilities between cooking, crafting defenses and exploring hazardous laboratories.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/427410/",
+    "requirements": {
+      "operating_system": "Windows 10 or later",
+      "minimum_cpu": "i5-9th Gen CPU or similar",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "GeForce GTX 1660 or AMD Radeon RX 5600 XT",
+      "minimum_storage": "10 GB",
+      "recommended_cpu": "i5-11th Gen CPU or similar",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "GeForce RTX 3070 or AMD Radeon RX 6700 XT or better",
+      "recommended_storage": "10 GB"
+    }
+  },
+  {
+    "steam_id": 108710,
+    "name": "Alan Wake",
+    "story": "Linear",
+    "overview": "A writer searches Bright Falls for his missing wife and finds pages describing events yet to happen. Burn away an enemy's protective darkness with light before using a weapon.",
+    "engine": "Remedy original Alan Wake engine",
+    "engine_source": "https://www.techpowerup.com/287615/alan-wake-remastered-interview-with-d3t-and-remedy-entertainment?cp=1",
+    "requirements": {
+      "operating_system": "Windows XP SP2",
+      "minimum_cpu": "Dual Core 2GHz Intel or 2.8GHz AMD",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "DirectX 10 compatible with 512MB RAM",
+      "minimum_storage": "8 GB HD space",
+      "recommended_cpu": "Quad Core 2.66GHz Intel or 3.2GHz AMD",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "DirectX 10 compatible or later with 1GB RAM",
+      "recommended_storage": "8 GB HD space"
+    }
+  },
+  {
+    "steam_id": 253230,
+    "name": "A Hat in Time",
+    "story": "Linear",
+    "overview": "Recover lost timepieces across worlds with different objectives. Collect yarn to stitch hats that grant new abilities, then revisit earlier areas to reach previously inaccessible paths.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/253230/",
+    "requirements": {
+      "operating_system": "Windows XP SP3 / Windows Vista / Windows 7 / Windows 8 / Windows 10 64-bit only",
+      "minimum_cpu": "3.0 GHz processor",
+      "minimum_ram": "4 GB",
+      "minimum_storage": "8 GB",
+      "recommended_cpu": "3.5 GHz processor",
+      "recommended_ram": "8 GB",
+      "recommended_storage": "8 GB"
+    }
+  },
+  {
+    "steam_id": 209000,
+    "name": "Batman: Arkham Origins",
+    "story": "Linear",
+    "overview": "On Christmas Eve, a bounty draws assassins to Gotham in pursuit of a younger Batman. Reconstruct crime scenes and use gadgets to isolate armed groups before entering a fight.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/209000/",
+    "requirements": {
+      "operating_system": "32-bit: Vista, Win 7, Win 8",
+      "minimum_cpu": "Intel Core 2 Duo, 2.4 GHz / AMD Athlon X2, 2.8 GHz",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "NVIDIA GeForce 8800 GTS / AMD Radeon HD 3850 or better with 512 MB of VRAM",
+      "minimum_storage": "20 GB",
+      "recommended_cpu": "Intel Core i5-750, 2.67 GHz / AMD Phenom II X4 965, 3.4 GHz",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 560 / AMD Radeon HD 6950 or better with 768 MB+ of VRAM (DirectX 11 Compatible)",
+      "recommended_storage": "20 GB"
+    }
+  },
+  {
+    "steam_id": 502500,
+    "name": "ACE COMBAT 7: SKIES UNKNOWN",
+    "story": "Linear",
+    "overview": "Fly combat missions through a conflict between Osea and Erusea. Weather, radar coverage and the choice of special weapon influence how you approach ground targets and aerial duels.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/502500/",
+    "requirements": {
+      "operating_system": "Windows 7 / 8 / 8.1 / 10 (64-bit OS required)",
+      "minimum_cpu": "Intel Core i3-7100",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "NVIDIA GeForce GTX 750Ti(2GB)",
+      "minimum_storage": "50 GB",
+      "recommended_cpu": "Intel Core i5-7500",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1060 (3GB)",
+      "recommended_storage": "50 GB"
+    }
+  },
+  {
+    "steam_id": 221040,
+    "name": "Resident Evil 6",
+    "story": "Linear",
+    "overview": "Four campaigns follow characters whose paths cross during a global outbreak. Each pairing brings a different mix of close combat, pursuit sequences and survival under pressure.",
+    "engine": "MT Framework",
+    "engine_source": "https://en.gamegpu.com/test-gpu/action-fps-tps/resident-evil-6-test-gpu",
+    "requirements": {
+      "operating_system": "Windows10",
+      "minimum_cpu": ": Intel CoreTM2 Duo 2.4 Ghz or better, AMD AthlonTM X2 2.8 Ghz or better",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "NVIDIA GeForce 8800GTS or better",
+      "minimum_storage": "16 GB HD space",
+      "recommended_cpu": "Intel CoreTM2 Quad 2.7 Ghz or better, AMD PhenomTM II X4 3 Ghz or better",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 560 or better",
+      "recommended_storage": "16 GB HD space"
+    }
+  },
+  {
+    "steam_id": 1369630,
+    "name": "ENDER LILIES: Quietus of the Knights",
+    "story": "Linear",
+    "overview": "Explore a ruined kingdom as Lily and call on the spirits of fallen warriors to fight. Defeating a guardian can grant a movement ability that opens paths through earlier areas.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/1369630/",
+    "requirements": {
+      "operating_system": "Windows 7 SP1 64 bit",
+      "minimum_cpu": "Dual Core @ 2.00Ghz",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "1GB of video RAM",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "Quad Core @ 2.50Ghz",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "2GB of video RAM",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 243470,
+    "name": "Watch Dogs",
+    "story": "Linear",
+    "overview": "Access Chicago's connected infrastructure to track targets and disrupt pursuits. Chain security cameras together to survey a guarded building before deciding whether to enter it yourself.",
+    "engine": "Disrupt",
+    "engine_source": "https://en.wikipedia.org/wiki/Watch_Dogs_%28video_game%29",
+    "requirements": {
+      "operating_system": "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS",
+      "minimum_cpu": "Intel Core 2 Quad Q8400 @ 2.66Ghz or AMD Phenom II X4 940 @ 3.0Ghz",
+      "minimum_ram": "6 GB",
+      "minimum_gpu": "DirectX 11 graphics card with 1 GB Video RAM - Nvidia Geforce GTX 460 or AMD Radeon HD 5770",
+      "minimum_storage": "25 GB",
+      "recommended_cpu": "Eight core - Intel Core i7-3770 @3.5 GHz or AMD FX-8350 X8 @ 4 GHz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "DirectX 11 graphics card with 2 GB Video RAM - Nvidia Geforce GTX 560 ti or AMD Radeon HD 7850",
+      "recommended_storage": "25 GB"
+    }
+  },
+  {
+    "steam_id": 617290,
+    "name": "Remnant: From the Ashes",
+    "story": "Procedural",
+    "overview": "Travel from a survivor hub into worlds with shifting layouts and encounters. Boss materials unlock equipment, and a friend's campaign can reveal areas that never appeared in your own.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/617290/",
+    "requirements": {
+      "operating_system": "Windows 7 / 8 / 10 64 bit",
+      "minimum_cpu": "Intel Core i3-7350K (4.20 GHz) or better",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "AMD Radeon RX 470",
+      "recommended_cpu": "Intel Core i5-4590 (3.70 GHz) or better",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Nvidia GeForce GTX 970"
+    }
+  },
+  {
+    "steam_id": 493520,
+    "name": "GTFO",
+    "story": "Linear",
+    "overview": "Descend into a complex where a careless sound can wake a room of enemies. Coordinate silent attacks and distribute supplies before a security scan forces the team to defend fixed positions.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/493520/",
+    "requirements": {
+      "operating_system": "Windows 7 64-Bit or later",
+      "minimum_cpu": "Intel Core i5 2500K or AMD equivalent",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "NVIDIA GeForce GT 1030 or Radeon HD 7850",
+      "minimum_storage": "15 GB",
+      "recommended_cpu": "Intel Core i7-7700 or AMD equivalent",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "NVIDIA GeForce GTX 1060 or Radeon RX 5500 XT",
+      "recommended_storage": "15 GB"
+    }
+  },
+  {
+    "steam_id": 386940,
+    "name": "Ultimate Chicken Horse",
+    "story": "No Story",
+    "overview": "Players take turns adding platforms and traps to the same course before racing through it. Make the route difficult enough to beat your friends while leaving yourself a way to finish.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/386940/",
+    "requirements": {
+      "operating_system": "Windows 7 or later",
+      "minimum_cpu": "1.5GHZ +",
+      "minimum_ram": "2 GB",
+      "minimum_gpu": "512 MB VRAM Intel HD 4000 / GeForce 200 Series / Radeon HD 4000 Series",
+      "minimum_storage": "2 GB",
+      "recommended_cpu": "Dual Core 2.3 GHZ",
+      "recommended_ram": "4 GB",
+      "recommended_gpu": "1024 MB VRAM",
+      "recommended_storage": "2 GB"
+    }
+  },
+  {
+    "steam_id": 1129580,
+    "name": "Medieval Dynasty",
+    "story": "Sandbox",
+    "overview": "Start with a few tools and build a village that can support families through the seasons. Assign jobs, arrange trade and prepare an heir to continue the settlement.",
+    "engine": "Unreal Engine",
+    "engine_source": "https://steamdb.info/app/1129580/",
+    "requirements": {
+      "operating_system": "Windows 10, 11 (x64)",
+      "minimum_cpu": "Intel Core i5 @ 3.3GHz or AMD @ 3.5GHz",
+      "minimum_ram": "8 GB",
+      "minimum_gpu": "DirectX 11 compatible GPU, 6GB dedicated VRAM (Intel Arc A580 / GeForce GTX 1060 / Radeon RX 580)",
+      "minimum_storage": "20 GB",
+      "recommended_cpu": "Intel Core i5/i7 @ 4GHz or Ryzen 5 @ 4GHz",
+      "recommended_ram": "16 GB",
+      "recommended_gpu": "DirectX 12 compatible GPU, 8GB dedicated VRAM (Intel Arc A750 / GeForce GTX 1660 / Radeon RX 590)",
+      "recommended_storage": "20 GB"
+    }
+  },
+  {
+    "steam_id": 644930,
+    "name": "They Are Billions",
+    "story": "No Story",
+    "overview": "Grow a colony behind walls while scouting for resources and defending against infected hordes. A single breach can turn residents into attackers and collapse several districts in minutes.",
+    "engine": "Numantian Games custom engine",
+    "engine_source": "https://steamcommunity.com/app/644930/discussions/0/1353742967825284553/",
+    "requirements": {
+      "operating_system": "Windows 7, 8, 10 (32 and 64 bits)",
+      "minimum_cpu": "INTEL, AMD 2 cores CPU at 2Ghz",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "Intel HD3000, Radeon, Nvidia card with shader model 3, 1GB video ram.",
+      "minimum_storage": "4 GB",
+      "recommended_cpu": "INTEL. AMD 4 cores CPU at 3Ghz",
+      "recommended_ram": "8 GB",
+      "recommended_gpu": "Radeon 7950 or above, Nvidia GTX 670 or above. 4GB video ram.",
+      "recommended_storage": "4 GB"
+    }
+  },
+  {
+    "steam_id": 621060,
+    "name": "PC Building Simulator",
+    "story": "No Story",
+    "overview": "Run a repair shop by diagnosing faults, ordering compatible parts and testing finished builds. In free build mode you can experiment with cable layouts and cooling without a customer's budget.",
+    "engine": "Unity",
+    "engine_source": "https://steamdb.info/app/621060/",
+    "requirements": {
+      "operating_system": "Windows 7 or higher",
+      "minimum_cpu": "Intel Core i5-2500K or AMD Athlon X4 740 (or equivalent)",
+      "minimum_ram": "4 GB",
+      "minimum_gpu": "GeForce GTX 660 (2 GB) / Radeon R9 285 (2 GB), integrated GPUs unsupported",
+      "minimum_storage": "30 GB"
+    }
+  }
+]

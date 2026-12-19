@@ -8,3 +8,4 @@ python-multipart
 bcrypt
 httpx
 pyjwt[crypto]
+Pillow>=10.4

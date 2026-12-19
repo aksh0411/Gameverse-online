@@ -244,15 +244,16 @@ function createHeroScene(container) {
     // ── WebThreads-style flowing-line backdrop (straight lines, no bending) ──
     let threads = null;
     if (window.createThreadsBackground) {
-        threads = window.createThreadsBackground({ opacity: 0.85, threadCount: 6, speed: 0.2 });
+        threads = window.createThreadsBackground({ opacity: 0.18, threadCount: 4, speed: 0.2 });
         // Half resolution for threads shader (GPU savings)
         threads.resize(width * 0.5, height * 0.5, renderer.getPixelRatio());
         renderer.autoClear = false;
     }
 
-    let basePosX = width > 900 ? (width > 1300 ? 1.40 : 1.10) : 0;
-    let basePosY = width <= 768 ? 1.20 : 0.42;
-    const baseScale = width <= 768 ? 0.85 : 1.0;
+    // The hero now has its own viewport next to the title.
+    const basePosX = 0, basePosY = 0;
+    const heroScale = (w, h) => Math.min(1.16, w / h * 0.99);
+    const baseScale = heroScale(width, height);
     const rootGroup = new THREE.Group();
     rootGroup.position.set(basePosX, basePosY, 0);
     rootGroup.scale.set(baseScale, baseScale, baseScale);
@@ -261,6 +262,53 @@ function createHeroScene(container) {
     // ── Core Group — icosahedron wireframe + glowing center flares ──
     const coreGroup = new THREE.Group();
     rootGroup.add(coreGroup);
+
+    // The sun stays fixed in view space while mineral bands turn with the sphere.
+    const planet = new THREE.Mesh(new THREE.SphereGeometry(0.97, 96, 64), new THREE.ShaderMaterial({
+        vertexShader: `
+            varying vec3 surface, viewNormal, eye;
+            void main() {
+                surface = position;
+                viewNormal = normalMatrix * normal;
+                vec4 p = modelViewMatrix * vec4(position, 1.);
+                eye = -p.xyz;
+                gl_Position = projectionMatrix * p;
+            }`,
+        fragmentShader: `
+            varying vec3 surface, viewNormal, eye;
+            float hash(vec3 p) {
+                p = fract(p * .1031);
+                p += dot(p, p.yzx + 33.33);
+                return fract((p.x + p.y)*p.z);
+            }
+            float noise(vec3 p) {
+                vec3 b = floor(p), t = fract(p);
+                t = t*t*(3.-2.*t);
+                vec3 e = vec3(1.,0.,0.);
+                return mix(
+                    mix(mix(hash(b),hash(b+e),t.x),mix(hash(b+e.yxz),hash(b+e.xxy),t.x),t.y),
+                    mix(mix(hash(b+e.yyx),hash(b+e.xyx),t.x),mix(hash(b+e.yxx),hash(b+1.),t.x),t.y),t.z);
+            }
+            void main() {
+                vec3 n = normalize(viewNormal);
+                vec3 p = surface * 3.;
+                p.y = (p.y + .38*p.x + .22*noise(p))*3.;
+                float stone = 0.;
+                float weight = .55;
+                for(int i=0; i<6; i++) {
+                    stone += weight*noise(p);
+                    p = p*2.08 + 1.37;
+                    weight *= .52;
+                }
+                float rim = 1.-max(0.,dot(n,normalize(eye)));
+                float sun = dot(n,normalize(vec3(-.84,.72,-.38)));
+                float light = smoothstep(-.31, .76, sun + .3*(stone-.55));
+                float value = .025 + light*(.1 + stone*stone*1.6)
+                    + pow(rim,4.)*(.28 + 1.7*light) + .042*stone;
+                gl_FragColor = vec4(vec3(value),1.);
+            }`
+    }));
+    rootGroup.add(planet);
 
     // Double-layer icosahedron for richer wireframe look
     const coreMeshOuter = new THREE.Mesh(
@@ -308,7 +356,7 @@ function createHeroScene(container) {
     tesseractGeo.setAttribute('color', new THREE.BufferAttribute(tesseractColors, 3));
 
     const tesseractLines = new THREE.LineSegments(tesseractGeo, new THREE.LineBasicMaterial({
-        vertexColors: true, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false
+        vertexColors: true, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false
     }));
     tesseractGroup.add(tesseractLines);
 
@@ -495,7 +543,7 @@ function createHeroScene(container) {
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
     const dustMat = new THREE.PointsMaterial({
-        size: 0.18, map: createGlowPointTexture('#ffffff', '#fb923c', 0.35), transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false
+        size: 0.045, map: createGlowPointTexture('#ffffff', '#fb923c', 0.35), transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false
     });
     const dustPoints = new THREE.Points(dustGeo, dustMat);
     rootGroup.add(dustPoints);
@@ -514,7 +562,7 @@ function createHeroScene(container) {
     orbGeo.setAttribute('position', new THREE.BufferAttribute(orbPositions, 3));
     const orbColors = ['#ffb074', '#fb923c', '#fb7185', '#fdba74'];
     const orbMat = new THREE.PointsMaterial({
-        size: 0.35, map: createGlowPointTexture('#ffffff', orbColors[Math.floor(Math.random() * 4)], 0.3),
+        size: 0.065, map: createGlowPointTexture('#ffffff', orbColors[Math.floor(Math.random() * 4)], 0.3),
         transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false
     });
     const orbPoints = new THREE.Points(orbGeo, orbMat);
@@ -708,6 +756,7 @@ function createHeroScene(container) {
         const proximityPulse = (1.0 - mouseDist * 0.3);
         const corePulse = 1.0 + Math.sin(time * 0.8) * 0.025 + speedPulse + Math.max(0, (1 - mouseDist) * 0.08);
         coreGroup.scale.setScalar(corePulse);
+        if (!prefersReducedMotion) planet.rotation.y = time * .055 + mouse.x * .12;
         coreMeshOuter.rotation.x = Math.sin(time * 0.3) * 0.12 + mouse.y * 0.15;
         coreMeshOuter.rotation.y = time * 0.12 + mouse.x * 0.2;
         coreMeshInner.rotation.x = -time * 0.09 - mouse.y * 0.12;
@@ -936,9 +985,7 @@ function createHeroScene(container) {
             camera.updateProjectionMatrix();
             renderer.setSize(w, h, false);
             if (threads) threads.resize(w * 0.5, h * 0.5, renderer.getPixelRatio());
-            basePosX = w > 900 ? (w > 1300 ? 1.40 : 1.10) : 0;
-            basePosY = w <= 768 ? 1.20 : 0.42;
-            const s = w <= 768 ? 0.85 : 1.0;
+            const s = heroScale(w, h);
             rootGroup.position.x = basePosX;
             rootGroup.position.y = basePosY;
             rootGroup.scale.set(s, s, s);
@@ -1469,22 +1516,7 @@ function rebuildRadarNodes(filteredGames) {
     const list = Array.isArray(filteredGames) ? filteredGames : [];
 
     if (list.length === 0) {
-        const filterLabels = {
-            all: 'loaded',
-            bookmarked: 'bookmarked',
-            favorited: 'liked',
-            playing: 'currently playing',
-            backlog: 'in the backlog',
-            completed: 'completed'
-        };
-        const label = filterLabels[_currentRadarFilter] || 'matching';
-        pillsContainer.innerHTML = `
-            <div class="collection-core-empty-state animate-fade-in" role="status" aria-live="polite">
-                <span class="empty-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:middle;"><circle cx="12" cy="12" r="10"/><path d="m12 8 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"/></svg></span>
-                <h3>No ${label} worlds</h3>
-                <p>Tag games as ${label} to project them into this dimensional orbit.</p>
-            </div>
-        `;
+        pillsContainer.innerHTML = '';
         return;
     }
 
@@ -1694,17 +1726,18 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
     canvasContainer.innerHTML = '';
     canvasContainer.appendChild(renderer.domElement);
 
-    // Root Group: Shifted up and scaled so outer bounds never clip at bottom
-    // Compact widget mode (library dashboard radar card): centered scene at reduced scale
+    // Size the outer orbit to the card's aspect ratio, including after sidebar changes.
     const isRadarWidget = canvasContainer.id === 'radarCore3d';
     const rootGroup = new THREE.Group();
     let baseRadarX;
+    function fitRadarWidget(w, h) {
+        const scale = Math.min(0.86, 0.55 * w / Math.max(1, h));
+        rootGroup.position.set(0, 0.40 + 1.1 * scale * scale, 0);
+        rootGroup.scale.setScalar(scale);
+    }
     if (isRadarWidget) {
         baseRadarX = 0;
-        // Lifted upward + comfortably scaled so the outer ring has generous breathing room at the bottom
-        rootGroup.position.set(0, 0.75, 0);
-        const ws = Math.min(0.85, Math.max(0.58, (width / 1300) * 0.82));
-        rootGroup.scale.set(ws, ws, ws);
+        fitRadarWidget(width, height);
     } else {
         baseRadarX = width > 900 ? (width > 1300 ? 1.25 : 0.95) : 0;
         rootGroup.position.x = baseRadarX;
@@ -2164,10 +2197,7 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
             renderer.setSize(w, h, false);
             if (threads) threads.resize(w, h, renderer.getPixelRatio());
             if (isRadarWidget) {
-                rootGroup.position.x = 0;
-                rootGroup.position.y = 0.75;
-                const s = Math.min(0.85, Math.max(0.58, (w / 1300) * 0.82));
-                rootGroup.scale.set(s, s, s);
+                fitRadarWidget(w, h);
             } else {
                 baseRadarX = w > 900 ? (w > 1300 ? 1.25 : 0.95) : 0;
                 rootGroup.position.x = baseRadarX;
@@ -2343,8 +2373,8 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
             // (full-page core keeps a 340px left clearance for its filter sidebar; the widget clamps to its own
             //  edges and keeps labels clear of the floating header text in its top-left corner)
             const pillLeftClearance = isRadarWidget ? 10 : 340;
-            const pillTopClearance = isRadarWidget ? (screenX < 520 ? 145 : 38) : 50;
-            const pillBottomClearance = isRadarWidget ? 48 : 35;
+            const pillTopClearance = isRadarWidget ? 10 : 50;
+            const pillBottomClearance = isRadarWidget ? 10 : 35;
             screenY = Math.max(pillTopClearance + pillH / 2, Math.min(containerH - pillBottomClearance - pillH / 2, screenY));
             screenX = Math.max(pillLeftClearance + pillW / 2, Math.min(containerW - 10 - pillW / 2, screenX));
 
@@ -2358,7 +2388,7 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
                 pillH
             };
 
-            if (node.isDefaultVisible || isNodeHovered) {
+            if (!isRadarWidget && (node.isDefaultVisible || isNodeHovered)) {
                 activeLabelsToRelax.push(node);
             }
         });
@@ -2383,10 +2413,36 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
             }
         }
 
+        // Reserve the hovered label first, then pack nearby labels without
+        // covering one another. Hidden labels still have a selectable 3D node.
+        const occupied = [];
+        if (isRadarWidget) {
+            const candidates = _universeState.nodeItems.filter(n => n.screenPos.isHovered || n.isDefaultVisible);
+            candidates.sort((a, b) => Number(b.screenPos.isHovered) - Number(a.screenPos.isHovered));
+            const limit = containerW < 400 ? 4 : 6;
+            for (const node of candidates) {
+                const sp = node.screenPos;
+                const halfHeight = sp.pillH * .62;
+                const halfWidth = sp.pillW * .62;
+                sp.x = Math.max(halfWidth + 6, Math.min(containerW - halfWidth - 6, sp.x));
+                for (const offset of [0, -32, 32, -64, 64]) {
+                    const y = sp.y + offset;
+                    if (y < halfHeight || y > containerH - halfHeight) continue;
+                    if (occupied.some(box => Math.abs(box.x - sp.x) < box.w + halfWidth &&
+                        Math.abs(box.y - y) < box.h + halfHeight)) continue;
+                    sp.y = y;
+                    sp.show = true;
+                    occupied.push({ x: sp.x, y, w: halfWidth, h: halfHeight });
+                    break;
+                }
+                if (occupied.length >= limit) break;
+            }
+        }
+
         // Apply Screen Transformations & Visibility to Capsule Badges
         _universeState.nodeItems.forEach((node) => {
             const sp = node.screenPos;
-            const isVisibleLabel = node.isDefaultVisible || sp.isHovered;
+            const isVisibleLabel = isRadarWidget ? sp.show : node.isDefaultVisible || sp.isHovered;
 
             if (isVisibleLabel) {
                 node.element.classList.remove('hidden-label');

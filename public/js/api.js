@@ -16,13 +16,73 @@ function escHtml(value) {
 }
 window.escHtml = escHtml;
 
-async function apiGet(endpoint) {
-    const token = getAuthToken();
-    const headers = {};
-    if (token) headers['Authorization'] = `Bearer ${token}`;
-    const res = await fetch(`${API_BASE}${endpoint}`, { headers });
-    if (!res.ok) throw new Error(`API Error: ${res.status}`);
+// Bound requests, and retry only safe reads on transient failures.
+async function fetchWithTimeout(url, options = {}) {
+    const timeout = AbortSignal.timeout(15000);
+    const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
+    return fetch(url, { ...options, signal });
+}
+
+let refreshingSession;
+async function refreshAccessToken(token) {
+    const owner = libraryOwner(token);
+    if (!owner || !window.supabaseClient?.auth || getAuthToken() !== token) return null;
+    if (refreshingSession?.token === token) return refreshingSession.promise;
+    const pending = { token };
+    pending.promise = (async () => {
+        const { data, error } = await window.supabaseClient.auth.refreshSession();
+        if (error && (!error.status || error.status >= 500 || error.status === 429)) {
+            throw new Error('Session refresh unavailable');
+        }
+        const next = data?.session?.access_token;
+        if (!next || libraryOwner(next) !== owner) return null;
+        const current = getAuthToken();
+        if (current !== token && current !== next) return null;
+        sessionStorage.setItem('gv_access_token', next);
+        if (localStorage.getItem('gv_remember_me') === 'true') localStorage.setItem('gv_access_token', next);
+        return next;
+    })();
+    refreshingSession = pending;
+    try { return await pending.promise; }
+    finally { if (refreshingSession === pending) refreshingSession = null; }
+}
+
+async function apiRequest(endpoint, options = {}) {
+    let token = getAuthToken();
+    const send = () => {
+        const headers = { ...options.headers };
+        if (token) headers.Authorization = 'Bearer ' + token;
+        return fetchWithTimeout(API_BASE + endpoint, { ...options, headers });
+    };
+    let res;
+    const read = !options.method || options.method === 'GET';
+    try {
+        res = await send();
+    } catch (err) {
+        if (!read || options.signal?.aborted || !['TypeError', 'TimeoutError'].includes(err.name)) throw err;
+    }
+    if (read && (!res || [502, 503, 504].includes(res.status))) {
+        if (getAuthToken() !== token) throw new Error('Session changed');
+        options.signal?.throwIfAborted();
+        res = await send();
+    }
+    if (res.status === 401 && token && libraryOwner(token)) {
+        const current = getAuthToken();
+        const next = current === token ? await refreshAccessToken(token) : current;
+        if (next && next !== token && libraryOwner(next) === libraryOwner(token)) {
+            token = next;
+            res = await send();
+        }
+    }
+    if (!res.ok) {
+        if (getAuthToken() !== token) throw new Error('Session changed');
+        await handleAuthError(res);
+    }
     return res.json();
+}
+
+function apiGet(endpoint, { signal } = {}) {
+    return apiRequest(endpoint, { signal });
 }
 
 function getAuthToken() {
@@ -112,69 +172,34 @@ async function handleAuthError(res) {
         throw new Error('Your session has expired or is not logged in. Please sign in again.');
     }
     const err = await res.json().catch(() => ({}));
-    throw new Error(err.detail || `API Error: ${res.status}`);
+    const error = new Error(err.detail || `API Error: ${res.status}`);
+    error.permanent = [400, 403, 404, 422].includes(res.status);
+    throw error;
 }
 
-async function apiPost(endpoint, data, isFormData = false) {
-    const token = getAuthToken();
-    const headers = {};
-    if (token) headers['Authorization'] = `Bearer ${token}`;
-    if (!isFormData) headers['Content-Type'] = 'application/json';
-    
-    const res = await fetch(`${API_BASE}${endpoint}`, {
-        method: 'POST',
-        headers,
-        body: isFormData ? data : JSON.stringify(data)
+function sendData(method, endpoint, data, isFormData = false, keepalive = false) {
+    return apiRequest(endpoint, {
+        method,
+        headers: isFormData ? {} : { 'Content-Type': 'application/json' },
+        body: isFormData ? data : JSON.stringify(data),
+        keepalive: Boolean(keepalive && !isFormData)
     });
-    if (!res.ok) {
-        await handleAuthError(res);
-    }
-    return res.json();
 }
 
-async function apiPut(endpoint, data, isFormData = false) {
-    const token = getAuthToken();
-    const headers = {};
-    if (token) headers['Authorization'] = `Bearer ${token}`;
-    if (!isFormData) headers['Content-Type'] = 'application/json';
-    
-    const res = await fetch(`${API_BASE}${endpoint}`, {
-        method: 'PUT',
-        headers,
-        body: isFormData ? data : JSON.stringify(data)
-    });
-    if (!res.ok) {
-        await handleAuthError(res);
-    }
-    return res.json();
+function apiPost(endpoint, data, isFormData = false) {
+    return sendData('POST', endpoint, data, isFormData);
 }
 
-async function apiPatch(endpoint, data) {
-    const token = getAuthToken();
-    const res = await fetch(`${API_BASE}${endpoint}`, {
-        method: 'PATCH',
-        headers: {
-            'Content-Type': 'application/json',
-            ...(token ? {'Authorization': `Bearer ${token}`} : {})
-        },
-        body: JSON.stringify(data)
-    });
-    if (!res.ok) {
-        await handleAuthError(res);
-    }
-    return res.json();
+function apiPut(endpoint, data, isFormData = false, keepalive = false) {
+    return sendData('PUT', endpoint, data, isFormData, keepalive);
 }
 
-async function apiDelete(endpoint) {
-    const token = getAuthToken();
-    const res = await fetch(`${API_BASE}${endpoint}`, {
-        method: 'DELETE',
-        headers: token ? {'Authorization': `Bearer ${token}`} : {}
-    });
-    if (!res.ok) {
-        await handleAuthError(res);
-    }
-    return res.json();
+function apiPatch(endpoint, data) {
+    return sendData('PATCH', endpoint, data);
+}
+
+function apiDelete(endpoint) {
+    return apiRequest(endpoint, { method: 'DELETE' });
 }
 
 // Universal Image URL resolver for Live Server, FastAPI, and file protocols
@@ -186,10 +211,16 @@ const _supportsWebP = (() => {
     } catch (e) { return false; }
 })();
 
-function getImageUrl(imgUrl) {
+function getImageUrl(imgUrl, wide = false) {
     if (!imgUrl || typeof imgUrl !== 'string') return '';
     const trimmed = imgUrl.trim();
     if (!trimmed) return '';
+    // Keep original portraits for narrow slots. Store URLs have a local copy.
+    const cards = window.gameCardFiles;
+    if (cards && Object.hasOwn(cards, trimmed) && (wide || trimmed.startsWith('https://'))) {
+        const prefix = window.location.protocol === 'file:' ? './' : '/';
+        return prefix + 'static/images/cards/' + cards[trimmed];
+    }
     if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:')) {
         return trimmed;
     }
@@ -221,131 +252,193 @@ function getImageUrl(imgUrl) {
 }
 
 // =========================================================================
-// USER & VISITOR PREFERENCE HELPERS
-// Saves favorites, bookmarks, and status with immediate user-scoped local persistence
-// backed by remote PostgreSQL user_games sync.
+// Personal library sync
 // =========================================================================
-function getUserPrefKey() {
-    const username = sessionStorage.getItem('gv_username') || localStorage.getItem('gv_username');
-    return username ? `gv_user_prefs_${username.toLowerCase()}` : 'gv_visitor_preferences';
+// Use the Supabase subject only to partition the browser cache. The server
+// authenticates every request independently. Legacy admins use catalog edits.
+function libraryOwner(token = getAuthToken()) {
+    if (!token) return null;
+    try {
+        const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const { sub } = JSON.parse(atob(payload));
+        return /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(sub) ? sub : null;
+    } catch { return null; }
 }
+
+function getUserPrefKey() {
+    const owner = libraryOwner();
+    if (owner) return 'gv_library_' + owner;
+    if (!getAuthToken()) return 'gv_visitor_preferences';
+    const name = sessionStorage.getItem('gv_username') || localStorage.getItem('gv_username');
+    return 'gv_user_prefs_' + (name || 'admin').toLowerCase();
+}
+
+const emptyLibrary = () => ({ favorites: {}, bookmarks: {}, statuses: {}, ratings: {} });
+const preferenceFields = {
+    favorites: 'is_favorite', bookmarks: 'is_bookmarked', statuses: 'status', ratings: 'rating'
+};
+const memoryWrites = new Map();
+const saving = new Map();
+const activeReads = new Set();
+const libraryRequests = new Map();
+
+function loadLibrarySnapshot(owner) {
+    if (!libraryRequests.has(owner)) {
+        const request = apiGet('/me/games').finally(() => {
+            if (libraryRequests.get(owner) === request) libraryRequests.delete(owner);
+        });
+        libraryRequests.set(owner, request);
+    }
+    return libraryRequests.get(owner);
+}
+let retryTimer;
 
 function getVisitorPreferences() {
     try {
-        const key = getUserPrefKey();
-        const stored = localStorage.getItem(key);
-        return stored ? JSON.parse(stored) : { favorites: {}, bookmarks: {}, statuses: {} };
-    } catch (e) {
-        return { favorites: {}, bookmarks: {}, statuses: {} };
+        return { ...emptyLibrary(), ...JSON.parse(localStorage.getItem(getUserPrefKey())) };
+    } catch { return emptyLibrary(); }
+}
+
+function cacheLibrary(key, prefs) {
+    try { localStorage.setItem(key, JSON.stringify(prefs)); }
+    catch (err) { console.warn('Library cache unavailable', err); }
+}
+
+function pendingWrite(key) {
+    if (memoryWrites.has(key)) return memoryWrites.get(key);
+    try { return JSON.parse(localStorage.getItem(key)); }
+    catch { return null; }
+}
+
+function storeWrite(key, item) {
+    try {
+        if (item) localStorage.setItem(key, JSON.stringify(item));
+        else localStorage.removeItem(key);
+        memoryWrites.delete(key);
+    } catch {
+        memoryWrites.set(key, item);
     }
 }
 
-function saveVisitorPreference(type, gameId, value) {
-    try {
-        const key = getUserPrefKey();
-        const prefs = getVisitorPreferences();
-        if (!prefs[type]) prefs[type] = {};
-        const gidStr = String(gameId);
-        if (value === null || value === undefined || value === false) {
-            delete prefs[type][gidStr];
-        } else {
-            prefs[type][gidStr] = value;
-        }
-        localStorage.setItem(key, JSON.stringify(prefs));
-    } catch (e) {
-        console.warn('Could not save preference locally:', e);
-    }
+function pendingGames(owner) {
+    const prefix = 'gv_pending_' + owner + '_';
+    const keys = new Set(memoryWrites.keys());
+    try { Object.keys(localStorage).forEach(key => keys.add(key)); } catch {}
+    return [...keys].filter(key => key.startsWith(prefix) && /^\d+$/.test(key.slice(prefix.length)));
+}
 
-    // Persist to user's database library if logged in
-    if (typeof isLoggedIn === 'function' && isLoggedIn()) {
-        const gid = parseInt(gameId, 10);
-        if (!isNaN(gid)) {
-            if (type === 'favorites') {
-                apiPut(`/me/games/${gid}`, { is_favorite: Boolean(value) }).catch(err => {
-                    console.warn('Personal library favorite sync:', err);
-                });
-            } else if (type === 'bookmarks') {
-                apiPut(`/me/games/${gid}`, { is_bookmarked: Boolean(value) }).catch(err => {
-                    console.warn('Personal library bookmark sync:', err);
-                });
-            } else if (type === 'statuses') {
-                apiPut(`/me/games/${gid}`, { status: value || 'not_started' }).catch(err => {
-                    console.warn('Personal library status sync:', err);
-                });
+function flushGame(owner, key) {
+    if (saving.has(key)) return saving.get(key);
+    const gid = key.split('_').pop();
+    const drain = async () => {
+        while (libraryOwner() === owner) {
+            const item = pendingWrite(key);
+            if (!item) return;
+            try {
+                const result = await apiPut('/me/games/' + gid, item.patch, false, true);
+                if (!result.success || String(result.entry?.game_id) !== gid) throw new Error('Save not confirmed');
+            } catch (err) {
+                // Leave unsent changes for the same account after reconnect or login.
+                if (libraryOwner() === owner && !retryTimer && !err.permanent) {
+                    retryTimer = setTimeout(() => {
+                        retryTimer = null;
+                        retryLibraryWrites();
+                    }, 15000);
+                }
+                console.warn('Game save pending', err);
+                return;
             }
+            libraryRequests.delete(owner);
+            if (pendingWrite(key)?.version === item.version) storeWrite(key, null);
         }
+    };
+    // Coordinate tabs as well as rapid clicks in this page.
+    const task = navigator.locks ? navigator.locks.request(key, drain) : drain();
+    saving.set(key, task.finally(() => saving.delete(key)));
+    return saving.get(key);
+}
+
+function retryLibraryWrites() {
+    const owner = libraryOwner();
+    if (owner) pendingGames(owner).forEach(key => flushGame(owner, key));
+}
+window.addEventListener('online', retryLibraryWrites);
+
+function saveVisitorPreference(type, gameId, value) {
+    const field = preferenceFields[type];
+    const gid = String(gameId);
+    if (!field || !/^\d+$/.test(gid)) return;
+    const owner = libraryOwner();
+    const prefs = getVisitorPreferences();
+    if (value == null || value === false) delete prefs[type][gid];
+    else prefs[type][gid] = value;
+    cacheLibrary(getUserPrefKey(), prefs);
+    if (!owner) return;
+
+    const key = 'gv_pending_' + owner + '_' + gid;
+    const patch = { ...pendingWrite(key)?.patch };
+    patch[field] = type === 'statuses' ? value || 'not_started'
+        : type === 'ratings' ? value : Boolean(value);
+    for (const read of activeReads) {
+        if (read.owner === owner) read.changes.set(gid, { ...read.changes.get(gid), ...patch });
+    }
+    storeWrite(key, { patch, version: Date.now() + '-' + Math.random() });
+    return flushGame(owner, key);
+}
+
+function mergeLibraryRow(prefs, gid, row) {
+    for (const [type, field] of Object.entries(preferenceFields)) {
+        if (!(field in row)) continue;
+        const value = row[field];
+        if (value == null || value === false || value === 'not_started') delete prefs[type][gid];
+        else prefs[type][gid] = value;
+    }
+}
+
+function applyLibraryCache(games, prefs, catalogDefaults) {
+    for (const game of games) {
+        const id = String(game.id || game.game_id);
+        game.is_favorited = game.favorited = Boolean(prefs.favorites[id] ||
+            (catalogDefaults && (game.is_favorited || game.favorited)));
+        game.is_bookmarked = game.bookmarked = Boolean(prefs.bookmarks[id] ||
+            (catalogDefaults && (game.is_bookmarked || game.bookmarked)));
+        game.play_status = prefs.statuses[id] || (catalogDefaults && game.play_status) || 'not_started';
+        game.personal_rating = prefs.ratings[id] ?? null;
     }
 }
 
 async function applyVisitorPreferences(games) {
-    if (!Array.isArray(games) || games.length === 0) return;
+    if (!Array.isArray(games) || !games.length) return;
+    const owner = libraryOwner();
+    const key = getUserPrefKey();
+    applyLibraryCache(games, getVisitorPreferences(), !owner && typeof isAdmin === 'function' && isAdmin());
+    if (!owner) return;
 
-    // Step 1: Immediately apply user's cached preferences (zero-latency, never vanishes)
-    const localPrefs = getVisitorPreferences();
-    games.forEach(g => {
-        const gid = String(g.id || g.game_id);
-        g.is_favorited = Boolean(localPrefs.favorites && localPrefs.favorites[gid]);
-        g.favorited = g.is_favorited;
-        g.is_bookmarked = Boolean(localPrefs.bookmarks && localPrefs.bookmarks[gid]);
-        g.bookmarked = g.is_bookmarked;
-        g.play_status = (localPrefs.statuses && localPrefs.statuses[gid]) || 'not_started';
-    });
-
-    // Step 2: If authenticated, fetch authoritative remote database library
-    if (typeof isLoggedIn === 'function' && isLoggedIn()) {
-        try {
-            const res = await apiGet('/me/games');
-            const myGames = (res && Array.isArray(res.games)) ? res.games : [];
-            const myMap = new Map();
-            const freshPrefs = { favorites: {}, bookmarks: {}, statuses: {} };
-
-            myGames.forEach(mg => {
-                const mgid = String(mg.game_id || mg.id);
-                myMap.set(mgid, mg);
-                if (mg.is_favorite) freshPrefs.favorites[mgid] = true;
-                if (mg.is_bookmarked) freshPrefs.bookmarks[mgid] = true;
-                if (mg.status && mg.status !== 'not_started') freshPrefs.statuses[mgid] = mg.status;
-            });
-
-            // Update games array with authoritative DB values
-            games.forEach(g => {
-                const gid = String(g.id || g.game_id);
-                if (myMap.has(gid)) {
-                    const saved = myMap.get(gid);
-                    g.is_favorited = Boolean(saved.is_favorite);
-                    g.favorited = g.is_favorited;
-                    g.is_bookmarked = Boolean(saved.is_bookmarked);
-                    g.bookmarked = g.is_bookmarked;
-                    const resolvedSt = saved.status || (localPrefs.statuses && localPrefs.statuses[gid]) || 'not_started';
-                    g.play_status = resolvedSt;
-                    if (resolvedSt !== 'not_started') freshPrefs.statuses[gid] = resolvedSt;
-                } else {
-                    // Not in DB — if local prefs had it from recent click before sync, preserve or merge
-                    if (localPrefs.favorites && localPrefs.favorites[gid]) {
-                        g.is_favorited = true;
-                        g.favorited = true;
-                        freshPrefs.favorites[gid] = true;
-                    }
-                    if (localPrefs.bookmarks && localPrefs.bookmarks[gid]) {
-                        g.is_bookmarked = true;
-                        g.bookmarked = true;
-                        freshPrefs.bookmarks[gid] = true;
-                    }
-                    if (localPrefs.statuses && localPrefs.statuses[gid] && localPrefs.statuses[gid] !== 'not_started') {
-                        g.play_status = localPrefs.statuses[gid];
-                        freshPrefs.statuses[gid] = localPrefs.statuses[gid];
-                    }
-                }
-            });
-
-            // Update local cache with latest merged state
-            try {
-                localStorage.setItem(getUserPrefKey(), JSON.stringify(freshPrefs));
-            } catch (e) {}
-
-        } catch (e) {
-            console.warn('Could not load user library from server (using cached preferences):', e);
+    // Preserve only fields changed during a read. Other games and unrelated
+    // fields still need the server snapshot, especially on a fresh login.
+    const read = { owner, changes: new Map() };
+    for (const pending of pendingGames(owner)) {
+        const item = pendingWrite(pending);
+        if (item) read.changes.set(pending.split('_').pop(), item.patch);
+    }
+    activeReads.add(read);
+    retryLibraryWrites();
+    try {
+        const res = await loadLibrarySnapshot(owner);
+        if (libraryOwner() !== owner || !Array.isArray(res?.games)) return;
+        const prefs = emptyLibrary();
+        for (const row of res.games) mergeLibraryRow(prefs, String(row.game_id || row.id), row);
+        for (const [gid, patch] of read.changes) mergeLibraryRow(prefs, gid, patch);
+        for (const pending of pendingGames(owner)) {
+            const item = pendingWrite(pending);
+            if (item) mergeLibraryRow(prefs, pending.split('_').pop(), item.patch);
         }
+        cacheLibrary(key, prefs);
+        applyLibraryCache(games, prefs, false);
+    } catch (err) {
+        console.warn('Using cached game library', err);
+    } finally {
+        activeReads.delete(read);
     }
 }
 

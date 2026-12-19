@@ -16,8 +16,9 @@
   <link rel="stylesheet" href="css/game-detail.css?v=18.0">
   <link rel="stylesheet" href="css/shared-transition.css?v=18.0">
   <link rel="stylesheet" href="css/library.css?v=18.0">
-  <link rel="stylesheet" href="css/nexus-auth.css?v=18.0">
+  <link rel="stylesheet" href="css/nexus-auth.css?v=21.0">
   <link rel="stylesheet" href="css/responsive.css?v=18.0">
+  <link rel="stylesheet" href="css/obsidian.css?v=1">
 </head>
 <body class="library-page">
 
@@ -162,10 +163,7 @@
             </li>
           </ul>
 
-          <div class="sidebar-ambient-card">
-            <img src="static/images/game_1.jpg" alt="Cosmic Horizon" class="sidebar-ambient-img" onerror="this.style.display='none';">
-            <p class="sidebar-ambient-text">Your personal archive of completed titles, active campaigns, and gaming benchmarks.</p>
-          </div>
+
         </div>
       </div>
     </aside>
@@ -232,8 +230,8 @@
             </div>
             <div class="radar-header-overlay">
               <span class="radar-badge">✦ DIMENSIONAL RADAR ✦</span>
-              <h2 class="radar-title">The <span>Collection Core</span></h2>
-              <p class="radar-desc">Your games visualized by genre, platform, and play status. Click a node to open details.</p>
+              <h2 class="radar-title">Collection radar</h2>
+              <p class="radar-desc">Select a game in orbit to see its details.</p>
             </div>
           </div>
 
@@ -855,7 +853,7 @@
                       <circle cx="12" cy="7" r="4"></circle>
                     </svg>
                   </span>
-                  <input type="text" id="loginIdentifier" name="identifier" placeholder="you@example.com or MasterChief" autocomplete="username" inputmode="text" required>
+                  <input type="text" id="loginIdentifier" name="identifier" placeholder="Email or username" autocomplete="username" inputmode="text" required>
                 </div>
               </div>
 
@@ -1182,13 +1180,14 @@
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/api.js?v=20.0"></script>
-  <script src="js/auth.js?v=20.0"></script>
-  <script src="js/shared-transition.js?v=20.0"></script>
-  <script src="js/search.js?v=18.0"></script>
+  <script src="js/card-art.js?v=1"></script>
+  <script src="js/api.js?v=24.0"></script>
+  <script src="js/auth.js?v=23.0"></script>
+  <script src="js/shared-transition.js?v=24.0"></script>
+  <script src="js/search.js?v=23.0"></script>
   <script src="js/threads-background.js?v=1.0"></script>
-  <script src="js/collection-core.js?v=20.0"></script>
-  <script src="js/library.js?v=20.0"></script>
-  <script src="js/nexus-3d-scene.js?v=18.0"></script>
+  <script src="js/collection-core.js?v=25.1"></script>
+  <script src="js/library.js?v=24.0"></script>
+  <script src="js/nexus-3d-scene.js?v=21.0"></script>
 </body>
 </html>

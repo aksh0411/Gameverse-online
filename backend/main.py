@@ -16,9 +16,12 @@ if _backend_dir not in sys.path:
     sys.path.insert(0, _backend_dir)
 
 import database
+import psycopg
+from psycopg_pool import PoolTimeout
+from fastapi.responses import JSONResponse
 
 # Import routes
-from auth import router as auth_router, init_login_attempts_table, validate_auth_config
+from auth import router as auth_router, validate_auth_config
 from routes.user_auth import router as user_auth_router
 from routes.user_library import router as user_library_router
 from routes.games import router as games_router
@@ -31,74 +34,15 @@ from routes.modes import router as modes_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup
     validate_auth_config()
+    pool = database.create_pool(open_pool=False)
+    database.pool = pool
     try:
-        database.pool = database.create_pool(open_pool=False)
-        database.pool.open()
-        print(" Connected to PostgreSQL database pool.")
-
-        # Synchronize PostgreSQL sequences with existing data
-        sync_tables = [
-            ("games", "game_id"),
-            ("systemrequirements", "requirement_id"),
-            ("developers", "developer_id"),
-            ("publishers", "publisher_id"),
-            ("genres", "genre_id"),
-            ("platforms", "platform_id"),
-            ("gamemodes", "mode_id"),
-            ("storytypes", "story_id")
-        ]
-        with database.pool.connection() as conn:
-            conn.autocommit = True
-            with conn.cursor() as cur:
-                for table, col in sync_tables:
-                    try:
-                        cur.execute(f"""
-                            SELECT setval(
-                                pg_get_serial_sequence('{table}', '{col}'),
-                                COALESCE((SELECT MAX({col}) FROM {table}), 0) + 1,
-                                false
-                            );
-                        """)
-                    except Exception as seq_err:
-                        pass
-        print(" Synced PostgreSQL primary key sequences.")
-
-        # Create B-Tree indexes for fast relational lookups and catalog filtering
-        indexes = [
-            "CREATE INDEX IF NOT EXISTS idx_games_play_status ON games(play_status);",
-            "CREATE INDEX IF NOT EXISTS idx_games_is_favorited ON games(is_favorited);",
-            "CREATE INDEX IF NOT EXISTS idx_games_is_bookmarked ON games(is_bookmarked);",
-            "CREATE INDEX IF NOT EXISTS idx_gamegenres_game_id ON gamegenres(game_id);",
-            "CREATE INDEX IF NOT EXISTS idx_gamegenres_genre_id ON gamegenres(genre_id);",
-            "CREATE INDEX IF NOT EXISTS idx_gameplatforms_game_id ON gameplatforms(game_id);",
-            "CREATE INDEX IF NOT EXISTS idx_gameplatforms_platform_id ON gameplatforms(platform_id);",
-            "CREATE INDEX IF NOT EXISTS idx_gamemodes_game_id ON gamemodesrelation(game_id);",
-            "CREATE INDEX IF NOT EXISTS idx_gamestory_game_id ON gamestory(game_id);",
-            "CREATE INDEX IF NOT EXISTS idx_systemreqs_game_id ON systemrequirements(game_id);",
-            "CREATE INDEX IF NOT EXISTS idx_user_games_game ON user_games(game_id);"
-        ]
-        with database.pool.connection() as conn:
-            conn.autocommit = True
-            with conn.cursor() as cur:
-                try:
-                    init_login_attempts_table(cur)
-                except Exception:
-                    pass
-                for idx_sql in indexes:
-                    try:
-                        cur.execute(idx_sql)
-                    except Exception:
-                        pass
-        print(" Verified PostgreSQL B-Tree indexes.")
-    except Exception as e:
-        print(f" Database connection failed on startup: {e}")
-        print("Please check your DATABASE_URL in backend/.env or Vercel Environment Variables")
-    yield
-    # Shutdown
-    if database.pool:
-        database.pool.close()
+        pool.open(wait=True, timeout=10)
+        yield
+    finally:
+        pool.close()
+        database.pool = None
 
 # Disable the auto docs in production (Vercel) — they advertise the whole API
 # surface to strangers. Local development keeps /docs, /redoc and /openapi.json.
@@ -111,6 +55,17 @@ app = FastAPI(
     redoc_url=None if _is_prod else "/redoc",
     openapi_url=None if _is_prod else "/openapi.json",
 )
+
+@app.exception_handler(PoolTimeout)
+@app.exception_handler(psycopg.Error)
+async def database_error(request: Request, exc: Exception):
+    _logger.error("Database failure on %s (%s)", request.url.path, type(exc).__name__)
+    if isinstance(exc, psycopg.IntegrityError):
+        return JSONResponse({"detail": "Change conflicts with existing data"}, status_code=409)
+    if isinstance(exc, psycopg.DataError):
+        return JSONResponse({"detail": "Invalid data supplied"}, status_code=422)
+    return JSONResponse({"detail": "Database request failed"}, status_code=503)
+
 
 @app.get("/health")
 @app.get("/api/health")

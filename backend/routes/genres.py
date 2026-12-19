@@ -1,8 +1,7 @@
 import time
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
 from database import get_db
-import psycopg
 
 router = APIRouter(prefix="/api/genres", tags=["Genres"])
 
@@ -19,14 +18,11 @@ def get_genres(db = Depends(get_db)):
             content=_cache,
             headers={"Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"}
         )
-    try:
-        db.execute("SELECT genre_id, genre_name, genre_id AS id, genre_name AS name FROM genres ORDER BY genre_name")
-        rows = db.fetchall()
-        _cache = rows
-        _cache_time = now
-        return JSONResponse(
-            content=rows,
-            headers={"Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"}
-        )
-    except psycopg.Error as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    db.execute("SELECT genre_id, genre_name, genre_id AS id, genre_name AS name FROM genres ORDER BY genre_name")
+    rows = db.fetchall()
+    _cache = rows
+    _cache_time = now
+    return JSONResponse(
+        content=rows,
+        headers={"Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"}
+    )

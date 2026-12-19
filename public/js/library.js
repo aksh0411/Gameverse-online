@@ -113,13 +113,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Shared image fallback handler (replaces inline onerror strings)
-    function attachImageFallback(imgEl, fallbackUrl = 'static/images/game_1.jpg') {
+    function attachImageFallback(imgEl, fallbackUrl = 'static/images/card-placeholder.svg') {
         if (!imgEl) return;
         imgEl.addEventListener('error', function () {
-            if (!this.dataset.retry && this.src.endsWith('.webp')) {
+            if (!this.dataset.retry && !this.src.includes('/images/cards/') && this.src.endsWith('.webp')) {
                 this.dataset.retry = '1';
                 this.src = this.src.replace(/\.webp$/, '.jpg');
-            } else if (this.src !== fallbackUrl && !this.dataset.fallbackApplied) {
+            } else if (!this.src.endsWith('/' + fallbackUrl) && !this.dataset.fallbackApplied) {
                 this.dataset.fallbackApplied = '1';
                 this.src = fallbackUrl;
             }
@@ -180,8 +180,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const ratingEl = document.getElementById('bentoSpotlightRating');
 
         const title = game.name || game.game_name || 'Untitled';
-        const rawCover = game.cover_image || 'static/images/game_1.jpg';
-        const coverUrl = typeof getImageUrl === 'function' ? getImageUrl(rawCover) : rawCover;
+        const rawCover = game.cover_image || 'static/images/card-placeholder.svg';
+        const coverUrl = typeof getImageUrl === 'function' ? getImageUrl(rawCover, true) : rawCover;
 
         if (imgEl) {
             delete imgEl.dataset.retry;
@@ -465,8 +465,8 @@ document.addEventListener('DOMContentLoaded', () => {
         card.className = 'wide-game-card';
         card.dataset.gameId = game.id || game.game_id;
 
-        const rawCover = game.cover_image || 'static/images/game_1.jpg';
-        const coverUrl = typeof getImageUrl === 'function' ? getImageUrl(rawCover) : rawCover;
+        const rawCover = game.cover_image || 'static/images/card-placeholder.svg';
+        const coverUrl = typeof getImageUrl === 'function' ? getImageUrl(rawCover, true) : rawCover;
         const rawStatus = displayStatus(game);
         const subtitle = game.description ? game.description.slice(0, 48) + '...' : 'Curated archive entry';
         const isFav = Boolean(game.is_favorited);
@@ -523,13 +523,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const gid = game.id || game.game_id;
             if (typeof saveVisitorPreference === 'function') {
                 saveVisitorPreference('favorites', gid, newFav);
-            }
-
-            // Sync to personal library if logged in
-            if (typeof isLoggedIn === 'function' && isLoggedIn() && typeof apiPut === 'function') {
-                apiPut(`/me/games/${gid}`, { is_favorite: newFav }).catch(err => {
-                    console.warn('Personal library sync:', err);
-                });
             }
 
             // Sync to remote database only if currently logged in as admin
@@ -606,8 +599,8 @@ document.addEventListener('DOMContentLoaded', () => {
             row.className = 'list-row-item';
             row.dataset.gameId = game.id || game.game_id;
 
-            const rawCover = game.cover_image || 'static/images/game_1.jpg';
-            const coverUrl = typeof getImageUrl === 'function' ? getImageUrl(rawCover) : rawCover;
+            const rawCover = game.cover_image || 'static/images/card-placeholder.svg';
+            const coverUrl = typeof getImageUrl === 'function' ? getImageUrl(rawCover, true) : rawCover;
             const rawStatus = displayStatus(game);
 
             row.innerHTML = `
@@ -708,7 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const posterImg = item.querySelector('img.spotlight-item-poster');
                 if (posterImg) {
                     posterImg.addEventListener('error', function () {
-                        if (!this.dataset.retry && this.src.endsWith('.webp')) {
+                        if (!this.dataset.retry && !this.src.includes('/images/cards/') && this.src.endsWith('.webp')) {
                             this.dataset.retry = '1';
                             this.src = this.src.replace(/\.webp$/, '.jpg');
                         } else {

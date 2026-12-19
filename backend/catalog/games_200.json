@@ -1,0 +1,5050 @@
+[
+  {
+    "steam_id": 4000,
+    "name": "Garry's Mod",
+    "developer": "Facepunch Studios",
+    "publisher": "Valve",
+    "release_date": "2006-11-29",
+    "rating": 9.6,
+    "price": 9.99,
+    "free": false,
+    "summary": "Build contraptions, pose characters and invent new rules in a physics sandbox.",
+    "genres": [
+      "Sandbox",
+      "Multiplayer",
+      "Simulation",
+      "FPS"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4000/ecae0f862ac2f087f1581122999dd1e6281ce3b5/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 227300,
+    "name": "Euro Truck Simulator 2",
+    "developer": "SCS Software",
+    "publisher": "SCS Software",
+    "release_date": "2012-10-12",
+    "rating": 9.7,
+    "price": 19.99,
+    "free": false,
+    "summary": "Haul freight across Europe and grow a trucking business one delivery at a time.",
+    "genres": [
+      "Simulation",
+      "Open World"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/227300/5237101dc9efe4873c9be1804d4ed2619ad7bee4/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 322170,
+    "name": "Geometry Dash",
+    "developer": "RobTop Games",
+    "publisher": "RobTop Games",
+    "release_date": "2014-12-22",
+    "rating": 9.3,
+    "price": 4.99,
+    "free": false,
+    "summary": "Jump and fly through obstacle courses timed to electronic music.",
+    "genres": [
+      "Rhythm",
+      "Platformer"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/322170/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 250900,
+    "name": "The Binding of Isaac: Rebirth",
+    "developer": "Nicalis, Inc.",
+    "publisher": "Nicalis, Inc.",
+    "release_date": "2014-11-04",
+    "rating": 9.6,
+    "price": 14.99,
+    "free": false,
+    "summary": "Explore randomized basements and combine strange items to survive each run.",
+    "genres": [
+      "Roguelike",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/250900/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 218620,
+    "name": "PAYDAY 2",
+    "developer": "OVERKILL - a Starbreeze Studio.",
+    "publisher": "Starbreeze Entertainment",
+    "release_date": "2013-08-13",
+    "rating": 8.9,
+    "price": 9.99,
+    "free": false,
+    "summary": "Plan robberies with a crew and decide when to trade stealth for a firefight.",
+    "genres": [
+      "Co-op",
+      "Action",
+      "FPS",
+      "Multiplayer",
+      "Stealth"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/218620/65271e110f4e3d3b96e1e1de3b1d893ef13bb996/capsule_616x353_alt_assets_2.jpg"
+  },
+  {
+    "steam_id": 284160,
+    "name": "BeamNG.drive",
+    "developer": "BeamNG",
+    "publisher": "BeamNG",
+    "release_date": "2015-05-29",
+    "rating": 9.7,
+    "price": 24.99,
+    "free": false,
+    "summary": "Drive, tune and crash vehicles in a detailed soft-body physics simulation.",
+    "genres": [
+      "Simulation",
+      "Sandbox",
+      "Open World",
+      "Racing",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/284160/2372555d1328cffdf08503f42239447a047380db/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 322330,
+    "name": "Don't Starve Together",
+    "developer": "Klei Entertainment",
+    "publisher": "Klei Entertainment",
+    "release_date": "2016-04-21",
+    "rating": 9.4,
+    "price": 14.99,
+    "free": false,
+    "summary": "Gather supplies and build a camp with friends before darkness falls.",
+    "genres": [
+      "Survival",
+      "Multiplayer",
+      "Co-op",
+      "Open World",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/322330/3e7094ef823383e953abc5668dd679624c87b2cb/capsule_616x353_alt_assets_48.jpg"
+  },
+  {
+    "steam_id": 108600,
+    "name": "Project Zomboid",
+    "developer": "The Indie Stone",
+    "publisher": "The Indie Stone",
+    "release_date": "2013-11-08",
+    "rating": 9.4,
+    "price": 24.99,
+    "free": false,
+    "summary": "Scavenge Kentucky towns and manage injuries, hunger and exhaustion during a zombie outbreak.",
+    "genres": [
+      "Survival",
+      "Open World",
+      "Multiplayer",
+      "Sandbox",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/108600/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 239140,
+    "name": "Dying Light",
+    "developer": "Techland",
+    "publisher": "Techland",
+    "release_date": "2015-01-27",
+    "rating": 9.5,
+    "price": 24.99,
+    "free": false,
+    "summary": "Cross rooftops in Harran and find shelter before the infected grow more dangerous at night.",
+    "genres": [
+      "Horror",
+      "Co-op",
+      "Open World",
+      "Survival"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/239140/e6a8955dcadf8314b982d22b78a51e46062af18c/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 3241660,
+    "name": "R.E.P.O.",
+    "developer": "semiwork",
+    "publisher": "semiwork",
+    "release_date": "2025-02-26",
+    "rating": 9.6,
+    "price": 9.99,
+    "free": false,
+    "summary": "Carry fragile valuables past monsters with a crew of small robots.",
+    "genres": [
+      "Horror",
+      "Co-op",
+      "Multiplayer",
+      "Stealth",
+      "Survival"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3241660/cfdf923008ab562b6cef6cec0e008e6965a98565/capsule_616x353_alt_assets_3.jpg"
+  },
+  {
+    "steam_id": 291550,
+    "name": "Brawlhalla",
+    "developer": "Blue Mammoth Games",
+    "publisher": "Ubisoft",
+    "release_date": "2017-10-17",
+    "rating": 7.9,
+    "price": 0,
+    "free": true,
+    "summary": "Knock rival fighters off floating platforms in weapon-driven arena battles.",
+    "genres": [
+      "Multiplayer",
+      "Action",
+      "Platformer",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/291550/42302171b673ec184aa43a5c92926351bfd28759/capsule_616x353_alt_assets_14.jpg"
+  },
+  {
+    "steam_id": 221100,
+    "name": "DayZ",
+    "developer": "Bohemia Interactive",
+    "publisher": "Bohemia Interactive",
+    "release_date": "2018-12-13",
+    "rating": 7.8,
+    "price": 49.99,
+    "free": false,
+    "summary": "Search abandoned settlements for food and medicine while weighing whom to trust.",
+    "genres": [
+      "Survival",
+      "Open World",
+      "Co-op",
+      "Multiplayer",
+      "Action"
+    ],
+    "modes": [
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "MMO"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/221100/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 648800,
+    "name": "Raft",
+    "developer": "Redbeet Interactive",
+    "publisher": "Axolot Games",
+    "release_date": "2022-06-20",
+    "rating": 9.3,
+    "price": 19.99,
+    "free": false,
+    "summary": "Expand a floating home with salvaged debris and investigate islands along the way.",
+    "genres": [
+      "Survival",
+      "Multiplayer",
+      "Co-op",
+      "Open World",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/648800/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 251570,
+    "name": "7 Days to Die",
+    "developer": "The Fun Pimps",
+    "publisher": "The Fun Pimps Entertainment LLC",
+    "release_date": "2024-07-25",
+    "rating": 8.7,
+    "price": 44.99,
+    "free": false,
+    "summary": "Fortify a shelter before the next blood moon brings a zombie horde.",
+    "genres": [
+      "Survival",
+      "Multiplayer",
+      "Open World",
+      "Co-op",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/251570/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 394360,
+    "name": "Hearts of Iron IV",
+    "developer": "Paradox Development Studio",
+    "publisher": "Paradox Interactive",
+    "release_date": "2016-06-06",
+    "rating": 8.9,
+    "price": 49.99,
+    "free": false,
+    "summary": "Direct wartime production, diplomacy and military campaigns on a global map.",
+    "genres": [
+      "Strategy",
+      "Multiplayer",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/394360/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1222140,
+    "name": "Detroit: Become Human",
+    "developer": "Quantic Dream",
+    "publisher": "Quantic Dream",
+    "release_date": "2020-06-18",
+    "rating": 9.6,
+    "price": 39.99,
+    "free": false,
+    "summary": "Guide three androids through decisions that shape the future of Detroit.",
+    "genres": [
+      "Narrative",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 632360,
+    "name": "Risk of Rain 2",
+    "developer": "Hopoo Games",
+    "publisher": "Gearbox Publishing",
+    "release_date": "2020-08-11",
+    "rating": 9.3,
+    "price": 24.99,
+    "free": false,
+    "summary": "Stack powerful items and race rising enemy difficulty across alien landscapes.",
+    "genres": [
+      "TPS",
+      "Roguelike",
+      "Multiplayer",
+      "Co-op",
+      "Roguelite"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/632360/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 238960,
+    "name": "Path of Exile",
+    "developer": "Grinding Gear Games",
+    "publisher": "Grinding Gear Games",
+    "release_date": "2013-10-23",
+    "rating": 8.9,
+    "price": 0,
+    "free": true,
+    "summary": "Shape an exile's abilities with socketed gems and a sprawling passive skill tree.",
+    "genres": [
+      "RPG",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "MMO"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/238960/2fee03a5f98b3b1f26e1655974ff7f29060b7368/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1144200,
+    "name": "Ready or Not",
+    "developer": "VOID Interactive",
+    "publisher": "VOID Interactive",
+    "release_date": "2023-12-13",
+    "rating": 7.9,
+    "price": 49.99,
+    "free": false,
+    "summary": "Coordinate a police team through tense missions where civilian safety matters.",
+    "genres": [
+      "FPS",
+      "Action",
+      "Multiplayer",
+      "Horror",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1144200/2f02a7f8e5458c9ac5f93f489a54dae3050742f9/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1229490,
+    "name": "ULTRAKILL",
+    "developer": "Arsi \"Hakita\" Patala",
+    "publisher": "New Blood Interactive",
+    "release_date": "2020-09-03",
+    "rating": 9.7,
+    "price": 29.99,
+    "free": false,
+    "summary": "Chain acrobatic attacks through fast arenas inspired by classic shooters.",
+    "genres": [
+      "FPS"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1229490/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 107410,
+    "name": "Arma 3",
+    "developer": "Bohemia Interactive",
+    "publisher": "Bohemia Interactive",
+    "release_date": "2013-09-12",
+    "rating": 9.0,
+    "price": 29.99,
+    "free": false,
+    "summary": "Navigate large military scenarios with infantry, vehicles and coordinated teams.",
+    "genres": [
+      "Action",
+      "Multiplayer",
+      "Simulation",
+      "Open World",
+      "FPS"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/107410/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 261550,
+    "name": "Mount & Blade II: Bannerlord",
+    "developer": "TaleWorlds Entertainment",
+    "publisher": "TaleWorlds Entertainment",
+    "release_date": "2022-10-25",
+    "rating": 8.7,
+    "price": 49.99,
+    "free": false,
+    "summary": "Raise an army, negotiate alliances and fight for territory across Calradia.",
+    "genres": [
+      "Strategy",
+      "Open World",
+      "RPG",
+      "Multiplayer",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/261550/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 49520,
+    "name": "Borderlands 2",
+    "developer": "Gearbox Software",
+    "publisher": "2K",
+    "release_date": "2012-09-18",
+    "rating": 8.9,
+    "price": 19.99,
+    "free": false,
+    "summary": "Hunt rare weapons and challenge Handsome Jack across Pandora.",
+    "genres": [
+      "Action",
+      "Multiplayer",
+      "Co-op",
+      "FPS",
+      "RPG"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/49520/a31378d171ddc282073952ada2b9514668f82106/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1238840,
+    "name": "Battlefield 1",
+    "developer": "DICE",
+    "publisher": "Electronic Arts",
+    "release_date": "2020-06-11",
+    "rating": 8.6,
+    "price": 39.99,
+    "free": false,
+    "summary": "Fight through World War I campaigns and large combined-arms battles.",
+    "genres": [
+      "FPS",
+      "Multiplayer",
+      "Action"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1238840/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1222670,
+    "name": "The Sims 4",
+    "developer": "Maxis",
+    "publisher": "Electronic Arts",
+    "release_date": "2020-06-18",
+    "rating": 8.6,
+    "price": 0,
+    "free": true,
+    "summary": "Create households, design homes and steer relationships across generations.",
+    "genres": [
+      "Simulation",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222670/c8e5182a9f55f9074bd11c965ea539e3ad94457f/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 203160,
+    "name": "Tomb Raider Game of the Year",
+    "developer": "Crystal Dynamics",
+    "publisher": "Crystal Dynamics",
+    "release_date": "2013-03-05",
+    "rating": 9.5,
+    "price": 19.99,
+    "free": false,
+    "summary": "Help a young Lara Croft survive a shipwreck and uncover an island's secrets.",
+    "genres": [
+      "Adventure",
+      "Action",
+      "Narrative",
+      "Multiplayer",
+      "TPS"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/203160/a59a3e3ff235018362c4e82d89c723d245c67f57/capsule_616x353_alt_assets_0.jpg"
+  },
+  {
+    "steam_id": 477160,
+    "name": "Human Fall Flat",
+    "developer": "No Brakes Games",
+    "publisher": "Curve Games",
+    "release_date": "2016-07-22",
+    "rating": 9.4,
+    "price": 19.99,
+    "free": false,
+    "summary": "Guide wobbly characters through puzzles by grabbing, climbing and swinging.",
+    "genres": [
+      "Co-op",
+      "Puzzle",
+      "Multiplayer",
+      "Adventure",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/477160/16789b1403e1f077077d053e54ef7926274e68ee/capsule_616x353_alt_assets_27.jpg"
+  },
+  {
+    "steam_id": 270880,
+    "name": "American Truck Simulator",
+    "developer": "SCS Software",
+    "publisher": "SCS Software",
+    "release_date": "2016-02-02",
+    "rating": 9.6,
+    "price": 19.99,
+    "free": false,
+    "summary": "Deliver cargo along American highways and build a fleet of trucks.",
+    "genres": [
+      "Open World",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/270880/dbdd34f3a2fe8479c1b2758f6786cf861c3438cc/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1332010,
+    "name": "Stray",
+    "developer": "BlueTwelve Studio",
+    "publisher": "Annapurna Interactive",
+    "release_date": "2022-07-19",
+    "rating": 9.7,
+    "price": 29.99,
+    "free": false,
+    "summary": "Guide a lost cat through a city of robots with help from a small drone.",
+    "genres": [
+      "Adventure",
+      "Puzzle"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1332010/94e19833195fc64a648d15bfb3404b953e5845cb/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 518790,
+    "name": "theHunter: Call of the Wild",
+    "developer": "Expansive Worlds",
+    "publisher": "Avalanche Studios",
+    "release_date": "2017-02-16",
+    "rating": 8.9,
+    "price": 19.99,
+    "free": false,
+    "summary": "Read animal tracks and explore wildlife reserves across varied terrain.",
+    "genres": [
+      "Open World",
+      "Multiplayer",
+      "FPS",
+      "Stealth",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/518790/c5010d5fa1cd767d259cdb0674d6a83353da233e/capsule_616x353_alt_assets_12.jpg"
+  },
+  {
+    "steam_id": 2183900,
+    "name": "Warhammer 40,000: Space Marine 2",
+    "developer": "Saber Interactive",
+    "publisher": "Focus Entertainment",
+    "release_date": "2024-09-09",
+    "rating": 8.4,
+    "price": 59.99,
+    "free": false,
+    "summary": "Fight Tyranid swarms as Titus in a campaign built around heavy weapons and melee combat.",
+    "genres": [
+      "Co-op",
+      "Action",
+      "TPS",
+      "Multiplayer",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "PvE"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2183900/db611b4424c2b7799c943c0424ca82227300fd69/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 393380,
+    "name": "Squad",
+    "developer": "Offworld",
+    "publisher": "Offworld",
+    "release_date": "2020-09-23",
+    "rating": 8.2,
+    "price": 39.99,
+    "free": false,
+    "summary": "Coordinate infantry squads, vehicles and supply lines in team-based battles.",
+    "genres": [
+      "FPS",
+      "Multiplayer",
+      "Action"
+    ],
+    "modes": [
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "PvE"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/393380/33caa782f50434c1ae9dacc78fe4c8d24e423182/capsule_616x353_alt_assets_10.jpg"
+  },
+  {
+    "steam_id": 508440,
+    "name": "Totally Accurate Battle Simulator",
+    "developer": "Landfall",
+    "publisher": "Landfall",
+    "release_date": "2021-04-01",
+    "rating": 9.7,
+    "price": 19.99,
+    "free": false,
+    "summary": "Arrange armies of wobbling units and watch physics decide the outcome.",
+    "genres": [
+      "Sandbox",
+      "Simulation",
+      "Strategy",
+      "Indie",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 3590,
+    "name": "Plants vs. Zombies GOTY Edition",
+    "developer": "PopCap Games, Inc.",
+    "publisher": "PopCap Games, Inc.",
+    "release_date": "2009-05-05",
+    "rating": 9.7,
+    "price": 4.99,
+    "free": false,
+    "summary": "Plant defenses across the lawn to stop waves of eccentric zombies.",
+    "genres": [
+      "Strategy"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3590/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 311210,
+    "name": "Call of Duty: Black Ops III",
+    "developer": "Treyarch",
+    "publisher": "Activision",
+    "release_date": "2015-11-06",
+    "rating": 8.8,
+    "price": 59.99,
+    "free": false,
+    "summary": "Combine futuristic movement and specialist abilities across multiplayer and Zombies modes.",
+    "genres": [
+      "Multiplayer",
+      "FPS",
+      "Action",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/311210/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 433340,
+    "name": "Slime Rancher",
+    "developer": "Monomi Park",
+    "publisher": "Monomi Park",
+    "release_date": "2017-08-01",
+    "rating": 9.8,
+    "price": 19.99,
+    "free": false,
+    "summary": "Collect bouncing slimes and manage a ranch on a distant planet.",
+    "genres": [
+      "Adventure",
+      "Open World",
+      "Sandbox",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 457140,
+    "name": "Oxygen Not Included",
+    "developer": "Klei Entertainment",
+    "publisher": "Klei Entertainment",
+    "release_date": "2019-07-30",
+    "rating": 9.6,
+    "price": 24.99,
+    "free": false,
+    "summary": "Keep a colony alive by managing breathable air, heat, water and waste.",
+    "genres": [
+      "Survival",
+      "Simulation",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/457140/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 534380,
+    "name": "Dying Light 2 Stay Human: Reloaded Edition",
+    "developer": "Techland",
+    "publisher": "Techland",
+    "release_date": "2022-02-04",
+    "rating": 7.9,
+    "price": 59.99,
+    "free": false,
+    "summary": "Navigate a divided city by parkour and choose which factions to support.",
+    "genres": [
+      "Open World",
+      "Co-op",
+      "Multiplayer",
+      "Horror",
+      "Survival"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/534380/bb99b9529e0585181f0c09fa6b9eff324dba0675/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 48700,
+    "name": "Mount & Blade: Warband",
+    "developer": "TaleWorlds Entertainment",
+    "publisher": "TaleWorlds Entertainment",
+    "release_date": "2010-03-31",
+    "rating": 9.7,
+    "price": 19.99,
+    "free": false,
+    "summary": "Lead a medieval warband from small skirmishes to sieges and political power.",
+    "genres": [
+      "RPG",
+      "Open World",
+      "Strategy",
+      "Sandbox",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48700/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 240,
+    "name": "Counter-Strike: Source",
+    "developer": "Valve",
+    "publisher": "Valve",
+    "release_date": "2004-11-01",
+    "rating": 9.6,
+    "price": 9.99,
+    "free": false,
+    "summary": "Compete in round-based team matches where equipment purchases carry tactical weight.",
+    "genres": [
+      "Action",
+      "FPS",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Multiplayer"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/240/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 262060,
+    "name": "Darkest Dungeon",
+    "developer": "Red Hook Studios",
+    "publisher": "Red Hook Studios",
+    "release_date": "2016-01-19",
+    "rating": 9.1,
+    "price": 24.99,
+    "free": false,
+    "summary": "Send a rotating party into ruins and manage the stress each expedition leaves behind.",
+    "genres": [
+      "Roguelike",
+      "RPG"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/262060/997e3ac21cf31545cde60f87fc02f65c6fa67aef/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 362890,
+    "name": "Black Mesa",
+    "developer": "Crowbar Collective",
+    "publisher": "Crowbar Collective",
+    "release_date": "2020-03-06",
+    "rating": 9.4,
+    "price": 19.99,
+    "free": false,
+    "summary": "Revisit Gordon Freeman's escape from a research facility in a reimagining of Half-Life.",
+    "genres": [
+      "FPS",
+      "Action",
+      "Narrative"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/362890/7791fed7564804901d8f2fbbdf81e6bf98ecc9a4/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 244210,
+    "name": "Assetto Corsa",
+    "developer": "Kunos Simulazioni",
+    "publisher": "505 Games",
+    "release_date": "2014-12-19",
+    "rating": 9.2,
+    "price": 19.99,
+    "free": false,
+    "summary": "Tune cars and practice racing lines across a selection of real circuits.",
+    "genres": [
+      "Racing",
+      "Simulation",
+      "Multiplayer",
+      "Sports",
+      "Open World"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC",
+      "VR"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/244210/9d5338914376791adcf247efdc3cbd2135deb804/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1167630,
+    "name": "Teardown",
+    "developer": "Tuxedo Labs",
+    "publisher": "Tuxedo Labs",
+    "release_date": "2022-04-21",
+    "rating": 9.5,
+    "price": 29.99,
+    "free": false,
+    "summary": "Plan heists by carving routes through destructible buildings before the alarm sounds.",
+    "genres": [
+      "Sandbox",
+      "Multiplayer",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1167630/233885385b96704c99e061a13c812f0a04702aae/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 8930,
+    "name": "Sid Meier's Civilization V",
+    "developer": "Firaxis Games",
+    "publisher": "2K",
+    "release_date": "2010-09-21",
+    "rating": 9.5,
+    "price": 29.99,
+    "free": false,
+    "summary": "Guide a civilization through research, diplomacy and wars on a hexagonal map.",
+    "genres": [
+      "Strategy",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8930/aa07868d4832422ab72f40b0ae667ea396d7ae37/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 391220,
+    "name": "Rise of the Tomb Raider",
+    "developer": "Crystal Dynamics",
+    "publisher": "Crystal Dynamics",
+    "release_date": "2016-02-09",
+    "rating": 9.4,
+    "price": 29.99,
+    "free": false,
+    "summary": "Follow Lara Croft into Siberia in search of a city linked to immortality.",
+    "genres": [
+      "Adventure",
+      "Action",
+      "Open World",
+      "Narrative",
+      "Survival"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/391220/c5862643ac1f22e9d26bbebf330fa7488fd07b03/capsule_616x353_alt_assets_0.jpg"
+  },
+  {
+    "steam_id": 281990,
+    "name": "Stellaris",
+    "developer": "Paradox Development Studio",
+    "publisher": "Paradox Interactive",
+    "release_date": "2016-05-09",
+    "rating": 8.4,
+    "price": 49.99,
+    "free": false,
+    "summary": "Explore a galaxy, encounter alien societies and shape an interstellar empire.",
+    "genres": [
+      "Strategy",
+      "Sandbox",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/281990/a87012836a8ca34bca814140d20521021baf2b51/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 220200,
+    "name": "Kerbal Space Program",
+    "developer": "Squad",
+    "publisher": "Private Division",
+    "release_date": "2015-04-27",
+    "rating": 9.5,
+    "price": 39.99,
+    "free": false,
+    "summary": "Design rockets and navigate orbital mechanics to bring Kerbal crews home.",
+    "genres": [
+      "Simulation",
+      "Sandbox",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/220200/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 601150,
+    "name": "Devil May Cry 5",
+    "developer": "CAPCOM Co., Ltd.",
+    "publisher": "CAPCOM Co., Ltd.",
+    "release_date": "2019-03-08",
+    "rating": 9.6,
+    "price": 29.99,
+    "free": false,
+    "summary": "Switch between three demon hunters with distinct fighting styles and combo systems.",
+    "genres": [
+      "Action"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/601150/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 70,
+    "name": "Half-Life",
+    "developer": "Valve",
+    "publisher": "Valve",
+    "release_date": "1998-11-19",
+    "rating": 9.6,
+    "price": 9.99,
+    "free": false,
+    "summary": "Escape Black Mesa after an experiment opens a passage to another world.",
+    "genres": [
+      "FPS",
+      "Multiplayer",
+      "Action"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/70/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1222680,
+    "name": "Need for Speed Heat",
+    "developer": "Ghost Games",
+    "publisher": "Electronic Arts",
+    "release_date": "2020-06-04",
+    "rating": 8.4,
+    "price": 69.99,
+    "free": false,
+    "summary": "Earn money in daytime races and risk police pursuit to build reputation at night.",
+    "genres": [
+      "Racing",
+      "Multiplayer",
+      "Open World",
+      "Action",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222680/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1942280,
+    "name": "Brotato",
+    "developer": "Blobfish",
+    "publisher": "Blobfish",
+    "release_date": "2023-06-23",
+    "rating": 9.5,
+    "price": 4.99,
+    "free": false,
+    "summary": "Equip a potato with up to six weapons and survive waves of aliens.",
+    "genres": [
+      "Roguelike",
+      "Multiplayer",
+      "Survival",
+      "Roguelite"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1942280/d4f42bb8b3e38321da2a40e7cc3185a6978ce8ad/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 361420,
+    "name": "ASTRONEER",
+    "developer": "System Era Softworks",
+    "publisher": "System Era Softworks",
+    "release_date": "2019-02-06",
+    "rating": 9.1,
+    "price": 29.99,
+    "free": false,
+    "summary": "Reshape planetary terrain and build oxygen networks to support exploration.",
+    "genres": [
+      "Multiplayer",
+      "Survival",
+      "Open World",
+      "Co-op",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/361420/18746937aea1c0d79912170dbf2c7680b4c5443b/capsule_616x353_alt_assets_0.jpg"
+  },
+  {
+    "steam_id": 2622380,
+    "name": "ELDEN RING NIGHTREIGN",
+    "developer": "FromSoftware, Inc.",
+    "publisher": "FromSoftware, Inc.",
+    "release_date": "2025-05-29",
+    "rating": 8.3,
+    "price": 39.99,
+    "free": false,
+    "summary": "Choose a Nightfarer and prepare for a boss battle over three rapidly changing days.",
+    "genres": [
+      "Co-op",
+      "Multiplayer",
+      "Roguelike",
+      "Action",
+      "Roguelite"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvE"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2622380/800a6d64a1685c303bf985f084fbf5c08ac2ae5c/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 2835570,
+    "name": "Buckshot Roulette",
+    "developer": "Mike Klubnika",
+    "publisher": "CRITICAL REFLEX",
+    "release_date": "2024-04-04",
+    "rating": 9.5,
+    "price": 2.99,
+    "free": false,
+    "summary": "Weigh uncertain odds in a tabletop duel against a mysterious dealer.",
+    "genres": [
+      "Multiplayer",
+      "Horror",
+      "Strategy",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2835570/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 219150,
+    "name": "Hotline Miami",
+    "developer": "Dennaton Games",
+    "publisher": "Devolver Digital",
+    "release_date": "2012-10-23",
+    "rating": 9.6,
+    "price": 9.99,
+    "free": false,
+    "summary": "Clear neon-lit rooms in quick, unforgiving encounters set in 1980s Miami.",
+    "genres": [
+      "Action",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/219150/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 323190,
+    "name": "Frostpunk",
+    "developer": "11 bit studios",
+    "publisher": "11 bit studios",
+    "release_date": "2018-04-24",
+    "rating": 9.2,
+    "price": 29.99,
+    "free": false,
+    "summary": "Keep a frozen city warm while making difficult laws for its survivors.",
+    "genres": [
+      "Survival",
+      "Strategy",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/323190/a0e91879a81762920f8fdcfb8a1567677280c0ef/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 204360,
+    "name": "Castle Crashers",
+    "developer": "The Behemoth",
+    "publisher": "The Behemoth",
+    "release_date": "2012-09-26",
+    "rating": 9.6,
+    "price": 14.99,
+    "free": false,
+    "summary": "Rescue kidnapped royalty in a colorful side-scrolling adventure with cooperative combat.",
+    "genres": [
+      "Co-op",
+      "Adventure",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/204360/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 397540,
+    "name": "Borderlands 3",
+    "developer": "Gearbox Software",
+    "publisher": "2K",
+    "release_date": "2020-03-13",
+    "rating": 8.1,
+    "price": 59.99,
+    "free": false,
+    "summary": "Collect unusual guns across multiple planets as a new generation of Vault Hunters.",
+    "genres": [
+      "RPG",
+      "Multiplayer",
+      "FPS",
+      "Co-op",
+      "Open World"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/397540/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 582160,
+    "name": "Assassin's Creed Origins",
+    "developer": "Ubisoft Montreal",
+    "publisher": "Ubisoft",
+    "release_date": "2017-10-27",
+    "rating": 8.5,
+    "price": 59.99,
+    "free": false,
+    "summary": "Follow Bayek through ancient Egypt as the Hidden Ones take shape.",
+    "genres": [
+      "Open World",
+      "Adventure",
+      "RPG",
+      "Action",
+      "Stealth"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/582160/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1304930,
+    "name": "The Outlast Trials",
+    "developer": "Red Barrels",
+    "publisher": "Red Barrels",
+    "release_date": "2024-03-05",
+    "rating": 9.2,
+    "price": 39.99,
+    "free": false,
+    "summary": "Survive psychological trials with other captives inside Murkoff's facilities.",
+    "genres": [
+      "Horror",
+      "Multiplayer",
+      "Co-op",
+      "Stealth",
+      "Action"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvE"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1304930/9afe0aa92776b8783281844a7089b20c7757f666/capsule_616x353_alt_assets_5.jpg"
+  },
+  {
+    "steam_id": 305620,
+    "name": "The Long Dark",
+    "developer": "Hinterland Studio Inc.",
+    "publisher": "Hinterland Studio Inc.",
+    "release_date": "2017-08-01",
+    "rating": 8.8,
+    "price": 19.99,
+    "free": false,
+    "summary": "Manage warmth, fatigue and food in the frozen Canadian wilderness.",
+    "genres": [
+      "Survival",
+      "Open World",
+      "Adventure",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/305620/58975d15ccbfea8c7ccf3c58c12dac2640f35547/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1604030,
+    "name": "V Rising",
+    "developer": "Stunlock Studios",
+    "publisher": "Stunlock Studios",
+    "release_date": "2024-05-08",
+    "rating": 8.9,
+    "price": 34.99,
+    "free": false,
+    "summary": "Rebuild a vampire castle, hunt powerful foes and avoid direct sunlight.",
+    "genres": [
+      "Survival",
+      "Open World",
+      "Multiplayer",
+      "Co-op",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "PvE"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1604030/51b4f7de5c6e00dea6785c4811b8d46d7170f02d/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 233860,
+    "name": "Kenshi",
+    "developer": "Lo-Fi Games",
+    "publisher": "Lo-Fi Games",
+    "release_date": "2018-12-06",
+    "rating": 9.5,
+    "price": 29.99,
+    "free": false,
+    "summary": "Lead a squad through a harsh open world where defeat can leave lasting injuries.",
+    "genres": [
+      "Open World",
+      "Sandbox",
+      "Survival",
+      "RPG",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/233860/b7e568633a9d06614fef54bfd5d7f835d78d1e1d/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 219740,
+    "name": "Don't Starve",
+    "developer": "Klei Entertainment",
+    "publisher": "Klei Entertainment",
+    "release_date": "2013-04-23",
+    "rating": 9.6,
+    "price": 9.99,
+    "free": false,
+    "summary": "Learn the seasons and build tools to survive a wilderness filled with strange creatures.",
+    "genres": [
+      "Survival",
+      "Adventure",
+      "Indie",
+      "Sandbox",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/219740/e29d62f29db1c41f3a026db22e510e355025b306/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1203620,
+    "name": "Enshrouded",
+    "developer": "Keen Games GmbH",
+    "publisher": "Keen Games GmbH",
+    "release_date": "2026-10-15",
+    "rating": 8.6,
+    "price": 39.99,
+    "free": false,
+    "summary": "Reclaim a ruined realm by building settlements and exploring a deadly fog.",
+    "genres": [
+      "Open World",
+      "Survival",
+      "Multiplayer",
+      "Co-op",
+      "RPG"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1203620/60e46c05fe4ca9a8b930919d8c4f73b25df09c1f/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 674940,
+    "name": "Stick Fight: The Game",
+    "developer": "Landfall West",
+    "publisher": "Landfall",
+    "release_date": "2017-09-28",
+    "rating": 9.3,
+    "price": 4.99,
+    "free": false,
+    "summary": "Duel friends across unstable stages using physics-driven stick figures.",
+    "genres": [
+      "Multiplayer",
+      "Action"
+    ],
+    "modes": [
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/674940/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1643320,
+    "name": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+    "developer": "GSC Game World",
+    "publisher": "GSC Game World (worldwide)",
+    "release_date": "2024-11-20",
+    "rating": 8.1,
+    "price": 59.99,
+    "free": false,
+    "summary": "Search the Chornobyl Exclusion Zone for artifacts amid shifting anomalies and rival factions.",
+    "genres": [
+      "Open World",
+      "FPS",
+      "Survival",
+      "Action",
+      "RPG"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1643320/9a8e16d21fc4e6e15e204fcd14626dabcc77c6a1/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 244850,
+    "name": "Space Engineers",
+    "developer": "Keen Software House",
+    "publisher": "Keen Software House",
+    "release_date": "2019-02-28",
+    "rating": 8.9,
+    "price": 19.99,
+    "free": false,
+    "summary": "Construct ships and orbital stations from functional blocks and manage their power.",
+    "genres": [
+      "Sandbox",
+      "Simulation",
+      "Survival",
+      "Open World",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/244850/645cb1f76a388a2079055239c2f9a715d6d222ec/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 848450,
+    "name": "Subnautica: Below Zero",
+    "developer": "Unknown Worlds",
+    "publisher": "Unknown Worlds",
+    "release_date": "2021-05-14",
+    "rating": 9.0,
+    "price": 29.99,
+    "free": false,
+    "summary": "Explore icy seas and frozen land to uncover what happened to a scientist's sister.",
+    "genres": [
+      "Survival",
+      "Open World",
+      "Horror",
+      "Multiplayer",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/848450/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 581320,
+    "name": "Insurgency: Sandstorm",
+    "developer": "New World Interactive",
+    "publisher": "Focus Entertainment",
+    "release_date": "2018-12-12",
+    "rating": 8.5,
+    "price": 29.99,
+    "free": false,
+    "summary": "Fight for objectives in close-range team battles with limited resources.",
+    "genres": [
+      "FPS",
+      "Action",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "modes": [
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/581320/3cab0b10ad6595bac3cb7d8128860560410dc1a1/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 225540,
+    "name": "Just Cause 3",
+    "developer": "Avalanche Studios",
+    "publisher": "Square Enix",
+    "release_date": "2015-12-01",
+    "rating": 8.5,
+    "price": 19.99,
+    "free": false,
+    "summary": "Use a wingsuit and grappling hook to disrupt a dictator's hold over Medici.",
+    "genres": [
+      "Open World",
+      "Action",
+      "Multiplayer",
+      "TPS",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/225540/eb457702735199abd72bcc5cf85994030917b108/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 286690,
+    "name": "METRO 2033 Redux",
+    "developer": "4A Games",
+    "publisher": "Deep Silver",
+    "release_date": "2014-08-26",
+    "rating": 9.1,
+    "price": 19.99,
+    "free": false,
+    "summary": "Travel through Moscow's underground stations after a nuclear catastrophe.",
+    "genres": [
+      "FPS",
+      "Narrative",
+      "Horror",
+      "Action",
+      "Stealth"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/286690/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 219990,
+    "name": "Grim Dawn",
+    "developer": "Crate Entertainment",
+    "publisher": "Crate Entertainment",
+    "release_date": "2016-02-25",
+    "rating": 9.3,
+    "price": 24.99,
+    "free": false,
+    "summary": "Combine two character classes and hunt for loot in a world caught between rival powers.",
+    "genres": [
+      "RPG",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/219990/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 613100,
+    "name": "House Flipper",
+    "developer": "Empyrean",
+    "publisher": "Frozen District",
+    "release_date": "2018-05-17",
+    "rating": 9.3,
+    "price": 24.99,
+    "free": false,
+    "summary": "Clean, renovate and furnish neglected properties before putting them back on the market.",
+    "genres": [
+      "Simulation",
+      "Multiplayer",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/613100/5c54a19cf8850d16656ee1bf329e4be6cf151e7f/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1454400,
+    "name": "Cookie Clicker",
+    "developer": "Orteil",
+    "publisher": "Playsaurus",
+    "release_date": "2021-09-01",
+    "rating": 9.6,
+    "price": 4.99,
+    "free": false,
+    "summary": "Grow a cookie operation from a single click into an automated empire.",
+    "genres": [
+      "Indie",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1454400/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 686810,
+    "name": "Hell Let Loose",
+    "developer": "Expression Games",
+    "publisher": "Team17",
+    "release_date": "2021-07-27",
+    "rating": 8.3,
+    "price": 49.99,
+    "free": false,
+    "summary": "Coordinate infantry, armor and artillery across large World War II battlefields.",
+    "genres": [
+      "Action",
+      "Multiplayer",
+      "FPS"
+    ],
+    "modes": [
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/686810/7affacddcb00d43fc5b629e60ca0b01f1ef40127/capsule_616x353_alt_assets_7.jpg"
+  },
+  {
+    "steam_id": 1217060,
+    "name": "Gunfire Reborn",
+    "developer": "Gunfire Reborn Studio",
+    "publisher": "Duoyi Games",
+    "release_date": "2021-11-18",
+    "rating": 9.3,
+    "price": 19.99,
+    "free": false,
+    "summary": "Combine hero abilities and randomized weapons across increasingly difficult stages.",
+    "genres": [
+      "Roguelite",
+      "Roguelike",
+      "FPS",
+      "Co-op",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1217060/2d7d113f1203d456a8232ad3c916d33fa01e1cce/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1366540,
+    "name": "Dyson Sphere Program",
+    "developer": "Youthcat Studio",
+    "publisher": "Gamirror Games",
+    "release_date": "2021-01-21",
+    "rating": 9.7,
+    "price": 19.99,
+    "free": false,
+    "summary": "Automate production across planets to build a vast energy-collecting structure.",
+    "genres": [
+      "Simulation",
+      "Open World",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1366540/ec677c954a9334d7cf915908f1e118ef5abd4e92/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 683320,
+    "name": "GRIS",
+    "developer": "Nomada Studio",
+    "publisher": "Devolver Digital",
+    "release_date": "2018-12-13",
+    "rating": 9.6,
+    "price": 14.99,
+    "free": false,
+    "summary": "Restore color to a changing landscape through gentle platforming and environmental puzzles.",
+    "genres": [
+      "Indie",
+      "Adventure",
+      "Platformer"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/683320/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 460930,
+    "name": "Tom Clancy's Ghost Recon Wildlands",
+    "developer": "Ubisoft Paris",
+    "publisher": "Ubisoft",
+    "release_date": "2017-03-07",
+    "rating": 7.8,
+    "price": 49.99,
+    "free": false,
+    "summary": "Explore an open-world Bolivia and dismantle a cartel's network with a squad.",
+    "genres": [
+      "Open World",
+      "Action",
+      "Multiplayer",
+      "Co-op",
+      "Stealth"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/460930/0c04c73f2e1e60236e93498371de8caf33e3e998/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 236850,
+    "name": "Europa Universalis IV",
+    "developer": "Paradox Development Studio",
+    "publisher": "Paradox Interactive",
+    "release_date": "2013-08-13",
+    "rating": 8.6,
+    "price": 59.99,
+    "free": false,
+    "summary": "Manage trade, diplomacy and succession as centuries of world history unfold.",
+    "genres": [
+      "Strategy",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/236850/23cbb7b306087b17601b7bd7d5eeec38722d38e6/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 635260,
+    "name": "CarX Drift Racing Online",
+    "developer": "CarX Technologies, LLC",
+    "publisher": "CarX Technologies, LLC",
+    "release_date": "2017-11-17",
+    "rating": 9.5,
+    "price": 16.99,
+    "free": false,
+    "summary": "Tune suspension and steering to hold long drifts around technical circuits.",
+    "genres": [
+      "Simulation",
+      "Racing",
+      "Multiplayer",
+      "Sandbox",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/635260/d2d723d8879333ae55242c35ea47ec7eac1debd6/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 222880,
+    "name": "Insurgency",
+    "developer": "New World Interactive",
+    "publisher": "New World Interactive",
+    "release_date": "2014-01-22",
+    "rating": 9.1,
+    "price": 14.99,
+    "free": false,
+    "summary": "Capture objectives with a small team in a tactical first-person shooter.",
+    "genres": [
+      "FPS",
+      "Multiplayer",
+      "Action",
+      "Co-op"
+    ],
+    "modes": [
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/222880/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 594570,
+    "name": "Total War: WARHAMMER II",
+    "developer": "CREATIVE ASSEMBLY",
+    "publisher": "SEGA",
+    "release_date": "2017-09-28",
+    "rating": 9.2,
+    "price": 59.99,
+    "free": false,
+    "summary": "Command fantasy armies and compete for control of the Great Vortex.",
+    "genres": [
+      "Strategy",
+      "Multiplayer",
+      "Action"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/594570/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 356190,
+    "name": "Middle-earth: Shadow of War",
+    "developer": "Monolith Productions",
+    "publisher": "WB Games",
+    "release_date": "2017-10-10",
+    "rating": 8.8,
+    "price": 49.99,
+    "free": false,
+    "summary": "Recruit orc captains and lead fortress assaults across Mordor.",
+    "genres": [
+      "Open World",
+      "Action",
+      "RPG",
+      "Adventure",
+      "Stealth"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/356190/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 211820,
+    "name": "Starbound",
+    "developer": "Chucklefish",
+    "publisher": "Chucklefish",
+    "release_date": "2016-07-22",
+    "rating": 9.0,
+    "price": 14.99,
+    "free": false,
+    "summary": "Travel between procedurally generated planets, building settlements and finding alien civilizations.",
+    "genres": [
+      "Survival",
+      "Sandbox",
+      "Adventure",
+      "Co-op",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/211820/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1150690,
+    "name": "OMORI",
+    "developer": "OMOCAT, LLC",
+    "publisher": "OMOCAT, LLC",
+    "release_date": "2020-12-25",
+    "rating": 9.7,
+    "price": 19.99,
+    "free": false,
+    "summary": "Explore a dream world and piece together memories of a fractured friendship.",
+    "genres": [
+      "Narrative",
+      "Indie",
+      "RPG",
+      "Horror"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1150690/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1237950,
+    "name": "STAR WARS Battlefront II",
+    "developer": "DICE",
+    "publisher": "Electronic Arts",
+    "release_date": "2020-06-11",
+    "rating": 8.8,
+    "price": 39.99,
+    "free": false,
+    "summary": "Fight across multiple Star Wars eras as infantry, pilots and familiar heroes.",
+    "genres": [
+      "Multiplayer",
+      "Action",
+      "TPS",
+      "FPS",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1237950/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 2001120,
+    "name": "Split Fiction",
+    "developer": "Hazelight Studios",
+    "publisher": "Electronic Arts",
+    "release_date": "2025-03-06",
+    "rating": 9.7,
+    "price": 49.99,
+    "free": false,
+    "summary": "Two writers must cooperate to escape a simulation blending their fantasy and science-fiction stories.",
+    "genres": [
+      "Co-op",
+      "Adventure",
+      "Platformer"
+    ],
+    "modes": [
+      "Multiplayer",
+      "Co-op",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/5a3209f496e911ff2fa6dccd58c682c89632d09b/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 232090,
+    "name": "Killing Floor 2",
+    "developer": "Tripwire Interactive",
+    "publisher": "Tripwire Interactive",
+    "release_date": "2016-11-18",
+    "rating": 8.8,
+    "price": 29.99,
+    "free": false,
+    "summary": "Survive waves of mutated enemies and upgrade equipment between rounds.",
+    "genres": [
+      "Multiplayer",
+      "Co-op",
+      "FPS",
+      "Action",
+      "Horror"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/232090/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 552500,
+    "name": "Warhammer: Vermintide 2",
+    "developer": "Fatshark",
+    "publisher": "Fatshark",
+    "release_date": "2018-03-08",
+    "rating": 8.4,
+    "price": 29.99,
+    "free": false,
+    "summary": "Defend the Empire against Skaven and Chaos with a four-player party.",
+    "genres": [
+      "Co-op",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvE"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/552500/eecd3c160c7241a6bb4a0dd2b91647d958f17c98/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 282070,
+    "name": "This War of Mine",
+    "developer": "11 bit studios",
+    "publisher": "11 bit studios",
+    "release_date": "2014-11-14",
+    "rating": 9.3,
+    "price": 19.99,
+    "free": false,
+    "summary": "Shelter civilians in a besieged city and risk nighttime trips for scarce supplies.",
+    "genres": [
+      "Survival",
+      "Strategy",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/282070/366520805ecadc9636234af3e3db60c1ce78d028/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 311690,
+    "name": "Enter the Gungeon",
+    "developer": "Dodge Roll",
+    "publisher": "Devolver Digital",
+    "release_date": "2016-04-05",
+    "rating": 9.5,
+    "price": 14.99,
+    "free": false,
+    "summary": "Dodge intricate projectile patterns while descending through a fortress full of unusual guns.",
+    "genres": [
+      "Roguelike",
+      "Indie",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/311690/2d5a7b7c00e0d9fcb29ba67213f505a05b08637c/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 636480,
+    "name": "Ravenfield",
+    "developer": "SteelRaven7",
+    "publisher": "SteelRaven7",
+    "release_date": "2017-05-18",
+    "rating": 9.6,
+    "price": 17.99,
+    "free": false,
+    "summary": "Command a team of computer-controlled soldiers in large sandbox battles.",
+    "genres": [
+      "FPS",
+      "Action",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/636480/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 761890,
+    "name": "Albion Online",
+    "developer": "Sandbox Interactive GmbH",
+    "publisher": "Sandbox Interactive GmbH",
+    "release_date": "2018-05-16",
+    "rating": 7.8,
+    "price": 0,
+    "free": true,
+    "summary": "Gather resources, craft equipment and compete for territory in a player-driven economy.",
+    "genres": [
+      "Open World",
+      "MMO",
+      "Sandbox",
+      "RPG",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Multiplayer",
+      "PvP",
+      "MMO"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/761890/1e25b0a9e7c014b128133b0e82442d954589f1fd/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 703080,
+    "name": "Planet Zoo",
+    "developer": "Frontier Developments",
+    "publisher": "Frontier Developments",
+    "release_date": "2019-11-05",
+    "rating": 9.0,
+    "price": 44.99,
+    "free": false,
+    "summary": "Design habitats and balance animal welfare with the needs of zoo visitors.",
+    "genres": [
+      "Simulation",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/703080/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 20900,
+    "name": "The Witcher: Enhanced Edition Director's Cut",
+    "developer": "CD PROJEKT RED",
+    "publisher": "CD PROJEKT RED",
+    "release_date": "2008-09-19",
+    "rating": 8.9,
+    "price": 9.99,
+    "free": false,
+    "summary": "Investigate a stolen secret as Geralt faces political and supernatural threats in Vizima.",
+    "genres": [
+      "RPG",
+      "Narrative",
+      "Action",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/20900/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 588430,
+    "name": "Fallout Shelter",
+    "developer": "Bethesda Game Studios",
+    "publisher": "Bethesda Softworks",
+    "release_date": "2017-03-29",
+    "rating": 8.7,
+    "price": 0,
+    "free": true,
+    "summary": "Assign vault dwellers to jobs and balance food, water and power underground.",
+    "genres": [
+      "Survival",
+      "Simulation",
+      "Strategy"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/588430/2fe8bacaff2c834a41df99d62e5a3eaa0f4e973d/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 629760,
+    "name": "MORDHAU",
+    "developer": "Triternion",
+    "publisher": "Triternion",
+    "release_date": "2019-04-29",
+    "rating": 8.0,
+    "price": 29.99,
+    "free": false,
+    "summary": "Master directional melee combat in large medieval battles.",
+    "genres": [
+      "Multiplayer",
+      "Co-op",
+      "Action"
+    ],
+    "modes": [
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/629760/194c0c1639d1e10b53c4073183a143dac2f6aba9/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 335300,
+    "name": "DARK SOULS II: Scholar of the First Sin",
+    "developer": "FromSoftware, Inc.",
+    "publisher": "Bandai Namco Entertainment",
+    "release_date": "2015-04-01",
+    "rating": 8.4,
+    "price": 39.99,
+    "free": false,
+    "summary": "Journey through Drangleic to uncover the origins of an undead curse.",
+    "genres": [
+      "RPG",
+      "Action",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/335300/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 239030,
+    "name": "Papers, Please",
+    "developer": "Lucas Pope",
+    "publisher": "3909",
+    "release_date": "2013-08-08",
+    "rating": 9.7,
+    "price": 9.99,
+    "free": false,
+    "summary": "Inspect travel documents at a border checkpoint while supporting a family.",
+    "genres": [
+      "Indie",
+      "Simulation",
+      "Puzzle",
+      "Narrative"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/239030/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 815370,
+    "name": "Green Hell",
+    "developer": "Creepy Jar",
+    "publisher": "Creepy Jar",
+    "release_date": "2019-09-05",
+    "rating": 8.4,
+    "price": 24.99,
+    "free": false,
+    "summary": "Learn to treat wounds and find nourishment in the Amazon rainforest.",
+    "genres": [
+      "Survival",
+      "Multiplayer",
+      "Co-op",
+      "Open World",
+      "Action"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/815370/4a4325781844ab83154dbccdc59e1913cf5facfc/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1222700,
+    "name": "A Way Out",
+    "developer": "Hazelight Studios",
+    "publisher": "Electronic Arts",
+    "release_date": "2020-06-18",
+    "rating": 8.7,
+    "price": 29.99,
+    "free": false,
+    "summary": "Two players coordinate a prison escape in a shared split-screen story.",
+    "genres": [
+      "Co-op",
+      "Narrative",
+      "Multiplayer",
+      "Adventure",
+      "Action"
+    ],
+    "modes": [
+      "Multiplayer",
+      "Co-op",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222700/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 304430,
+    "name": "INSIDE",
+    "developer": "Playdead",
+    "publisher": "Playdead",
+    "release_date": "2016-07-07",
+    "rating": 9.7,
+    "price": 24.99,
+    "free": false,
+    "summary": "Guide a boy past watchful guards and unsettling machinery in a silent dystopia.",
+    "genres": [
+      "Puzzle",
+      "Horror",
+      "Indie",
+      "Narrative",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/304430/31203c10b21261375ba74d5a489f1c7f57d30326/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1286830,
+    "name": "STAR WARS: The Old Republic",
+    "developer": "Broadsword",
+    "publisher": "Electronic Arts",
+    "release_date": "2020-07-21",
+    "rating": 8.9,
+    "price": 0,
+    "free": true,
+    "summary": "Choose a class and follow a personal storyline during the conflict between Republic and Empire.",
+    "genres": [
+      "Multiplayer",
+      "Open World",
+      "RPG",
+      "Narrative",
+      "MMO"
+    ],
+    "modes": [
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "MMO"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1286830/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1284190,
+    "name": "The Planet Crafter",
+    "developer": "Miju Games",
+    "publisher": "Miju Games",
+    "release_date": "2024-04-10",
+    "rating": 9.6,
+    "price": 23.99,
+    "free": false,
+    "summary": "Turn a barren planet into a habitable environment by changing its atmosphere and temperature.",
+    "genres": [
+      "Survival",
+      "Co-op",
+      "Simulation",
+      "Open World"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1284190/eb2690e5fb6a57cbc636b3d6728933a29e67f357/capsule_616x353_alt_assets_14.jpg"
+  },
+  {
+    "steam_id": 307690,
+    "name": "Sleeping Dogs: Definitive Edition",
+    "developer": "United Front Games",
+    "publisher": "Square Enix",
+    "release_date": "2014-10-08",
+    "rating": 9.4,
+    "price": 19.99,
+    "free": false,
+    "summary": "Balance police duties and criminal loyalties as an undercover officer in Hong Kong.",
+    "genres": [
+      "Open World",
+      "Action",
+      "Narrative",
+      "Adventure",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/307690/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 206440,
+    "name": "To the Moon",
+    "developer": "Freebird Games",
+    "publisher": "Freebird Games",
+    "release_date": "2012-09-07",
+    "rating": 9.5,
+    "price": 9.99,
+    "free": false,
+    "summary": "Two doctors explore a dying man's memories to fulfill his final wish.",
+    "genres": [
+      "Narrative",
+      "Indie",
+      "Adventure",
+      "RPG"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/206440/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1363080,
+    "name": "Manor Lords",
+    "developer": "Slavic Magic",
+    "publisher": "Hooded Horse",
+    "release_date": "2024-04-26",
+    "rating": 8.4,
+    "price": 39.99,
+    "free": false,
+    "summary": "Develop a medieval village around trade routes, seasonal work and local defense.",
+    "genres": [
+      "Strategy",
+      "Simulation",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1363080/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 287390,
+    "name": "METRO Last Light Redux",
+    "developer": "4A Games",
+    "publisher": "Deep Silver",
+    "release_date": "2014-08-26",
+    "rating": 9.1,
+    "price": 19.99,
+    "free": false,
+    "summary": "Navigate rival factions beneath Moscow as Artyom searches for a surviving Dark One.",
+    "genres": [
+      "FPS",
+      "Action",
+      "Narrative",
+      "Horror",
+      "Stealth"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/287390/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 203770,
+    "name": "Crusader Kings II",
+    "developer": "Paradox Development Studio",
+    "publisher": "Paradox Interactive",
+    "release_date": "2012-02-14",
+    "rating": 9.0,
+    "price": 0,
+    "free": true,
+    "summary": "Guide a medieval dynasty through marriages, inheritance disputes and shifting alliances.",
+    "genres": [
+      "Strategy",
+      "Simulation",
+      "RPG",
+      "Sandbox",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/203770/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 235460,
+    "name": "METAL GEAR RISING: REVENGEANCE",
+    "developer": "PlatinumGames",
+    "publisher": "KONAMI",
+    "release_date": "2014-01-09",
+    "rating": 9.6,
+    "price": 29.99,
+    "free": false,
+    "summary": "Control Raiden in fast sword fights with a precision cutting system.",
+    "genres": [
+      "Action"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/235460/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 274170,
+    "name": "Hotline Miami 2: Wrong Number",
+    "developer": "Dennaton Games",
+    "publisher": "Devolver Digital",
+    "release_date": "2015-03-10",
+    "rating": 9.4,
+    "price": 14.99,
+    "free": false,
+    "summary": "Experience intersecting stories before and after the events of Hotline Miami.",
+    "genres": [
+      "Action",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/274170/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 205100,
+    "name": "Dishonored",
+    "developer": "Arkane Studios",
+    "publisher": "Bethesda Softworks",
+    "release_date": "2012-10-09",
+    "rating": 9.7,
+    "price": 9.99,
+    "free": false,
+    "summary": "Navigate Dunwall using stealth and supernatural powers as a framed royal protector.",
+    "genres": [
+      "Stealth",
+      "Action",
+      "Narrative",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/205100/cda53e309129308f348d792f5e13c96cd27336f0/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 349040,
+    "name": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4",
+    "developer": "CyberConnect2 Co. Ltd.",
+    "publisher": "BANDAI NAMCO Entertainment",
+    "release_date": "2016-02-04",
+    "rating": 9.1,
+    "price": 19.99,
+    "free": false,
+    "summary": "Replay decisive battles from the Fourth Great Ninja War in arena combat.",
+    "genres": [
+      "Action",
+      "Multiplayer",
+      "Adventure",
+      "Narrative"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/349040/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 2231450,
+    "name": "Pizza Tower",
+    "developer": "Tour De Pizza",
+    "publisher": "Tour De Pizza",
+    "release_date": "2023-01-26",
+    "rating": 9.8,
+    "price": 19.99,
+    "free": false,
+    "summary": "Race through sprawling levels as a pizza chef trying to protect his restaurant.",
+    "genres": [
+      "Platformer",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2231450/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1248130,
+    "name": "Farming Simulator 22",
+    "developer": "GIANTS Software",
+    "publisher": "GIANTS Software",
+    "release_date": "2021-11-22",
+    "rating": 9.3,
+    "price": 19.99,
+    "free": false,
+    "summary": "Cultivate fields, manage livestock and connect farms to production chains.",
+    "genres": [
+      "Simulation",
+      "Co-op",
+      "Multiplayer",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1248130/ec2f641f4a84f658682b38f53e4b7d83211b0226/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 359320,
+    "name": "Elite Dangerous",
+    "developer": "Frontier Developments",
+    "publisher": "Frontier Developments",
+    "release_date": "2015-04-02",
+    "rating": 7.6,
+    "price": 19.99,
+    "free": false,
+    "summary": "Pilot a starship across the Milky Way as a trader, explorer or combat specialist.",
+    "genres": [
+      "Open World",
+      "Simulation",
+      "MMO",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "MMO"
+    ],
+    "platforms": [
+      "PC",
+      "VR"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/359320/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 440900,
+    "name": "Conan Exiles Enhanced",
+    "developer": "Funcom",
+    "publisher": "Funcom",
+    "release_date": "2018-05-08",
+    "rating": 7.9,
+    "price": 39.99,
+    "free": false,
+    "summary": "Establish a stronghold and survive dangerous terrain in the Exiled Lands.",
+    "genres": [
+      "Survival",
+      "Open World",
+      "Simulation",
+      "Multiplayer",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/440900/ec7e04d5cc86f977d06ed4739d7c41037126445c/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 17390,
+    "name": "SPORE",
+    "developer": "Maxis™",
+    "publisher": "Electronic Arts",
+    "release_date": "2008-12-19",
+    "rating": 9.2,
+    "price": 19.99,
+    "free": false,
+    "summary": "Guide a species from microscopic life through civilization and space exploration.",
+    "genres": [
+      "Open World",
+      "Sandbox",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/17390/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 240720,
+    "name": "Getting Over It with Bennett Foddy",
+    "developer": "Bennett Foddy",
+    "publisher": "Bennett Foddy",
+    "release_date": "2017-12-06",
+    "rating": 8.2,
+    "price": 7.99,
+    "free": false,
+    "summary": "Scale a mountain of objects using only a long-handled hammer.",
+    "genres": [
+      "Horror",
+      "Platformer",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/240720/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 289650,
+    "name": "Assassin's Creed Unity",
+    "developer": "Ubisoft",
+    "publisher": "Ubisoft",
+    "release_date": "2014-11-11",
+    "rating": 7.7,
+    "price": 29.99,
+    "free": false,
+    "summary": "Explore revolutionary Paris as Arno uncovers a conspiracy surrounding his family.",
+    "genres": [
+      "Open World",
+      "Co-op",
+      "Stealth",
+      "Action",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/289650/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 750920,
+    "name": "Shadow of the Tomb Raider: Definitive Edition",
+    "developer": "Eidos-Montréal",
+    "publisher": "Crystal Dynamics",
+    "release_date": "2018-09-14",
+    "rating": 8.4,
+    "price": 39.99,
+    "free": false,
+    "summary": "Explore tombs and prevent a catastrophe in the final chapter of Lara's origin trilogy.",
+    "genres": [
+      "Adventure",
+      "Action",
+      "Open World",
+      "Narrative",
+      "Puzzle"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/750920/0049fe5f7e3fbeea9c1171ed491003342cfb448f/capsule_616x353_alt_assets_0.jpg"
+  },
+  {
+    "steam_id": 35140,
+    "name": "Batman: Arkham Asylum Game of the Year Edition",
+    "developer": "Rocksteady Studios",
+    "publisher": "WB Games",
+    "release_date": "2010-03-26",
+    "rating": 9.6,
+    "price": 19.99,
+    "free": false,
+    "summary": "Pursue the Joker through Arkham Asylum using detective work and close combat.",
+    "genres": [
+      "Action",
+      "Stealth",
+      "Adventure",
+      "Open World"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/35140/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 752590,
+    "name": "A Plague Tale: Innocence",
+    "developer": "Asobo Studio",
+    "publisher": "Focus Entertainment",
+    "release_date": "2019-05-14",
+    "rating": 9.3,
+    "price": 39.99,
+    "free": false,
+    "summary": "Guide two siblings past soldiers and rat swarms in plague-stricken France.",
+    "genres": [
+      "Narrative",
+      "Adventure",
+      "Stealth",
+      "Action"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 213670,
+    "name": "South Park: The Stick of Truth",
+    "developer": "Obsidian Entertainment",
+    "publisher": "Ubisoft",
+    "release_date": "2014-03-04",
+    "rating": 9.7,
+    "price": 29.99,
+    "free": false,
+    "summary": "Join a neighborhood fantasy war as the new kid in South Park.",
+    "genres": [
+      "RPG",
+      "Adventure",
+      "Action"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/213670/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 414340,
+    "name": "Hellblade: Senua's Sacrifice",
+    "developer": "Ninja Theory",
+    "publisher": "Ninja Theory",
+    "release_date": "2017-08-08",
+    "rating": 9.0,
+    "price": 29.99,
+    "free": false,
+    "summary": "Journey into Helheim with Senua through combat, puzzles and spatial sound.",
+    "genres": [
+      "Narrative",
+      "Adventure",
+      "Horror"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/414340/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 602960,
+    "name": "Barotrauma",
+    "developer": "FakeFish",
+    "publisher": "Daedalic Entertainment",
+    "release_date": "2023-03-13",
+    "rating": 9.3,
+    "price": 34.99,
+    "free": false,
+    "summary": "Operate a submarine beneath Europa's ice while managing leaks and alien encounters.",
+    "genres": [
+      "Co-op",
+      "Multiplayer",
+      "Survival",
+      "Horror",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/602960/909041e5e145d0f5df01ed9857593d19bfe453d2/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 212680,
+    "name": "FTL: Faster Than Light",
+    "developer": "Subset Games",
+    "publisher": "Subset Games",
+    "release_date": "2012-09-14",
+    "rating": 9.4,
+    "price": 9.99,
+    "free": false,
+    "summary": "Manage a starship crew and redirect power between systems while fleeing a rebel fleet.",
+    "genres": [
+      "Roguelike",
+      "Strategy",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/212680/b136d73a215d7aaba1026f0ac36015628b0d58cf/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1238860,
+    "name": "Battlefield 4",
+    "developer": "DICE",
+    "publisher": "Electronic Arts",
+    "release_date": "2020-06-11",
+    "rating": 8.4,
+    "price": 39.99,
+    "free": false,
+    "summary": "Battle across changing environments with infantry, aircraft and armored vehicles.",
+    "genres": [
+      "Multiplayer",
+      "FPS",
+      "Action",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1238860/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 241930,
+    "name": "Middle-earth: Shadow of Mordor",
+    "developer": "Monolith Productions",
+    "publisher": "Warner Bros. Interactive Entertainment",
+    "release_date": "2014-09-30",
+    "rating": 9.2,
+    "price": 19.99,
+    "free": false,
+    "summary": "Hunt orc captains who remember past encounters and rise through enemy ranks.",
+    "genres": [
+      "Open World",
+      "Action",
+      "Adventure",
+      "Stealth",
+      "RPG"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/241930/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 420530,
+    "name": "OneShot",
+    "developer": "Future Cat LLC",
+    "publisher": "KOMODO",
+    "release_date": "2016-12-09",
+    "rating": 9.8,
+    "price": 9.99,
+    "free": false,
+    "summary": "Help Niko carry a replacement sun across a world on the verge of collapse.",
+    "genres": [
+      "Narrative",
+      "Indie",
+      "Puzzle",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/420530/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 629730,
+    "name": "Blade and Sorcery",
+    "developer": "WarpFrog",
+    "publisher": "WarpFrog",
+    "release_date": "2024-06-17",
+    "rating": 9.6,
+    "price": 29.99,
+    "free": false,
+    "summary": "Experiment with physics-based melee combat and magic in virtual reality.",
+    "genres": [
+      "Sandbox",
+      "Action"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC",
+      "VR"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/629730/629139adbf3935279dd5e565940a7a78f54bb7d4/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 728880,
+    "name": "Overcooked! 2",
+    "developer": "Ghost Town Games Ltd.",
+    "publisher": "Team17",
+    "release_date": "2018-08-07",
+    "rating": 9.0,
+    "price": 24.99,
+    "free": false,
+    "summary": "Coordinate cooking and deliveries in kitchens that change beneath your feet.",
+    "genres": [
+      "Multiplayer",
+      "Co-op",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/728880/d589548e5ab1c6fdbe74875dc558d14488399bd3/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 246620,
+    "name": "Plague Inc: Evolved",
+    "developer": "Ndemic Creations",
+    "publisher": "Ndemic Creations",
+    "release_date": "2016-02-18",
+    "rating": 9.4,
+    "price": 14.99,
+    "free": false,
+    "summary": "Manage an evolving fictional disease in a global strategy simulation.",
+    "genres": [
+      "Strategy",
+      "Simulation",
+      "Indie",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/246620/6ed6c5774070784cfbc87ea7c534bb44eb37ab42/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 389730,
+    "name": "TEKKEN 7",
+    "developer": "BANDAI NAMCO Studios Inc.",
+    "publisher": "BANDAI NAMCO Entertainment",
+    "release_date": "2017-06-01",
+    "rating": 8.3,
+    "price": 39.99,
+    "free": false,
+    "summary": "Learn character-specific combos and resolve a long-running Mishima family feud.",
+    "genres": [
+      "Action",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/389730/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 500,
+    "name": "Left 4 Dead",
+    "developer": "Valve",
+    "publisher": "Valve",
+    "release_date": "2008-11-18",
+    "rating": 9.6,
+    "price": 9.99,
+    "free": false,
+    "summary": "Four survivors work together to reach safety through unpredictable infected hordes.",
+    "genres": [
+      "Co-op",
+      "Multiplayer",
+      "FPS",
+      "Action",
+      "Horror"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/500/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 231430,
+    "name": "Company of Heroes 2",
+    "developer": "Relic Entertainment",
+    "publisher": "Relic Entertainment",
+    "release_date": "2013-06-25",
+    "rating": 8.0,
+    "price": 19.99,
+    "free": false,
+    "summary": "Capture strategic points and manage squads across the Eastern Front.",
+    "genres": [
+      "Strategy",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/231430/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1250410,
+    "name": "Microsoft Flight Simulator (2020) 40th Anniversary Edition",
+    "developer": "Asobo Studio",
+    "publisher": "Xbox Game Studios",
+    "release_date": "2020-08-18",
+    "rating": 7.8,
+    "price": 59.99,
+    "free": false,
+    "summary": "Fly aircraft across a recreation of Earth with changing weather and navigation conditions.",
+    "genres": [
+      "Simulation",
+      "Multiplayer",
+      "Open World"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer"
+    ],
+    "platforms": [
+      "PC",
+      "VR"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1250410/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1371980,
+    "name": "No Rest for the Wicked",
+    "developer": "Moon Studios GmbH",
+    "publisher": "Moon Studios GmbH",
+    "release_date": "2024-04-18",
+    "rating": 8.0,
+    "price": 39.99,
+    "free": false,
+    "summary": "Explore the island of Sacra through deliberate combat and a struggling settlement.",
+    "genres": [
+      "RPG",
+      "Co-op",
+      "Open World"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1371980/05ce6d495f248d8e4d6419b93f531537183118d1/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 238460,
+    "name": "BattleBlock Theater",
+    "developer": "The Behemoth",
+    "publisher": "The Behemoth",
+    "release_date": "2014-05-15",
+    "rating": 9.7,
+    "price": 14.99,
+    "free": false,
+    "summary": "Rescue friends by navigating deadly stage performances in a theater run by cats.",
+    "genres": [
+      "Co-op",
+      "Platformer",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/238460/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 493340,
+    "name": "Planet Coaster",
+    "developer": "Frontier Developments",
+    "publisher": "Frontier Developments",
+    "release_date": "2016-11-17",
+    "rating": 9.1,
+    "price": 44.99,
+    "free": false,
+    "summary": "Design roller coasters and manage the finances of a custom theme park.",
+    "genres": [
+      "Simulation",
+      "Sandbox",
+      "Strategy"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/493340/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 234140,
+    "name": "Mad Max",
+    "developer": "Avalanche Studios",
+    "publisher": "Warner Bros. Games",
+    "release_date": "2015-09-01",
+    "rating": 9.1,
+    "price": 19.99,
+    "free": false,
+    "summary": "Build a powerful vehicle and search the wasteland for parts and fuel.",
+    "genres": [
+      "Open World",
+      "Action",
+      "Survival",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/234140/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 233450,
+    "name": "Prison Architect",
+    "developer": "Introversion Software",
+    "publisher": "Paradox Interactive",
+    "release_date": "2015-10-06",
+    "rating": 8.8,
+    "price": 29.99,
+    "free": false,
+    "summary": "Plan cell blocks, staffing and daily routines for a correctional facility.",
+    "genres": [
+      "Simulation",
+      "Sandbox",
+      "Strategy"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/233450/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 33230,
+    "name": "Assassin's Creed 2",
+    "developer": "Ubisoft Montreal",
+    "publisher": "Ubisoft",
+    "release_date": "2010-03-09",
+    "rating": 8.9,
+    "price": 19.99,
+    "free": false,
+    "summary": "Follow Ezio's search for justice across Renaissance Italy.",
+    "genres": [
+      "Action",
+      "Open World",
+      "Stealth",
+      "Adventure",
+      "Narrative"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/33230/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 779340,
+    "name": "Total War: THREE KINGDOMS",
+    "developer": "CREATIVE ASSEMBLY",
+    "publisher": "SEGA",
+    "release_date": "2019-05-23",
+    "rating": 8.2,
+    "price": 39.99,
+    "free": false,
+    "summary": "Unite competing factions through diplomacy and real-time battles in ancient China.",
+    "genres": [
+      "Strategy",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/779340/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 568220,
+    "name": "Lobotomy Corporation | Monster Management Simulation",
+    "developer": "ProjectMoon",
+    "publisher": "ProjectMoon",
+    "release_date": "2018-04-09",
+    "rating": 9.4,
+    "price": 24.99,
+    "free": false,
+    "summary": "Manage employees responsible for containing strange creatures and collecting energy.",
+    "genres": [
+      "Simulation",
+      "Narrative",
+      "Horror",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/568220/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 319510,
+    "name": "Five Nights at Freddy's",
+    "developer": "Scott Cawthon",
+    "publisher": "Scott Cawthon",
+    "release_date": "2014-08-19",
+    "rating": 9.4,
+    "price": 4.99,
+    "free": false,
+    "summary": "Monitor security cameras and ration power during a haunted restaurant's night shift.",
+    "genres": [
+      "Horror",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/319510/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 414700,
+    "name": "Outlast 2",
+    "developer": "Red Barrels",
+    "publisher": "Red Barrels",
+    "release_date": "2017-04-25",
+    "rating": 9.0,
+    "price": 19.99,
+    "free": false,
+    "summary": "Search for a missing journalist in an isolated Arizona settlement.",
+    "genres": [
+      "Horror",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/414700/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 206420,
+    "name": "Saints Row IV: Re-Elected",
+    "developer": "Deep Silver Volition",
+    "publisher": "Deep Silver",
+    "release_date": "2013-08-20",
+    "rating": 8.7,
+    "price": 19.99,
+    "free": false,
+    "summary": "Use superpowers to fight an alien invasion inside a simulated city.",
+    "genres": [
+      "Open World",
+      "Action",
+      "Co-op",
+      "TPS",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/206420/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 678950,
+    "name": "DRAGON BALL FighterZ",
+    "developer": "Arc System Works",
+    "publisher": "Bandai Namco Entertainment",
+    "release_date": "2018-01-26",
+    "rating": 9.0,
+    "price": 59.99,
+    "free": false,
+    "summary": "Build a team of three fighters and chain assists into fast aerial combos.",
+    "genres": [
+      "Action",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/678950/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 573090,
+    "name": "Stormworks: Build and Rescue",
+    "developer": "Geometa",
+    "publisher": "Geometa",
+    "release_date": "2020-09-17",
+    "rating": 9.0,
+    "price": 24.99,
+    "free": false,
+    "summary": "Engineer rescue vehicles and deploy them in challenging weather conditions.",
+    "genres": [
+      "Sandbox",
+      "Simulation",
+      "Open World"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/573090/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 2567870,
+    "name": "Chained Together",
+    "developer": "Anegar Games",
+    "publisher": "Secret Mode",
+    "release_date": "2024-06-19",
+    "rating": 8.9,
+    "price": 4.99,
+    "free": false,
+    "summary": "Coordinate jumps with linked teammates while climbing out of a fiery underworld.",
+    "genres": [
+      "Co-op",
+      "Adventure",
+      "Platformer",
+      "Multiplayer",
+      "Puzzle"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2567870/18a044f0a6dfa346a9550fdd6abb08f12cea7c73/capsule_616x353_alt_assets_2.jpg"
+  },
+  {
+    "steam_id": 1206560,
+    "name": "WorldBox - God Simulator",
+    "developer": "Maxim Karpenko",
+    "publisher": "Maxim Karpenko",
+    "release_date": "2021-12-02",
+    "rating": 9.5,
+    "price": 19.99,
+    "free": false,
+    "summary": "Shape a living world and observe civilizations grow, compete and collapse.",
+    "genres": [
+      "Sandbox",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1206560/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 312660,
+    "name": "Sniper Elite 4",
+    "developer": "Rebellion",
+    "publisher": "Rebellion",
+    "release_date": "2017-02-14",
+    "rating": 9.1,
+    "price": 59.99,
+    "free": false,
+    "summary": "Traverse open environments in wartime Italy as an Allied marksman.",
+    "genres": [
+      "Action",
+      "Multiplayer",
+      "Stealth",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/312660/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 495420,
+    "name": "State of Decay 2: Juggernaut Edition",
+    "developer": "Undead Labs",
+    "publisher": "Secret Mode",
+    "release_date": "2020-03-13",
+    "rating": 8.3,
+    "price": 29.99,
+    "free": false,
+    "summary": "Build a survivor community and manage scarce supplies during a zombie outbreak.",
+    "genres": [
+      "Survival",
+      "Open World",
+      "Multiplayer",
+      "Co-op",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/495420/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 424840,
+    "name": "Little Nightmares",
+    "developer": "Tarsier Studios",
+    "publisher": "BANDAI NAMCO Entertainment",
+    "release_date": "2017-04-27",
+    "rating": 9.4,
+    "price": 19.99,
+    "free": false,
+    "summary": "Guide Six through oversized rooms filled with grotesque inhabitants aboard the Maw.",
+    "genres": [
+      "Horror",
+      "Adventure",
+      "Puzzle",
+      "Indie",
+      "Narrative"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/424840/313e41c0f92d330ee9142518809e0ea8a0398cb0/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 265930,
+    "name": "Goat Simulator",
+    "developer": "Coffee Stain Studios",
+    "publisher": "Coffee Stain Publishing",
+    "release_date": "2014-04-01",
+    "rating": 9.0,
+    "price": 9.99,
+    "free": false,
+    "summary": "Cause improbable accidents as a goat in a physics playground.",
+    "genres": [
+      "Simulation",
+      "Open World",
+      "Sandbox",
+      "Indie",
+      "Action"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/265930/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1290000,
+    "name": "PowerWash Simulator",
+    "developer": "FuturLab",
+    "publisher": "FuturLab",
+    "release_date": "2022-07-14",
+    "rating": 9.6,
+    "price": 24.99,
+    "free": false,
+    "summary": "Clean vehicles and buildings with a selection of nozzles and detergents.",
+    "genres": [
+      "Simulation",
+      "Multiplayer",
+      "Sandbox",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1290000/0184e192ea58230dd82aa8aed8134be3ed8fc4c2/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 204100,
+    "name": "Max Payne 3",
+    "developer": "Rockstar Studios",
+    "publisher": "Rockstar Games",
+    "release_date": "2012-06-01",
+    "rating": 8.7,
+    "price": 19.99,
+    "free": false,
+    "summary": "Follow a troubled bodyguard through a kidnapping case in São Paulo.",
+    "genres": [
+      "Action",
+      "TPS",
+      "Narrative",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/204100/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1621690,
+    "name": "Core Keeper",
+    "developer": "Pugstorm",
+    "publisher": "Fireshine Games",
+    "release_date": "2024-08-27",
+    "rating": 9.2,
+    "price": 19.99,
+    "free": false,
+    "summary": "Dig through underground biomes and build a base around a mysterious ancient core.",
+    "genres": [
+      "Open World",
+      "Survival",
+      "Multiplayer",
+      "Sandbox",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1621690/6c48cd5936a869e796c0cf817f3851f327131d21/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 214950,
+    "name": "Total War: ROME II - Emperor Edition",
+    "developer": "CREATIVE ASSEMBLY",
+    "publisher": "SEGA",
+    "release_date": "2013-09-02",
+    "rating": 8.7,
+    "price": 29.99,
+    "free": false,
+    "summary": "Lead an ancient power through empire management and large real-time battles.",
+    "genres": [
+      "Strategy",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/214950/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 274190,
+    "name": "Broforce",
+    "developer": "Free Lives",
+    "publisher": "Devolver Digital",
+    "release_date": "2015-10-15",
+    "rating": 9.6,
+    "price": 14.99,
+    "free": false,
+    "summary": "Break through destructible terrain with a roster of action movie parodies.",
+    "genres": [
+      "Action",
+      "Co-op",
+      "Platformer",
+      "Multiplayer",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/274190/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 285900,
+    "name": "Gang Beasts",
+    "developer": "Boneloaf",
+    "publisher": "Boneloaf",
+    "release_date": "2017-12-12",
+    "rating": 8.6,
+    "price": 19.99,
+    "free": false,
+    "summary": "Wrestle opponents across precarious industrial stages with floppy physics-driven characters.",
+    "genres": [
+      "Multiplayer",
+      "Co-op",
+      "Action",
+      "Indie"
+    ],
+    "modes": [
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/285900/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1147560,
+    "name": "Skul: The Hero Slayer",
+    "developer": "SOUTHPAW GAMES",
+    "publisher": "NEOWIZ",
+    "release_date": "2021-01-20",
+    "rating": 9.3,
+    "price": 19.99,
+    "free": false,
+    "summary": "Swap skulls to change combat abilities while rescuing the Demon King.",
+    "genres": [
+      "Indie",
+      "Action",
+      "Roguelike",
+      "Roguelite",
+      "Platformer"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1147560/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 203140,
+    "name": "Hitman: Absolution",
+    "developer": "Io-Interactive A/S",
+    "publisher": "Io-Interactive A/S",
+    "release_date": "2012-11-20",
+    "rating": 9.3,
+    "price": 19.99,
+    "free": false,
+    "summary": "Follow Agent 47 as he protects a girl tied to his former employers.",
+    "genres": [
+      "Stealth",
+      "Action",
+      "TPS",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/203140/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1562430,
+    "name": "DREDGE",
+    "developer": "Black Salt Games",
+    "publisher": "Team17",
+    "release_date": "2023-03-30",
+    "rating": 9.5,
+    "price": 24.99,
+    "free": false,
+    "summary": "Fish by day and investigate eerie coastal waters after dark.",
+    "genres": [
+      "Open World",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1562430/fa9f07e78fb13a2f467f22716e2ea7235d8b371e/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 55230,
+    "name": "Saints Row: The Third",
+    "developer": "Volition",
+    "publisher": "Deep Silver",
+    "release_date": "2011-11-15",
+    "rating": 9.5,
+    "price": 9.99,
+    "free": false,
+    "summary": "Take control of Steelport by challenging rival gangs in an over-the-top open world.",
+    "genres": [
+      "Open World",
+      "Action",
+      "Co-op",
+      "TPS",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/55230/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1260320,
+    "name": "Party Animals",
+    "developer": "Recreate Games",
+    "publisher": "Source Technology",
+    "release_date": "2023-09-20",
+    "rating": 8.1,
+    "price": 19.99,
+    "free": false,
+    "summary": "Compete as playful animals in physics-driven brawls and team challenges.",
+    "genres": [
+      "Multiplayer",
+      "Co-op",
+      "Action"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1260320/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 466560,
+    "name": "Northgard: Definitive Edition",
+    "developer": "Shiro Games",
+    "publisher": "Shiro Games",
+    "release_date": "2018-03-07",
+    "rating": 8.5,
+    "price": 34.99,
+    "free": false,
+    "summary": "Lead a Viking clan through harsh winters and competition for territory.",
+    "genres": [
+      "Strategy",
+      "Simulation",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/466560/21cbf6deabc44e28f6560c384613bf9e09dbf049/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 346010,
+    "name": "Besiege",
+    "developer": "Spiderling Studios",
+    "publisher": "Spiderling Studios",
+    "release_date": "2020-02-18",
+    "rating": 9.5,
+    "price": 14.99,
+    "free": false,
+    "summary": "Build mechanical siege engines and test them against destructible targets.",
+    "genres": [
+      "Simulation",
+      "Sandbox",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "PvE"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/346010/3dd4102cace20931d7ec1a0ffcb92474df2736c6/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 282140,
+    "name": "SOMA",
+    "developer": "Frictional Games",
+    "publisher": "Frictional Games",
+    "release_date": "2015-09-22",
+    "rating": 9.5,
+    "price": 29.99,
+    "free": false,
+    "summary": "Explore an underwater research facility and confront questions about identity and consciousness.",
+    "genres": [
+      "Horror",
+      "Narrative"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/282140/82afd3490c20c764eaf6a798869ce13a39e31f5c/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 312520,
+    "name": "Rain World",
+    "developer": "Videocult",
+    "publisher": "Akupara Games",
+    "release_date": "2017-03-28",
+    "rating": 9.3,
+    "price": 24.99,
+    "free": false,
+    "summary": "Forage for food and evade predators before torrential rain floods the landscape.",
+    "genres": [
+      "Survival",
+      "Indie",
+      "Platformer",
+      "Open World"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/312520/dd842b4664f2ff196084980f4022c0c861930e7e/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 409710,
+    "name": "BioShock: Legacy Edition",
+    "developer": "2K Boston",
+    "publisher": "2K",
+    "release_date": "2016-09-15",
+    "rating": 8.3,
+    "price": 19.99,
+    "free": false,
+    "summary": "Explore the underwater city of Rapture and combine unusual powers with conventional weapons.",
+    "genres": [
+      "FPS",
+      "Narrative",
+      "Horror",
+      "Action"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/409710/7870b880a8eaaefae3a87f0a4dfb787929809b6e/capsule_616x353_alt_assets_0.jpg"
+  },
+  {
+    "steam_id": 431240,
+    "name": "Golf With Your Friends",
+    "developer": "Blacklight Interactive",
+    "publisher": "Team17",
+    "release_date": "2020-05-19",
+    "rating": 8.8,
+    "price": 14.99,
+    "free": false,
+    "summary": "Play miniature golf with friends across obstacle-filled themed courses.",
+    "genres": [
+      "Multiplayer",
+      "Sports",
+      "Indie",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/431240/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 286160,
+    "name": "Tabletop Simulator",
+    "developer": "Berserk Games",
+    "publisher": "Berserk Games",
+    "release_date": "2015-06-05",
+    "rating": 8.7,
+    "price": 19.99,
+    "free": false,
+    "summary": "Gather around a virtual table to play and customize board and card games.",
+    "genres": [
+      "Multiplayer",
+      "Simulation",
+      "Sandbox",
+      "Card Game"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC",
+      "VR"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/286160/7fcc3151611eb2ec42c60ec723a50c6817b68532/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1790600,
+    "name": "DRAGON BALL: Sparking! ZERO",
+    "developer": "Spike Chunsoft Co., Ltd.",
+    "publisher": "Bandai Namco Entertainment",
+    "release_date": "2024-10-10",
+    "rating": 8.6,
+    "price": 49.99,
+    "free": false,
+    "summary": "Recreate battles across Dragon Ball storylines in destructible three-dimensional arenas.",
+    "genres": [
+      "Multiplayer",
+      "Action"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1790600/dd58a5788c333cf0ebb5743e32fb716448e28cb0/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 21690,
+    "name": "Resident Evil 5",
+    "developer": "Capcom",
+    "publisher": "Capcom",
+    "release_date": "2009-09-15",
+    "rating": 8.7,
+    "price": 19.99,
+    "free": false,
+    "summary": "Investigate a biological outbreak as Chris and Sheva in a cooperative campaign.",
+    "genres": [
+      "Co-op",
+      "Action",
+      "Horror",
+      "TPS",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21690/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1465360,
+    "name": "SnowRunner",
+    "developer": "Saber Interactive",
+    "publisher": "Focus Entertainment",
+    "release_date": "2021-05-17",
+    "rating": 9.0,
+    "price": 29.99,
+    "free": false,
+    "summary": "Transport heavy cargo through mud, snow and flooded roads.",
+    "genres": [
+      "Simulation",
+      "Multiplayer",
+      "Adventure",
+      "Open World",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1465360/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1139900,
+    "name": "Ghostrunner",
+    "developer": "One More Level",
+    "publisher": "505 Games",
+    "release_date": "2020-10-27",
+    "rating": 9.1,
+    "price": 29.99,
+    "free": false,
+    "summary": "Climb a cyberpunk tower using wall runs, precise sword strikes and rapid retries.",
+    "genres": [
+      "Action"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1139900/60f0924935dd337bb0a023558939b29aa666d168/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 201810,
+    "name": "Wolfenstein: The New Order",
+    "developer": "MachineGames",
+    "publisher": "Bethesda Softworks",
+    "release_date": "2014-05-20",
+    "rating": 9.1,
+    "price": 19.99,
+    "free": false,
+    "summary": "Fight a resistance campaign in an alternate 1960s Europe.",
+    "genres": [
+      "FPS",
+      "Action",
+      "Narrative"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/201810/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1384160,
+    "name": "GUILTY GEAR -STRIVE-",
+    "developer": "Arc System Works",
+    "publisher": "Arc System Works",
+    "release_date": "2021-06-11",
+    "rating": 8.8,
+    "price": 39.99,
+    "free": false,
+    "summary": "Master distinctive fighters and break arena walls in stylized two-dimensional duels.",
+    "genres": [
+      "Action",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1384160/afcff58fe1a74d08510cb10518f5a76845bed87e/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 10090,
+    "name": "Call of Duty: World at War",
+    "developer": "Treyarch",
+    "publisher": "Activision",
+    "release_date": "2008-11-18",
+    "rating": 9.2,
+    "price": 19.99,
+    "free": false,
+    "summary": "Experience World War II campaigns in the Pacific and on the Eastern Front.",
+    "genres": [
+      "FPS",
+      "Multiplayer",
+      "Action",
+      "Co-op"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/10090/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1364780,
+    "name": "Street Fighter 6",
+    "developer": "CAPCOM Co., Ltd.",
+    "publisher": "CAPCOM Co., Ltd.",
+    "release_date": "2023-06-02",
+    "rating": 8.0,
+    "price": 39.99,
+    "free": false,
+    "summary": "Create a fighter for World Tour or compete in head-to-head matches.",
+    "genres": [
+      "Action",
+      "Multiplayer",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1364780/a98f033cbda5b71dbd8db735808aaf232cf587dd/capsule_616x353_alt_assets_21.jpg"
+  },
+  {
+    "steam_id": 1657630,
+    "name": "Slime Rancher 2",
+    "developer": "Monomi Park",
+    "publisher": "Monomi Park",
+    "release_date": "2025-09-23",
+    "rating": 9.4,
+    "price": 29.99,
+    "free": false,
+    "summary": "Explore Rainbow Island and raise new varieties of slimes.",
+    "genres": [
+      "Open World",
+      "Adventure",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1657630/465c937863aa44e44ad903a89f23e7b508041546/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 427410,
+    "name": "Abiotic Factor",
+    "developer": "Deep Field Games",
+    "publisher": "Playstack",
+    "release_date": "2025-07-22",
+    "rating": 9.5,
+    "price": 34.99,
+    "free": false,
+    "summary": "Turn a research facility into a survival base with a team of stranded scientists.",
+    "genres": [
+      "Survival",
+      "Co-op",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/427410/af6d67719b89a402797535e9b8ec87d76fe58f79/capsule_616x353_alt_assets_7.jpg"
+  },
+  {
+    "steam_id": 108710,
+    "name": "Alan Wake",
+    "developer": "Remedy Entertainment",
+    "publisher": "Remedy Entertainment",
+    "release_date": "2012-02-16",
+    "rating": 8.9,
+    "price": 14.99,
+    "free": false,
+    "summary": "Search for a missing spouse as pages from a thriller come to life.",
+    "genres": [
+      "Action",
+      "Horror",
+      "Narrative",
+      "Adventure"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/108710/85e8cf6980c2dec883742e4d35997a05ad4f5237/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 253230,
+    "name": "A Hat in Time",
+    "developer": "Gears for Breakfast",
+    "publisher": "Gears for Breakfast",
+    "release_date": "2017-10-05",
+    "rating": 9.7,
+    "price": 29.99,
+    "free": false,
+    "summary": "Collect magical hats and recover scattered time pieces across colorful worlds.",
+    "genres": [
+      "Platformer",
+      "Adventure",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/253230/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 209000,
+    "name": "Batman: Arkham Origins",
+    "developer": "WB Games Montreal",
+    "publisher": "Warner Bros. Interactive Entertainment",
+    "release_date": "2013-10-25",
+    "rating": 9.0,
+    "price": 19.99,
+    "free": false,
+    "summary": "Investigate a bounty on Batman during a snowy Christmas Eve in Gotham.",
+    "genres": [
+      "Action",
+      "Open World",
+      "Adventure",
+      "Stealth",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/209000/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 502500,
+    "name": "ACE COMBAT 7: SKIES UNKNOWN",
+    "developer": "Bandai Namco Studios Inc.",
+    "publisher": "Bandai Namco Entertainment",
+    "release_date": "2019-01-31",
+    "rating": 8.7,
+    "price": 59.99,
+    "free": false,
+    "summary": "Pilot fighter aircraft through aerial battles shaped by clouds and changing weather.",
+    "genres": [
+      "Action",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "PvP"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/502500/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 221040,
+    "name": "Resident Evil 6",
+    "developer": "Capcom",
+    "publisher": "Capcom",
+    "release_date": "2013-03-21",
+    "rating": 7.7,
+    "price": 19.99,
+    "free": false,
+    "summary": "Follow interlocking campaigns as several teams respond to a worldwide outbreak.",
+    "genres": [
+      "Action",
+      "Co-op",
+      "TPS",
+      "Horror",
+      "Multiplayer"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/221040/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1369630,
+    "name": "ENDER LILIES: Quietus of the Knights",
+    "developer": "Live Wire",
+    "publisher": "Binary Haze Interactive",
+    "release_date": "2021-06-21",
+    "rating": 9.3,
+    "price": 24.99,
+    "free": false,
+    "summary": "Purify fallen knights and summon their abilities in a rain-soaked kingdom.",
+    "genres": [
+      "Metroidvania",
+      "Indie"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1369630/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 243470,
+    "name": "Watch Dogs",
+    "developer": "Ubisoft",
+    "publisher": "Ubisoft",
+    "release_date": "2014-05-26",
+    "rating": 8.0,
+    "price": 19.99,
+    "free": false,
+    "summary": "Manipulate Chicago's connected infrastructure while investigating a family tragedy.",
+    "genres": [
+      "Open World",
+      "Action",
+      "Multiplayer",
+      "Adventure",
+      "Stealth"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/243470/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 617290,
+    "name": "Remnant: From the Ashes",
+    "developer": "Gunfire Games",
+    "publisher": "Arc Games",
+    "release_date": "2019-08-20",
+    "rating": 8.4,
+    "price": 39.99,
+    "free": false,
+    "summary": "Travel between worlds to fight the Root in a cooperative action RPG.",
+    "genres": [
+      "Action",
+      "Co-op",
+      "RPG",
+      "Adventure",
+      "TPS"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/617290/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 493520,
+    "name": "GTFO",
+    "developer": "10 Chambers",
+    "publisher": "10 Chambers",
+    "release_date": "2021-12-10",
+    "rating": 8.6,
+    "price": 39.99,
+    "free": false,
+    "summary": "Coordinate a team of prisoners through dark industrial expeditions with limited supplies.",
+    "genres": [
+      "Co-op",
+      "Horror",
+      "FPS",
+      "Multiplayer",
+      "Action"
+    ],
+    "modes": [
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/493520/1f73e0a96f592c76f7140cce484901cc0baf5eca/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 386940,
+    "name": "Ultimate Chicken Horse",
+    "developer": "Clever Endeavour Games",
+    "publisher": "Clever Endeavour Games",
+    "release_date": "2016-03-04",
+    "rating": 9.5,
+    "price": 14.99,
+    "free": false,
+    "summary": "Build an obstacle course one piece at a time while racing friends to the finish.",
+    "genres": [
+      "Multiplayer",
+      "Platformer"
+    ],
+    "modes": [
+      "Multiplayer",
+      "Co-op",
+      "PvP",
+      "Local Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/386940/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 1129580,
+    "name": "Medieval Dynasty",
+    "developer": "Render Cube",
+    "publisher": "Toplitz Productions",
+    "release_date": "2021-09-23",
+    "rating": 9.0,
+    "price": 34.99,
+    "free": false,
+    "summary": "Establish a family and build a medieval settlement that can outlive its founder.",
+    "genres": [
+      "Simulation",
+      "Multiplayer",
+      "Survival",
+      "Co-op",
+      "Open World"
+    ],
+    "modes": [
+      "Single Player",
+      "Multiplayer",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1129580/cbad62b87f298de83fcb877b76b2c70d576f462e/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 644930,
+    "name": "They Are Billions",
+    "developer": "Numantian Games",
+    "publisher": "Numantian Games",
+    "release_date": "2019-06-18",
+    "rating": 8.5,
+    "price": 29.99,
+    "free": false,
+    "summary": "Defend a growing steampunk settlement against vast hordes of infected enemies.",
+    "genres": [
+      "Strategy",
+      "Survival",
+      "Simulation"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/644930/capsule_616x353.jpg"
+  },
+  {
+    "steam_id": 621060,
+    "name": "PC Building Simulator",
+    "developer": "Claudiu Kiss",
+    "publisher": "The Irregular Corporation",
+    "release_date": "2019-01-29",
+    "rating": 9.3,
+    "price": 19.99,
+    "free": false,
+    "summary": "Diagnose faults, replace components and assemble custom gaming computers.",
+    "genres": [
+      "Simulation",
+      "Sandbox"
+    ],
+    "modes": [
+      "Single Player"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/621060/capsule_616x353.jpg"
+  }
+]

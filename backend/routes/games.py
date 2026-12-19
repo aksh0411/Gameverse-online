@@ -2,71 +2,83 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File, Form
 from database import get_db
 from auth import get_current_admin
-import psycopg
 import os
-import shutil
 import json
 import base64
-import time
 
-def process_cover_image(
-    cover_image: Optional[UploadFile],
-    cover_image_url: Optional[str],
-    game_name: str,
-    game_id: Optional[int] = None
-) -> Optional[str]:
-    # 1. If explicit URL provided, prioritize it
-    if cover_image_url and cover_image_url.strip():
-        return cover_image_url.strip()
+from io import BytesIO
+from pathlib import Path
+from urllib.parse import urlsplit
+from uuid import uuid4
+import re
+from PIL import Image, ImageOps
+from pydantic import BaseModel
 
-    # 2. If no file uploaded (or empty filename), return None
-    if not cover_image or not getattr(cover_image, 'filename', None):
-        return None
 
-    # Determine static images directory (public/static/images preferred over frontend/static/images)
-    project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    img_dir = os.path.join(project_root, "public", "static", "images")
-    if not os.path.exists(os.path.dirname(img_dir)):
-        img_dir = os.path.join(project_root, "frontend", "static", "images")
+MAX_COVER_BYTES = 5 * 1024 * 1024
+COVER_DIR = Path(__file__).resolve().parents[2] / "public/static/images"
 
-    file_ext = os.path.splitext(cover_image.filename)[1].lower() or ".jpg"
-    safe_name = game_name.replace(' ', '_').lower()
-    suffix = f"_{game_id}" if game_id else f"_{int(time.time())}"
-    file_name = f"{safe_name}{suffix}{file_ext}"
-    full_path = os.path.join(img_dir, file_name)
 
-    try:
-        os.makedirs(img_dir, exist_ok=True)
-        with open(full_path, "wb") as buffer:
-            shutil.copyfileobj(cover_image.file, buffer)
-        return f"/static/images/{file_name}"
-    except (OSError, PermissionError) as fs_err:
-        # Read-only filesystem (e.g. Vercel Serverless / AWS Lambda)
-        # Resize with Pillow to a compact thumbnail, then base64-encode for DB storage
+def process_cover_image(cover_image: Optional[UploadFile], cover_image_url: Optional[str]) -> Optional[str]:
+    if not cover_image or not cover_image.filename:
+        url = (cover_image_url or "").strip()
+        if not url:
+            return None
         try:
-            cover_image.file.seek(0)
-            file_bytes = cover_image.file.read()
-            if file_bytes:
-                from io import BytesIO
-                try:
-                    from PIL import Image as PILImage
-                    buf_in = BytesIO(file_bytes)
-                    img = PILImage.open(buf_in)
-                    img = img.convert("RGB")
-                    # Resize to max 400x600 keeping aspect ratio (portrait game covers)
-                    img.thumbnail((360, 540), PILImage.LANCZOS)
-                    buf_out = BytesIO()
-                    img.save(buf_out, format="JPEG", quality=70, optimize=True)
-                    file_bytes = buf_out.getvalue()
-                except Exception as pil_err:
-                    # Pillow unavailable or corrupt image — fall through with raw bytes
-                    print(f"Pillow resize failed, using raw bytes: {pil_err}")
-                content_type = "image/jpeg"
-                b64_str = base64.b64encode(file_bytes).decode('utf-8')
-                return f"data:{content_type};base64,{b64_str}"
-        except Exception as b64_err:
-            print(f"Error encoding image to base64: {b64_err}")
-        return "/static/images/game_1.png"
+            parsed = urlsplit(url)
+            if len(url) <= 2048 and parsed.scheme in ("https", "http") and parsed.hostname:
+                return url
+        except ValueError:
+            pass
+        if re.fullmatch(r"(?:/?static/images/)?[\w -]+\.(?:jpe?g|png|webp)", url, re.I):
+            return url
+        raise HTTPException(422, "Use an HTTP(S) cover URL or a local image filename")
+
+    raw = cover_image.file.read(MAX_COVER_BYTES + 1)
+    if len(raw) > MAX_COVER_BYTES:
+        raise HTTPException(413, "Cover image exceeds 5 MiB")
+    try:
+        with Image.open(BytesIO(raw), formats=("JPEG", "PNG", "WEBP")) as source:
+            if source.width * source.height > 16_000_000 or getattr(source, 'is_animated', False):
+                raise HTTPException(422, "Use a still image up to 16 megapixels")
+            image = ImageOps.exif_transpose(source).convert("RGB")
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise HTTPException(422, "Use a valid JPEG, PNG or WebP image") from exc
+
+    image.thumbnail((1200, 1800), Image.Resampling.LANCZOS)
+    filename = f"{uuid4().hex}.webp"
+    if not os.getenv("VERCEL"):
+        try:
+            COVER_DIR.mkdir(parents=True, exist_ok=True)
+            image.save(COVER_DIR / filename, format="WEBP", quality=88)
+            return f"/static/images/{filename}"
+        except OSError:
+            pass
+    # Serverless deployments cannot persist files in the static asset folder.
+    image.thumbnail((600, 900), Image.Resampling.LANCZOS)
+    buf = BytesIO()
+    image.save(buf, format="WEBP", quality=82)
+    return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+def parse_ids(raw: str) -> list[int]:
+    try:
+        values = json.loads(raw)
+    except ValueError as exc:
+        raise HTTPException(422, "Invalid list of IDs") from exc
+    if not isinstance(values, list) or any(type(v) is not int or v < 1 for v in values):
+        raise HTTPException(422, "Expected a list of positive IDs")
+    return list(dict.fromkeys(values))
+
+
+def parse_requirements(raw: str) -> dict:
+    try:
+        values = json.loads(raw)
+    except ValueError as exc:
+        raise HTTPException(422, "Invalid system requirements") from exc
+    if not isinstance(values, dict) or any(isinstance(v, (list, dict)) for v in values.values()):
+        raise HTTPException(422, "Expected system requirements as an object")
+    return values
+
 
 router = APIRouter(prefix="/api/games", tags=["Games"])
 
@@ -86,7 +98,7 @@ def get_games(
     
     query = """
         SELECT 
-            g.game_id, g.game_name, g.game_id AS id, g.game_name AS name,
+            COUNT(*) OVER() AS match_count, g.game_id, g.game_name, g.game_id AS id, g.game_name AS name,
             g.description, g.release_date, g.rating, g.price, g.is_free_to_play,
             g.play_status, g.is_bookmarked, g.is_favorited, g.cover_image,
             g.game_engine, g.game_engine AS engine,
@@ -156,143 +168,73 @@ def get_games(
         )"""
         params.append(f"%{platform}%")
         
-    query += " ORDER BY g.game_id DESC LIMIT %s OFFSET %s"
-    params.extend([limit, offset])
+    page_sql = query + " ORDER BY g.game_id DESC LIMIT %s OFFSET %s"
     
-    try:
-        db.execute(query, params)
-        games = db.fetchall()
-        
-        # Count total
-        count_query = "SELECT COUNT(*) as total FROM games g LEFT JOIN developers d ON g.developer_id = d.developer_id WHERE 1=1"
-        count_params = []
-        if search:
-            count_query += """ AND (
-                g.game_name ILIKE %s
-                OR EXISTS (
-                    SELECT 1 FROM gamegenres gg 
-                    JOIN genres gn ON gg.genre_id = gn.genre_id 
-                    WHERE gg.game_id = g.game_id AND gn.genre_name ILIKE %s
-                )
-                OR EXISTS (
-                    SELECT 1 FROM gameplatforms gp 
-                    JOIN platforms pl ON gp.platform_id = pl.platform_id 
-                    WHERE gp.game_id = g.game_id AND pl.platform_name ILIKE %s
-                )
-                OR d.developer_name ILIKE %s
-            )"""
-            s_param = f"%{search}%"
-            count_params.extend([s_param, s_param, s_param, s_param])
-        if status:
-            count_query += " AND g.play_status = %s"
-            count_params.append(status)
-        if bookmarked is not None:
-            count_query += " AND g.is_bookmarked = %s"
-            count_params.append(bookmarked)
-        if favorited is not None:
-            count_query += " AND g.is_favorited = %s"
-            count_params.append(favorited)
-        if genre:
-            count_query += " AND EXISTS (SELECT 1 FROM gamegenres gg JOIN genres gn ON gg.genre_id = gn.genre_id WHERE gg.game_id = g.game_id AND gn.genre_name ILIKE %s)"
-            count_params.append(f"%{genre}%")
-        if platform:
-            count_query += " AND EXISTS (SELECT 1 FROM gameplatforms gp JOIN platforms pl ON gp.platform_id = pl.platform_id WHERE gp.game_id = g.game_id AND pl.platform_name ILIKE %s)"
-            count_params.append(f"%{platform}%")
-            
-        db.execute(count_query, count_params)
-        total = db.fetchone()['total']
-        
-        return {
-            "total": total,
-            "page": page,
-            "limit": limit,
-            "games": games
-        }
-    except psycopg.Error as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    db.execute(page_sql, [*params, limit, offset])
+    games = db.fetchall()
+    total = 0
+    for game in games:
+        total = game.pop("match_count")
+    if not games and offset:
+        # An out-of-range page has no row carrying the window count.
+        db.execute("SELECT count(*) AS total FROM (" + query + ") AS matches", params)
+        total = db.fetchone()["total"]
+
+    return {
+        "total": total,
+        "page": page,
+        "limit": limit,
+        "games": games
+    }
 
 @router.get("/{game_id}")
 def get_game(game_id: int, db = Depends(get_db)):
-    try:
-        db.execute("SELECT * FROM games WHERE game_id = %s", [game_id])
-        game = db.fetchone()
-        
-        if not game:
-            raise HTTPException(status_code=404, detail="Game not found")
-            
-        # Get developer
-        if game['developer_id']:
-            db.execute("SELECT developer_name, country, founded_year FROM developers WHERE developer_id = %s", [game['developer_id']])
-            game['developer'] = db.fetchone()
-        else:
-            game['developer'] = None
-            
-        # Get publisher
-        if game['publisher_id']:
-            db.execute("SELECT publisher_name, country FROM publishers WHERE publisher_id = %s", [game['publisher_id']])
-            game['publisher'] = db.fetchone()
-        else:
-            game['publisher'] = None
-            
-        # Get genres
-        db.execute("""
-            SELECT gn.genre_name FROM genres gn 
-            JOIN gamegenres gg ON gn.genre_id = gg.genre_id 
-            WHERE gg.game_id = %s
-        """, [game_id])
-        game['genres'] = [row['genre_name'] for row in db.fetchall()]
-        
-        # Get platforms
-        db.execute("""
-            SELECT pl.platform_name FROM platforms pl 
-            JOIN gameplatforms gp ON pl.platform_id = gp.platform_id 
-            WHERE gp.game_id = %s
-        """, [game_id])
-        game['platforms'] = [row['platform_name'] for row in db.fetchall()]
-        
-        # Get modes
-        db.execute("""
-            SELECT m.mode_name FROM gamemodes m 
-            JOIN gamemodesrelation gmr ON m.mode_id = gmr.mode_id 
-            WHERE gmr.game_id = %s
-        """, [game_id])
-        game['modes'] = [row['mode_name'] for row in db.fetchall()]
-        
-        # Get story types
-        db.execute("""
-            SELECT st.story_type FROM storytypes st 
-            JOIN gamestory gs ON st.story_id = gs.story_id 
-            WHERE gs.game_id = %s
-        """, [game_id])
-        game['story_types'] = [row['story_type'] for row in db.fetchall()]
-        
-        # Get system requirements
-        db.execute("""
-            SELECT operating_system, minimum_cpu, minimum_gpu, minimum_ram, minimum_storage,
-                   recommended_cpu, recommended_gpu, recommended_ram, recommended_storage
-            FROM systemrequirements WHERE game_id = %s
-        """, [game_id])
-        sys_req = db.fetchone()
-        game['system_requirements'] = sys_req
-        
-        # Populate aliases and flattened fields for frontend convenience
-        game['id'] = game.get('game_id')
-        game['name'] = game.get('game_name')
-        game['engine'] = game.get('game_engine')
-        if game.get('developer'):
-            game['developer']['name'] = game['developer'].get('developer_name')
-            game['developer']['id'] = game['developer'].get('developer_id')
-        if game.get('publisher'):
-            game['publisher']['name'] = game['publisher'].get('publisher_name')
-            game['publisher']['id'] = game['publisher'].get('publisher_id')
-        if sys_req:
-            for k, v in sys_req.items():
-                if k not in game:
-                    game[k] = v
-        
-        return game
-    except psycopg.Error as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    db.execute("""
+        SELECT g.*,
+            (SELECT row_to_json(d) FROM (
+                SELECT developer_name, country, founded_year FROM developers
+                WHERE developer_id = g.developer_id
+            ) d) AS developer,
+            (SELECT row_to_json(p) FROM (
+                SELECT publisher_name, country FROM publishers
+                WHERE publisher_id = g.publisher_id
+            ) p) AS publisher,
+            ARRAY(SELECT genre_name FROM genres JOIN gamegenres USING (genre_id)
+                  WHERE game_id = g.game_id) AS genres,
+            ARRAY(SELECT platform_name FROM platforms JOIN gameplatforms USING (platform_id)
+                  WHERE game_id = g.game_id) AS platforms,
+            ARRAY(SELECT mode_name FROM gamemodes JOIN gamemodesrelation USING (mode_id)
+                  WHERE game_id = g.game_id) AS modes,
+            ARRAY(SELECT story_type FROM storytypes JOIN gamestory USING (story_id)
+                  WHERE game_id = g.game_id) AS story_types,
+            (SELECT row_to_json(sr) FROM (
+                SELECT operating_system, minimum_cpu, minimum_gpu, minimum_ram, minimum_storage,
+                       recommended_cpu, recommended_gpu, recommended_ram, recommended_storage
+                FROM systemrequirements WHERE game_id = g.game_id LIMIT 1
+            ) sr) AS system_requirements
+        FROM games g WHERE g.game_id = %s
+    """, [game_id])
+    game = db.fetchone()
+    if not game:
+        raise HTTPException(status_code=404, detail="Game not found")
+    sys_req = game["system_requirements"]
+
+    # Populate aliases and flattened fields for frontend convenience
+    game['id'] = game.get('game_id')
+    game['name'] = game.get('game_name')
+    game['engine'] = game.get('game_engine')
+    if game.get('developer'):
+        game['developer']['name'] = game['developer'].get('developer_name')
+        game['developer']['id'] = game['developer'].get('developer_id')
+    if game.get('publisher'):
+        game['publisher']['name'] = game['publisher'].get('publisher_name')
+        game['publisher']['id'] = game['publisher'].get('publisher_id')
+    if sys_req:
+        for k, v in sys_req.items():
+            if k not in game:
+                game[k] = v
+
+    return game
 
 @router.post("")
 def create_game(
@@ -319,77 +261,65 @@ def create_game(
     admin: str = Depends(get_current_admin),
     db = Depends(get_db)
 ):
-    try:
-        conn = db.connection
-        with conn.transaction():
-            # Handle image upload safely across both local and serverless read-only environments
-            image_path = process_cover_image(cover_image, cover_image_url, game_name)
-            
-            # Ensure sequence is synchronized
-            db.execute("""
-                SELECT setval(
-                    pg_get_serial_sequence('games', 'game_id'), 
-                    COALESCE((SELECT MAX(game_id) FROM games), 0) + 1, 
-                    false
-                )
-            """)
+    conn = db.connection
+    with conn.transaction():
+        # Handle image upload safely across both local and serverless read-only environments
+        image_path = process_cover_image(cover_image, cover_image_url)
 
-            # Insert game
-            query = """
-                INSERT INTO games (
-                    game_name, description, detailed_description, developer_id, publisher_id, release_date, 
-                    rating, price, is_free_to_play, play_status, is_bookmarked, 
-                    is_favorited, game_engine, cover_image
-                ) VALUES (
-                    %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
-                ) RETURNING game_id
-            """
-            
-            # handle empty string for release_date
-            rd = release_date if release_date else None
-            
-            db.execute(query, [
-                game_name, description, detailed_description, developer_id, publisher_id, rd,
+        # Insert game
+        query = """
+            INSERT INTO games (
+                game_name, description, detailed_description, developer_id, publisher_id, release_date,
                 rating, price, is_free_to_play, play_status, is_bookmarked,
-                is_favorited, game_engine, image_path
+                is_favorited, game_engine, cover_image
+            ) VALUES (
+                %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
+            ) RETURNING game_id
+        """
+
+        # handle empty string for release_date
+        rd = release_date if release_date else None
+
+        db.execute(query, [
+            game_name, description, detailed_description, developer_id, publisher_id, rd,
+            rating, price, is_free_to_play, play_status, is_bookmarked,
+            is_favorited, game_engine, image_path
+        ])
+
+        game_id = db.fetchone()['game_id']
+
+        # Insert junction tables
+        g_ids = parse_ids(genre_ids)
+        for gid in g_ids:
+            db.execute("INSERT INTO gamegenres (game_id, genre_id) VALUES (%s, %s)", [game_id, gid])
+
+        p_ids = parse_ids(platform_ids)
+        for pid in p_ids:
+            db.execute("INSERT INTO gameplatforms (game_id, platform_id) VALUES (%s, %s)", [game_id, pid])
+
+        m_ids = parse_ids(mode_ids)
+        for mid in m_ids:
+            db.execute("INSERT INTO gamemodesrelation (game_id, mode_id) VALUES (%s, %s)", [game_id, mid])
+
+        st_ids = parse_ids(story_type_ids)
+        for stid in st_ids:
+            db.execute("INSERT INTO gamestory (game_id, story_id) VALUES (%s, %s)", [game_id, stid])
+
+        # Insert system requirements
+        sr = parse_requirements(sys_req)
+        if sr:
+            db.execute("""
+                INSERT INTO systemrequirements (
+                    game_id, operating_system, minimum_cpu, minimum_gpu, minimum_ram, minimum_storage,
+                    recommended_cpu, recommended_gpu, recommended_ram, recommended_storage
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """, [
+                game_id, sr.get('operating_system'), sr.get('minimum_cpu'), sr.get('minimum_gpu'),
+                sr.get('minimum_ram'), sr.get('minimum_storage'), sr.get('recommended_cpu'),
+                sr.get('recommended_gpu'), sr.get('recommended_ram'), sr.get('recommended_storage')
             ])
-            
-            game_id = db.fetchone()['game_id']
-            
-            # Insert junction tables
-            g_ids = json.loads(genre_ids)
-            for gid in g_ids:
-                db.execute("INSERT INTO gamegenres (game_id, genre_id) VALUES (%s, %s)", [game_id, gid])
-                
-            p_ids = json.loads(platform_ids)
-            for pid in p_ids:
-                db.execute("INSERT INTO gameplatforms (game_id, platform_id) VALUES (%s, %s)", [game_id, pid])
-                
-            m_ids = json.loads(mode_ids)
-            for mid in m_ids:
-                db.execute("INSERT INTO gamemodesrelation (game_id, mode_id) VALUES (%s, %s)", [game_id, mid])
-                
-            st_ids = json.loads(story_type_ids)
-            for stid in st_ids:
-                db.execute("INSERT INTO gamestory (game_id, story_id) VALUES (%s, %s)", [game_id, stid])
-                
-            # Insert system requirements
-            sr = json.loads(sys_req)
-            if sr:
-                db.execute("""
-                    INSERT INTO systemrequirements (
-                        game_id, operating_system, minimum_cpu, minimum_gpu, minimum_ram, minimum_storage,
-                        recommended_cpu, recommended_gpu, recommended_ram, recommended_storage
-                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-                """, [
-                    game_id, sr.get('operating_system'), sr.get('minimum_cpu'), sr.get('minimum_gpu'),
-                    sr.get('minimum_ram'), sr.get('minimum_storage'), sr.get('recommended_cpu'),
-                    sr.get('recommended_gpu'), sr.get('recommended_ram'), sr.get('recommended_storage')
-                ])
-                
-        return {"message": "Game created successfully", "game_id": game_id}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+
+    return {"message": "Game created successfully", "game_id": game_id}
 
 @router.put("/{game_id}")
 def update_game(
@@ -417,91 +347,89 @@ def update_game(
     admin: str = Depends(get_current_admin),
     db = Depends(get_db)
 ):
-    try:
-        conn = db.connection
-        with conn.transaction():
-            db.execute("SELECT cover_image FROM games WHERE game_id = %s", [game_id])
-            existing = db.fetchone()
-            if not existing:
-                raise HTTPException(status_code=404, detail="Game not found")
-                
-            image_path = existing['cover_image']
-            
-            new_image = process_cover_image(cover_image, cover_image_url, game_name, game_id)
-            if new_image:
-                image_path = new_image
-                
-            rd = release_date if release_date else None
-            
-            db.execute("""
-                UPDATE games SET
-                    game_name=%s, description=%s, detailed_description=%s, developer_id=%s, publisher_id=%s, release_date=%s,
-                    rating=%s, price=%s, is_free_to_play=%s, play_status=%s, is_bookmarked=%s,
-                    is_favorited=%s, game_engine=%s, cover_image=%s
-                WHERE game_id = %s
-            """, [
-                game_name, description, detailed_description, developer_id, publisher_id, rd,
-                rating, price, is_free_to_play, play_status, is_bookmarked,
-                is_favorited, game_engine, image_path, game_id
-            ])
-            
-            # Delete junctions
-            db.execute("DELETE FROM gamegenres WHERE game_id = %s", [game_id])
-            db.execute("DELETE FROM gameplatforms WHERE game_id = %s", [game_id])
-            db.execute("DELETE FROM gamemodesrelation WHERE game_id = %s", [game_id])
-            db.execute("DELETE FROM gamestory WHERE game_id = %s", [game_id])
-            
-            # Re-insert junctions
-            g_ids = json.loads(genre_ids)
-            for gid in g_ids:
-                db.execute("INSERT INTO gamegenres (game_id, genre_id) VALUES (%s, %s)", [game_id, gid])
-                
-            p_ids = json.loads(platform_ids)
-            for pid in p_ids:
-                db.execute("INSERT INTO gameplatforms (game_id, platform_id) VALUES (%s, %s)", [game_id, pid])
-                
-            m_ids = json.loads(mode_ids)
-            for mid in m_ids:
-                db.execute("INSERT INTO gamemodesrelation (game_id, mode_id) VALUES (%s, %s)", [game_id, mid])
-                
-            st_ids = json.loads(story_type_ids)
-            for stid in st_ids:
-                db.execute("INSERT INTO gamestory (game_id, story_id) VALUES (%s, %s)", [game_id, stid])
-                
-            # Upsert system requirements safely without pkey collision
-            sr = json.loads(sys_req)
-            if sr:
-                db.execute("SELECT requirement_id FROM systemrequirements WHERE game_id = %s", [game_id])
-                existing_sr = db.fetchone()
-                if existing_sr:
-                    db.execute("""
-                        UPDATE systemrequirements SET
-                            operating_system=%s, minimum_cpu=%s, minimum_gpu=%s, minimum_ram=%s, minimum_storage=%s,
-                            recommended_cpu=%s, recommended_gpu=%s, recommended_ram=%s, recommended_storage=%s
-                        WHERE game_id = %s
-                    """, [
-                        sr.get('operating_system'), sr.get('minimum_cpu'), sr.get('minimum_gpu'),
-                        sr.get('minimum_ram'), sr.get('minimum_storage'), sr.get('recommended_cpu'),
-                        sr.get('recommended_gpu'), sr.get('recommended_ram'), sr.get('recommended_storage'),
-                        game_id
-                    ])
-                else:
-                    db.execute("""
-                        INSERT INTO systemrequirements (
-                            game_id, operating_system, minimum_cpu, minimum_gpu, minimum_ram, minimum_storage,
-                            recommended_cpu, recommended_gpu, recommended_ram, recommended_storage
-                        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-                    """, [
-                        game_id, sr.get('operating_system'), sr.get('minimum_cpu'), sr.get('minimum_gpu'),
-                        sr.get('minimum_ram'), sr.get('minimum_storage'), sr.get('recommended_cpu'),
-                        sr.get('recommended_gpu'), sr.get('recommended_ram'), sr.get('recommended_storage')
-                    ])
-                
-        return {"message": "Game updated successfully"}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    conn = db.connection
+    with conn.transaction():
+        db.execute("SELECT cover_image FROM games WHERE game_id = %s", [game_id])
+        existing = db.fetchone()
+        if not existing:
+            raise HTTPException(status_code=404, detail="Game not found")
 
-from pydantic import BaseModel
+        image_path = existing['cover_image']
+
+        # Existing covers can be server-generated inline images.
+        new_url = None if cover_image_url == image_path else cover_image_url
+        new_image = process_cover_image(cover_image, new_url)
+        if new_image:
+            image_path = new_image
+
+        rd = release_date if release_date else None
+
+        db.execute("""
+            UPDATE games SET
+                game_name=%s, description=%s, detailed_description=%s, developer_id=%s, publisher_id=%s, release_date=%s,
+                rating=%s, price=%s, is_free_to_play=%s, play_status=%s, is_bookmarked=%s,
+                is_favorited=%s, game_engine=%s, cover_image=%s
+            WHERE game_id = %s
+        """, [
+            game_name, description, detailed_description, developer_id, publisher_id, rd,
+            rating, price, is_free_to_play, play_status, is_bookmarked,
+            is_favorited, game_engine, image_path, game_id
+        ])
+
+        # Delete junctions
+        db.execute("DELETE FROM gamegenres WHERE game_id = %s", [game_id])
+        db.execute("DELETE FROM gameplatforms WHERE game_id = %s", [game_id])
+        db.execute("DELETE FROM gamemodesrelation WHERE game_id = %s", [game_id])
+        db.execute("DELETE FROM gamestory WHERE game_id = %s", [game_id])
+
+        # Re-insert junctions
+        g_ids = parse_ids(genre_ids)
+        for gid in g_ids:
+            db.execute("INSERT INTO gamegenres (game_id, genre_id) VALUES (%s, %s)", [game_id, gid])
+
+        p_ids = parse_ids(platform_ids)
+        for pid in p_ids:
+            db.execute("INSERT INTO gameplatforms (game_id, platform_id) VALUES (%s, %s)", [game_id, pid])
+
+        m_ids = parse_ids(mode_ids)
+        for mid in m_ids:
+            db.execute("INSERT INTO gamemodesrelation (game_id, mode_id) VALUES (%s, %s)", [game_id, mid])
+
+        st_ids = parse_ids(story_type_ids)
+        for stid in st_ids:
+            db.execute("INSERT INTO gamestory (game_id, story_id) VALUES (%s, %s)", [game_id, stid])
+
+        # Upsert system requirements safely without pkey collision
+        sr = parse_requirements(sys_req)
+        if sr:
+            db.execute("SELECT requirement_id FROM systemrequirements WHERE game_id = %s", [game_id])
+            existing_sr = db.fetchone()
+            if existing_sr:
+                db.execute("""
+                    UPDATE systemrequirements SET
+                        operating_system=%s, minimum_cpu=%s, minimum_gpu=%s, minimum_ram=%s, minimum_storage=%s,
+                        recommended_cpu=%s, recommended_gpu=%s, recommended_ram=%s, recommended_storage=%s
+                    WHERE game_id = %s
+                """, [
+                    sr.get('operating_system'), sr.get('minimum_cpu'), sr.get('minimum_gpu'),
+                    sr.get('minimum_ram'), sr.get('minimum_storage'), sr.get('recommended_cpu'),
+                    sr.get('recommended_gpu'), sr.get('recommended_ram'), sr.get('recommended_storage'),
+                    game_id
+                ])
+            else:
+                db.execute("""
+                    INSERT INTO systemrequirements (
+                        game_id, operating_system, minimum_cpu, minimum_gpu, minimum_ram, minimum_storage,
+                        recommended_cpu, recommended_gpu, recommended_ram, recommended_storage
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                """, [
+                    game_id, sr.get('operating_system'), sr.get('minimum_cpu'), sr.get('minimum_gpu'),
+                    sr.get('minimum_ram'), sr.get('minimum_storage'), sr.get('recommended_cpu'),
+                    sr.get('recommended_gpu'), sr.get('recommended_ram'), sr.get('recommended_storage')
+                ])
+
+    return {"message": "Game updated successfully"}
+
 class GameStatusUpdate(BaseModel):
     play_status: Optional[str] = None
     is_bookmarked: Optional[bool] = None
@@ -514,26 +442,17 @@ def update_game_status(
     admin: str = Depends(get_current_admin),
     db = Depends(get_db)
 ):
-    try:
-        conn = db.connection
-        with conn.transaction():
-            db.execute("SELECT play_status, is_bookmarked, is_favorited FROM games WHERE game_id = %s", [game_id])
-            existing = db.fetchone()
-            if not existing:
-                raise HTTPException(status_code=404, detail="Game not found")
-                
-            new_status = status_update.play_status if status_update.play_status is not None else existing['play_status']
-            new_bookmarked = status_update.is_bookmarked if status_update.is_bookmarked is not None else existing['is_bookmarked']
-            new_favorited = status_update.is_favorited if status_update.is_favorited is not None else existing['is_favorited']
-            
-            db.execute("""
-                UPDATE games SET play_status=%s, is_bookmarked=%s, is_favorited=%s
-                WHERE game_id=%s
-            """, [new_status, new_bookmarked, new_favorited, game_id])
-            
-        return {"message": "Status updated successfully"}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    db.execute("""
+        UPDATE games SET play_status = COALESCE(%s, play_status),
+            is_bookmarked = COALESCE(%s, is_bookmarked),
+            is_favorited = COALESCE(%s, is_favorited)
+        WHERE game_id = %s RETURNING game_id
+    """, [status_update.play_status, status_update.is_bookmarked,
+          status_update.is_favorited, game_id])
+    if not db.fetchone():
+        raise HTTPException(status_code=404, detail="Game not found")
+    return {"message": "Status updated successfully"}
+
 
 @router.delete("/{game_id}")
 def delete_game(
@@ -541,24 +460,21 @@ def delete_game(
     admin: str = Depends(get_current_admin),
     db = Depends(get_db)
 ):
-    try:
-        conn = db.connection
-        with conn.transaction():
-            db.execute("SELECT cover_image FROM games WHERE game_id = %s", [game_id])
-            existing = db.fetchone()
-            if not existing:
-                raise HTTPException(status_code=404, detail="Game not found")
-                
-            db.execute("DELETE FROM gamegenres WHERE game_id = %s", [game_id])
-            db.execute("DELETE FROM gameplatforms WHERE game_id = %s", [game_id])
-            db.execute("DELETE FROM gamemodesrelation WHERE game_id = %s", [game_id])
-            db.execute("DELETE FROM gamestory WHERE game_id = %s", [game_id])
-            db.execute("DELETE FROM systemrequirements WHERE game_id = %s", [game_id])
-            db.execute("DELETE FROM games WHERE game_id = %s", [game_id])
-            
-        # Delete image if exists
-        # In a real app we might want to clean this up, but it's optional for now
-        
-        return {"message": "Game deleted successfully"}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    conn = db.connection
+    with conn.transaction():
+        db.execute("SELECT cover_image FROM games WHERE game_id = %s", [game_id])
+        existing = db.fetchone()
+        if not existing:
+            raise HTTPException(status_code=404, detail="Game not found")
+
+        db.execute("DELETE FROM gamegenres WHERE game_id = %s", [game_id])
+        db.execute("DELETE FROM gameplatforms WHERE game_id = %s", [game_id])
+        db.execute("DELETE FROM gamemodesrelation WHERE game_id = %s", [game_id])
+        db.execute("DELETE FROM gamestory WHERE game_id = %s", [game_id])
+        db.execute("DELETE FROM systemrequirements WHERE game_id = %s", [game_id])
+        db.execute("DELETE FROM games WHERE game_id = %s", [game_id])
+
+    # Delete image if exists
+    # In a real app we might want to clean this up, but it's optional for now
+
+    return {"message": "Game deleted successfully"}

@@ -9,14 +9,15 @@ function openProfileOrLogin(e) {
 }
 
 function triggerCollectionTransition(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     e.preventDefault();
     if (document.getElementById('pageTransitionOverlay')) return;
 
-    const accent = '#ffb074';
+    const accent = '#e5e6e9';
     const overlay = document.createElement('div');
     overlay.id = 'pageTransitionOverlay';
     overlay.className = 'transition-overlay';
-    overlay.style.background = `radial-gradient(circle at 50% 50%, ${accent}25 0%, rgba(20, 11, 18, 0.92) 60%, rgba(20, 11, 18, 0.98) 100%)`;
+    overlay.style.background = `radial-gradient(circle at 50% 50%, ${accent}25 0%, rgba(10, 11, 13, 0.92) 60%, rgba(10, 11, 13, 0.98) 100%)`;
 
     const radialGlow = document.createElement('div');
     radialGlow.className = 'transition-radial-glow';
@@ -25,7 +26,7 @@ function triggerCollectionTransition(e) {
 
     const panel = document.createElement('div');
     panel.className = 'transition-expanding-panel glass-panel';
-    panel.style.background = `linear-gradient(135deg, ${accent}20, rgba(20, 11, 18, 0.96))`;
+    panel.style.background = `linear-gradient(135deg, ${accent}20, rgba(10, 11, 13, 0.96))`;
     panel.style.borderColor = `${accent}40`;
     panel.style.boxShadow = `0 0 60px ${accent}35, 0 25px 60px rgba(0, 0, 0, 0.85)`;
 
@@ -70,12 +71,12 @@ function triggerCollectionTransition(e) {
                 });
             });
         }
-    }, 500);
+    }, 230);
 
     setTimeout(() => {
         overlay.style.opacity = '0';
         window.location.href = 'library.html';
-    }, 1000);
+    }, 650);
 }
 
 function initHeroPage() {
@@ -95,3 +96,45 @@ function initHeroPage() {
 }
 
 document.addEventListener('DOMContentLoaded', initHeroPage);
+
+// Use the bundled artwork index so the landing page works before the API responds.
+function initFeaturedGames() {
+    const reel = document.getElementById('gameReel');
+    if (!reel) return;
+    const picks = [
+        [2, 'Elden Ring'], [6, 'Cyberpunk 2077'], [20, 'Ghost of Tsushima'],
+        [9, 'Hollow Knight'], [4, 'Red Dead Redemption 2'], [10, 'Hades'],
+        [64, 'Alan Wake 2'], [98, 'It Takes Two'], [8, 'Black Myth: Wukong'],
+        [117, 'Clair Obscur: Expedition 33'], [19, 'God of War Ragnarök'], [95, 'Nine Sols']
+    ];
+    for (const [id, name] of picks) {
+        const link = document.createElement('a');
+        link.href = 'library.html?game=' + id;
+        const image = new Image();
+        image.src = 'static/images/cards/game_' + id + '.jpg';
+        image.alt = name;
+        image.width = 616;
+        image.height = 353;
+        link.append(image);
+        reel.append(link);
+    }
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('[data-slide]').forEach(button => {
+        button.addEventListener('click', () => {
+            const dir = Number(button.dataset.slide);
+            const end = reel.scrollWidth - reel.clientWidth;
+            const step = reel.children[1].offsetLeft - reel.children[0].offsetLeft;
+            let left = reel.scrollLeft + dir * step * Math.max(1, Math.round(reel.clientWidth / step));
+            if (dir > 0 && reel.scrollLeft >= end - 2) left = 0;
+            if (dir < 0 && reel.scrollLeft < 2) left = end;
+            reel.scrollTo({ left, behavior: reduced.matches ? 'instant' : 'smooth' });
+        });
+    });
+    document.getElementById('shuffleGame').addEventListener('click', () => {
+        const files = Object.values(window.gameCardFiles || {});
+        const file = files[Math.floor(Math.random() * files.length)];
+        const id = file?.match(/^game_(\d+)\./)?.[1];
+        location.href = id ? 'library.html?game=' + id : 'library.html';
+    });
+}
+document.addEventListener('DOMContentLoaded', initFeaturedGames);

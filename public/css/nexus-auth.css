@@ -259,6 +259,8 @@
 }
 
 /* Dynamic Orbiting Game Cover Tiles */
+.nexus-ellipses-container,
+.nexus-orbit-tiles-layer,
 .nexus-orbit-rings-container {
   position: absolute !important;
   inset: 0 !important;
@@ -286,6 +288,12 @@
 /* Game Cover Tile Wrapper (maintains upright orientation) */
 .nexus-orbit-tile-anchor {
   position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 62px !important;
+  height: 62px !important;
+  margin-left: -31px !important;
+  margin-top: -31px !important;
   pointer-events: auto !important;
   transform-origin: center center !important;
 }
@@ -293,10 +301,10 @@
 .nexus-orbit-tile-inner {
   display: block !important;
   position: relative !important;
-  width: 58px !important;
-  height: 58px !important;
+  width: 62px !important;
+  height: 62px !important;
   border-radius: var(--auth-radius-tiles) !important;
-  border: 1.5px solid rgba(217, 164, 65, 0.55) !important;
+  border: 1.5px solid rgba(217, 164, 65, 0.58) !important;
   background: #141c2e !important;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 14px rgba(217, 164, 65, 0.2) !important;
   overflow: hidden !important;
@@ -309,6 +317,8 @@
   height: 100% !important;
   object-fit: cover !important;
   display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
   pointer-events: none !important;
 }
 

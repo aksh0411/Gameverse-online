@@ -14,8 +14,9 @@
   <link rel="stylesheet" href="css/home.css?v=18.0">
   <link rel="stylesheet" href="css/game-detail.css?v=18.0">
   <link rel="stylesheet" href="css/shared-transition.css?v=18.0">
-  <link rel="stylesheet" href="css/nexus-auth.css?v=18.0">
+  <link rel="stylesheet" href="css/nexus-auth.css?v=21.0">
   <link rel="stylesheet" href="css/responsive.css?v=18.0">
+  <link rel="stylesheet" href="css/obsidian.css?v=1">
 </head>
 <body class="hero-only">
   <!-- Global Shared Top Navigation Bar (Persists Across All Pages & Modals) -->
@@ -29,8 +30,11 @@
     <div class="nav-center-cluster" id="navCenterCluster"></div>
 
     <div class="top-icon-cluster">
-      <!-- Avatar Button -->
-      <div class="avatar-circle-btn" id="avatarBtn" title="Admin / Profile" aria-label="Admin profile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+      <button id="searchToggle" type="button" class="obs-search" aria-label="Search games">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span>Search</span><kbd>/</kbd>
+      </button>
+      <button type="button" class="avatar-circle-btn" id="avatarBtn" title="Admin / Profile" aria-label="Admin profile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button>
     </div>
   </header>
 
@@ -75,17 +79,28 @@
       <div class="hero-grid">
         <!-- Left: Text content -->
         <div class="hero-content animate-fade-up">
-          <h1 class="sr-only">Welcome to GameVerse</h1>
-          <div id="particleTextHero" class="particle-text-container" aria-hidden="true"></div>
-          <p class="hero-desc">Your personal archive of completed titles, active campaigns, and gaming benchmarks.</p>
-
-          <div class="hero-buttons">
-            <a href="library.html" class="btn-primary" id="exploreCollectionBtn">Explore Collection <span class="arrow">→</span></a>
-          </div>
-
-          <div id="warpTextHero" class="warp-text-container" aria-hidden="true"></div>
+          <div class="archive-caption">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+            Personal collection
+          </div>
+          <h1>Your game<br><span>universe.</span></h1>
+          <p class="hero-desc">Track what you’re playing, revisit your favorites, and find your next game.</p>
+          <div class="hero-buttons">
+            <a href="library.html" class="btn-primary" id="exploreCollectionBtn">Open library <span class="arrow" aria-hidden="true">→</span></a>
+            <button type="button" class="shuffle-game" id="shuffleGame"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 4-3m5-6c2-3 3-3 7-3m-3-3 3 3-3 3"/></svg>Surprise me</button>
+          </div>
         </div>
       </div>
+    </section>
+    <section class="featured-games" aria-label="Featured games">
+      <div class="featured-heading">
+        <h2>Featured games</h2>
+        <div class="gallery-arrows">
+          <button type="button" aria-label="Previous games" data-slide="-1">←</button>
+          <button type="button" aria-label="Next games" data-slide="1">→</button>
+        </div>
+      </div>
+      <div class="game-reel" id="gameReel"></div>
     </section>
   </div>
 
@@ -408,7 +423,7 @@
                       <circle cx="12" cy="7" r="4"></circle>
                     </svg>
                   </span>
-                  <input type="text" id="loginIdentifier" name="identifier" placeholder="you@example.com or MasterChief" autocomplete="username" inputmode="text" required>
+                  <input type="text" id="loginIdentifier" name="identifier" placeholder="Email or username" autocomplete="username" inputmode="text" required>
                 </div>
               </div>
 
@@ -875,8 +890,9 @@
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/api.js?v=20.0"></script>
-  <script src="js/auth.js?v=20.0"></script>
+  <script src="js/card-art.js?v=1"></script>
+  <script src="js/api.js?v=24.0"></script>
+  <script src="js/auth.js?v=23.0"></script>
   <!-- Lazy-loaded Detail Modal & Shared Transition (Idle + Interaction Stub) -->
   <script>
     (function() {
@@ -896,7 +912,7 @@
 
         const s = document.createElement('script');
         s.id = 'sharedTransitionScript';
-        s.src = 'js/shared-transition.js?v=20.0';
+        s.src = 'js/shared-transition.js?v=24.0';
         s.onload = function() {
           _loaded = true;
           _pendingCalls.forEach(fn => { try { fn(); } catch(e){ console.error(e); } });
@@ -937,14 +953,14 @@
       window.addEventListener('keydown', onInteraction, { once: true, passive: true });
     })();
   </script>
-  <script src="js/search.js?v=18.0"></script>
+  <script src="js/search.js?v=23.0"></script>
   <script src="js/threads-background.js?v=1.0"></script>
-  <script src="js/collection-core.js?v=20.0"></script>
-  <script src="js/particle-text.js?v=1.2"></script>
-  <script src="js/warp-text.js?v=3.0"></script>
+  <script src="js/collection-core.js?v=25.0"></script>
+
+
   <script src="js/cosmic-eye.js?v=1.0"></script>
-  <script src="js/home.js?v=10.5"></script>
-  <script src="js/nexus-3d-scene.js?v=18.0"></script>
+  <script src="js/home.js?v=25.0"></script>
+  <script src="js/nexus-3d-scene.js?v=21.0"></script>
 
 </body>
 </html>

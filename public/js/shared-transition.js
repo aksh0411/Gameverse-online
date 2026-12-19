@@ -46,6 +46,12 @@
             tagBg: 'rgba(107, 45, 75, 0.2)',
             tagColor: '#eab0c6',
             tagBorder: 'rgba(234, 176, 198, 0.3)'
+        },
+        dropped: {
+            label: "WON'T PLAY",
+            tagBg: 'rgba(107, 45, 75, 0.2)',
+            tagColor: '#eab0c6',
+            tagBorder: 'rgba(234, 176, 198, 0.3)'
         }
     };
 
@@ -76,7 +82,9 @@
         const coverFile = (coverImage || `game_${gameId}.jpg`).split('/').pop();
         const coverUrl = typeof getImageUrl === 'function' ? getImageUrl(coverImage) : (coverImage || `/static/images/${coverFile}`);
         // If an explicit hero image exists, use it; otherwise use coverUrl directly to avoid 404 network errors
-        const heroUrl = heroImage ? (typeof getImageUrl === 'function' ? getImageUrl(heroImage) : heroImage) : coverUrl;
+        const heroUrl = typeof getImageUrl === 'function'
+            ? getImageUrl(heroImage || coverImage || 'static/images/card-placeholder.svg', true)
+            : (heroImage || coverUrl);
         return {
             heroUrl,
             coverUrl
@@ -311,7 +319,8 @@
             if (typeof applyVisitorPreferences === 'function') {
                 await applyVisitorPreferences([fullData]);
             }
-            activeGameData = { ...(activeGameData || {}), ...fullData };
+            if (!activeGameData || String(activeGameData.id || activeGameData.game_id) !== String(gameId)) return;
+            activeGameData = { ...activeGameData, ...fullData };
 
             // Update title and description if previously placeholder or incomplete
             const resolvedTitle = fullData.game_name || fullData.name;
@@ -1017,15 +1026,9 @@
                 }
 
                 if (typeof window.refreshStats === 'function') window.refreshStats();
+                if (typeof window.refreshGrids === 'function') window.refreshGrids();
                 if (typeof window.updateCollectionCore === 'function' && window.__ALL_GAMES__) {
                     window.updateCollectionCore(window.__ALL_GAMES__);
-                }
-
-                // Persist to user's personal database library
-                if (typeof isLoggedIn === 'function' && isLoggedIn() && typeof apiPut === 'function') {
-                    apiPut(`/me/games/${gid}`, { is_bookmarked: nextState }).catch(err => {
-                        console.warn('Personal library bookmark sync:', err);
-                    });
                 }
 
                 // Persist to remote database if logged in as admin
@@ -1069,12 +1072,7 @@
                     window.updateCollectionCore(window.__ALL_GAMES__);
                 }
 
-                // Persist to remote database (personal library if logged in, global if admin)
-                if (typeof isLoggedIn === 'function' && isLoggedIn() && typeof apiPut === 'function') {
-                    apiPut(`/me/games/${gid}`, { is_favorite: nextState }).catch(err => {
-                        console.warn('Personal library sync:', err);
-                    });
-                }
+                // Persist to remote database if logged in as admin
                 if (typeof isAdmin === 'function' && isAdmin() && typeof apiPatch === 'function') {
                     try {
                         await apiPatch(`/games/${gid}/status`, { is_favorited: nextState });
@@ -1121,12 +1119,7 @@
                         window.updateCollectionCore(window.__ALL_GAMES__);
                     }
 
-                    // Persist to remote database (personal library if logged in, global if admin)
-                    if (typeof isLoggedIn === 'function' && isLoggedIn() && typeof apiPut === 'function') {
-                        apiPut(`/me/games/${gid}`, { status: btnVal }).catch(err => {
-                            console.warn('Personal library sync:', err);
-                        });
-                    }
+                    // Persist to remote database if logged in as admin
                     if (typeof isAdmin === 'function' && isAdmin() && typeof apiPatch === 'function') {
                         try {
                             await apiPatch(`/games/${gid}/status`, { play_status: btnVal });

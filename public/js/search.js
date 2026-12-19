@@ -31,10 +31,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function openSearch() {
-        if (!searchOverlay || !searchInput) return;
+    let debounceTimer;
+    let activeSearch;
+    function resetSearch() {
+        clearTimeout(debounceTimer);
+        activeSearch?.abort();
+        activeSearch = null;
         currentSearchResults = [];
         selectedResultIndex = -1;
+    }
+
+    function openSearch() {
+        if (!searchOverlay || !searchInput) return;
+        resetSearch();
         searchOverlay.classList.remove('hidden');
         searchInput.value = '';
         searchInput.focus();
@@ -46,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Close Spotlight Search
     function closeSearch() {
+        resetSearch();
         if (!searchOverlay) return;
         searchOverlay.classList.add('hidden');
     }
@@ -90,10 +100,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 5. Debounced Live Search API Query
-    let debounceTimer;
     if (searchInput && searchResults) {
         searchInput.addEventListener('input', () => {
-            clearTimeout(debounceTimer);
+            resetSearch();
+            searchResults.innerHTML = "";
             const query = searchInput.value.trim();
 
             if (query.length === 0) {
@@ -101,23 +111,31 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            const controller = new AbortController();
+            activeSearch = controller;
+            const { signal } = controller;
             debounceTimer = setTimeout(async () => {
                 try {
                     let games = [];
+                    let total;
                     try {
-                        const res = await apiGet(`/games?search=${encodeURIComponent(query)}`);
+                        const res = await apiGet(`/games?limit=7&search=${encodeURIComponent(query)}`, { signal });
+                        total = res.total;
                         games = Array.isArray(res) ? res : (res.games || []);
                     } catch (apiErr) {
-                        if (window.__ALL_GAMES__ && Array.isArray(window.__ALL_GAMES__)) {
-                            const q = query.toLowerCase();
-                            games = window.__ALL_GAMES__.filter(g => {
-                                const name = (g.name || g.game_name || '').toLowerCase();
-                                const genres = (g.genres || []).map(x => (typeof x === 'object' ? x.genre_name : x).toLowerCase()).join(' ');
-                                const platforms = (g.platforms || []).map(x => (typeof x === 'object' ? x.platform_name : x).toLowerCase()).join(' ');
-                                return name.includes(q) || genres.includes(q) || platforms.includes(q);
-                            });
-                        }
+                        if (signal.aborted) return;
+                        if (!Array.isArray(window.__ALL_GAMES__) || !window.__ALL_GAMES__.length) throw apiErr;
+                        const q = query.toLowerCase();
+                        games = window.__ALL_GAMES__.filter(g => {
+                            const name = (g.name || g.game_name || '').toLowerCase();
+                            const genres = (g.genres || []).map(x => (typeof x === 'object' ? x.genre_name : x).toLowerCase()).join(' ');
+                            const platforms = (g.platforms || []).map(x => (typeof x === 'object' ? x.platform_name : x).toLowerCase()).join(' ');
+                            const developer = String(g.developer_name || g.developer?.name || g.developer || '').toLowerCase();
+                            return [name, genres, platforms, developer].some(text => text.includes(q));
+                        });
                     }
+                    if (signal.aborted) return;
+                    total ??= games.length;
                     searchResults.innerHTML = '';
 
                     if (games.length === 0) {
@@ -187,13 +205,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         });
 
                         // View all in Library row
-                        if (games.length > 1) {
+                        if (total > 1) {
                             const allItem = document.createElement('div');
                             allItem.className = 'spotlight-result-item';
                             allItem.style.justifyContent = 'center';
                             allItem.style.borderTop = '1px solid rgba(255,255,255,0.06)';
                             allItem.style.marginTop = '4px';
-                            allItem.innerHTML = `<span style="color:#ffb074; font-size:0.85rem; font-weight:600;">View all ${games.length} matching games in Library →</span>`;
+                            allItem.innerHTML = `<span style="color:#ffb074; font-size:0.85rem; font-weight:600;">View all ${Number(total)} matching games in Library →</span>`;
                             allItem.addEventListener('click', () => {
                                 closeSearch();
                                 window.location.href = `library.html?q=${encodeURIComponent(query)}`;
@@ -203,7 +221,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     searchResults.classList.remove('hidden');
                 } catch (err) {
-                    console.error("Search failed", err);
+                    if (signal.aborted) return;
+                    searchResults.textContent = "Search unavailable. Please try again.";
                 }
             }, 250);
         });

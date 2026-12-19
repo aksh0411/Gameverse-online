@@ -1,5 +1,5 @@
 import logging
-from typing import Optional, List
+from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 import psycopg
@@ -131,8 +131,12 @@ def get_user_games(
     params = [user_id]
 
     if status:
-        query += " AND ug.status = %s"
-        params.append(status.lower())
+        norm_status = status.lower()
+        if norm_status in ("backlog", "play_later"):
+            query += " AND ug.status IN ('backlog', 'play_later')"
+        else:
+            query += " AND ug.status = %s"
+            params.append(norm_status)
 
     if favorite is not None:
         query += " AND ug.is_favorite = %s"
@@ -148,9 +152,9 @@ def get_user_games(
         db.execute(query, params)
         rows = db.fetchall()
         return {"games": rows, "count": len(rows)}
-    except psycopg.errors.UndefinedTable:
-        # Table not migrated yet
-        return {"games": [], "count": 0}
+    except psycopg.errors.UndefinedTable as exc:
+        # An empty success would overwrite the client's last known library.
+        raise HTTPException(status_code=503, detail="User library unavailable") from exc
 
 
 @router.put("/games/{game_id}")
@@ -180,8 +184,11 @@ def upsert_user_game(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Game not found")
 
     status_val = body.status.lower() if body.status else None
+    if status_val == "play_later":
+        status_val = "backlog"
 
-    # 2. Upsert with updated_at = now()
+    # Defaults are for new rows only. EXCLUDED already contains those defaults,
+    # so use the original nullable inputs for partial updates.
     upsert_sql = """
         INSERT INTO public.user_games (
             user_id,
@@ -192,18 +199,18 @@ def upsert_user_game(
             rating,
             updated_at
         ) VALUES (
-            %s,
-            %s,
-            COALESCE(%s, false),
-            COALESCE(%s, false),
-            %s,
-            %s,
+            %(user_id)s,
+            %(game_id)s,
+            COALESCE(%(favorite)s, false),
+            COALESCE(%(bookmarked)s, false),
+            COALESCE(%(status)s, 'not_started'),
+            %(rating)s,
             now()
         )
         ON CONFLICT (user_id, game_id) DO UPDATE SET
-            is_favorite = COALESCE(EXCLUDED.is_favorite, public.user_games.is_favorite),
-            is_bookmarked = COALESCE(EXCLUDED.is_bookmarked, public.user_games.is_bookmarked),
-            status = COALESCE(EXCLUDED.status, public.user_games.status),
+            is_favorite = COALESCE(%(favorite)s, public.user_games.is_favorite),
+            is_bookmarked = COALESCE(%(bookmarked)s, public.user_games.is_bookmarked),
+            status = COALESCE(%(status)s, public.user_games.status),
             rating = COALESCE(EXCLUDED.rating, public.user_games.rating),
             updated_at = now()
         RETURNING user_id, game_id, is_favorite, is_bookmarked, status, rating, updated_at;
@@ -212,7 +219,11 @@ def upsert_user_game(
     try:
         db.execute(
             upsert_sql,
-            [user_id, game_id, body.is_favorite, body.is_bookmarked, status_val, body.rating]
+            {
+                "user_id": user_id, "game_id": game_id,
+                "favorite": body.is_favorite, "bookmarked": body.is_bookmarked,
+                "status": status_val, "rating": body.rating,
+            },
         )
         saved = db.fetchone()
         return {"success": True, "entry": saved}

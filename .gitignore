@@ -57,6 +57,7 @@ yarn-error.log*
 # SQL Backups, Dumps & Scratch Data
 SQL/
 *.sql
+!backend/migrations/*.sql
 scratch/
 scratch_*
 backend/batch_*.json
@@ -64,3 +65,5 @@ backend/batch_*.json
 # Agent & Tool Scratch Caches
 .archify/
 .zcode/
+.agents/backups/before-obsidian-*.zip
+.agents/previews/obsidian-*.jpg

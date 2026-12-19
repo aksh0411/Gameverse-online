@@ -15,7 +15,7 @@
 
   let _orbitInitialized = false;
   let _coversData = [];
-  let _isFetchingCovers = false;
+  let _coversPromise = null;
 
   document.addEventListener('DOMContentLoaded', () => {
     initWarmupListeners();
@@ -29,51 +29,74 @@
   function initWarmupListeners() {
     const triggers = document.querySelectorAll('#avatarBtn, #loginBtn, .header-avatar-btn, [data-open-auth]');
     triggers.forEach(btn => {
-      btn.addEventListener('mouseenter', preloadCovers, { once: true });
-      btn.addEventListener('focus', preloadCovers, { once: true });
+      btn.addEventListener('mouseenter', () => { preloadCovers(); }, { once: true });
+      btn.addEventListener('focus', () => { preloadCovers(); }, { once: true });
     });
   }
 
-  async function preloadCovers() {
-    if (_coversData.length >= 12 || _isFetchingCovers) return;
-    _isFetchingCovers = true;
-
-    try {
-      if (Array.isArray(window.__ALL_GAMES__) && window.__ALL_GAMES__.length >= 12) {
-        processGamesList(window.__ALL_GAMES__);
-        _isFetchingCovers = false;
-        return;
-      }
-
-      const res = await fetch('/api/games?limit=30');
-      if (res.ok) {
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : (data.games || []);
-        processGamesList(list);
-      }
-    } catch (e) {
-      console.warn('Cover warmup deferred:', e);
-    } finally {
-      _isFetchingCovers = false;
+  function preloadCovers() {
+    if (_coversData.length >= 12) {
+      return Promise.resolve(_coversData);
     }
+    if (_coversPromise) {
+      return _coversPromise;
+    }
+
+    _coversPromise = (async () => {
+      try {
+        if (Array.isArray(window.__ALL_GAMES__) && window.__ALL_GAMES__.length >= 12) {
+          processGamesList(window.__ALL_GAMES__);
+          if (_coversData.length >= 12) return _coversData;
+        }
+
+        const base = (typeof API_BASE !== 'undefined' && API_BASE) ? API_BASE : '/api';
+        const res = await fetch(`${base}/games?limit=40`);
+        if (res.ok) {
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (data.games || []);
+          processGamesList(list);
+        }
+      } catch (e) {
+        console.warn('Cover warmup deferred:', e);
+      } finally {
+        if (_coversData.length === 0) {
+          _coversPromise = null;
+        }
+      }
+      return _coversData;
+    })();
+
+    return _coversPromise;
   }
 
   function processGamesList(list) {
     if (!Array.isArray(list)) return;
-    const withCovers = list.filter(g => Boolean(g.cover_image || g.hero_image));
-    // Seeded or clean shuffle to get 14 diverse games
+    const seenIds = new Set();
+    const withCovers = [];
+    for (let i = 0; i < list.length; i++) {
+      const g = list[i];
+      if (!g) continue;
+      const gid = g.id || g.game_id;
+      const rawCover = g.cover_image || g.hero_image;
+      if (!rawCover || (gid && seenIds.has(String(gid)))) continue;
+      if (gid) seenIds.add(String(gid));
+      withCovers.push(g);
+    }
+
+    // Deterministic spread across loaded covers (up to 14 unique titles)
     const selected = withCovers.slice(0, 14);
     _coversData = selected.map(g => {
       const name = g.name || g.game_name || 'Game';
       const rawCover = g.cover_image || g.hero_image || '';
-      const url = typeof window.getImageUrl === 'function' ? window.getImageUrl(rawCover) : rawCover;
+      let url = typeof window.getImageUrl === 'function' ? window.getImageUrl(rawCover) : rawCover;
+      if (!url && rawCover) url = rawCover;
       const initials = name
         .split(' ')
         .filter(w => w.length > 0)
         .slice(0, 2)
         .map(w => w[0].toUpperCase())
-        .join('');
-      return { id: g.id || g.game_id, name, url, initials };
+        .join('') || 'GV';
+      return { id: g.id || g.game_id, name, url, rawCover, initials };
     });
   }
 
@@ -305,27 +328,40 @@
 
         if (cover.url) {
           const img = document.createElement('img');
-          img.src = cover.url;
           img.alt = cover.name;
-          img.loading = 'lazy';
+          img.loading = 'eager';
           img.decoding = 'async';
-          img.width = 68;
-          img.height = 68;
+          img.width = 62;
+          img.height = 62;
           img.onerror = function () {
+            if (!this.dataset.retriedJpg && /\.webp(\?.*)?$/i.test(this.src)) {
+              this.dataset.retriedJpg = '1';
+              this.src = this.src.replace(/\.webp/i, '.jpg');
+              return;
+            }
+            if (!this.dataset.retriedRaw && cover.rawCover && this.src !== cover.rawCover) {
+              this.dataset.retriedRaw = '1';
+              const fallbackRaw = cover.rawCover.startsWith('/') || cover.rawCover.startsWith('http')
+                ? cover.rawCover
+                : `/${cover.rawCover}`;
+              this.src = fallbackRaw;
+              return;
+            }
             inner.innerHTML = `<div class="nexus-tile-fallback">${cover.initials}</div>`;
           };
+          img.src = cover.url;
           inner.appendChild(img);
         } else {
           inner.innerHTML = `<div class="nexus-tile-fallback">${cover.initials}</div>`;
         }
 
-        // Hover tooltip with game name
+        tileEl.appendChild(inner);
+
+        // Hover tooltip with game name (placed on tileEl so inner overflow:hidden doesn't clip it)
         const tooltip = document.createElement('div');
         tooltip.className = 'nexus-tile-tooltip';
         tooltip.textContent = cover.name;
-        inner.appendChild(tooltip);
-
-        tileEl.appendChild(inner);
+        tileEl.appendChild(tooltip);
 
         // Hover interaction: pause or slow ring and lift tile
         tileEl.addEventListener('mouseenter', () => {

@@ -29,7 +29,7 @@ GAMEVERSE operates as a decoupled architecture consisting of a static, vanilla J
 | CLIENT BROWSER                                                                    |
 |  - HTML5, CSS3 Glassmorphism, Vanilla ES6 Modules (public/)                       |
 |  - Three.js 3D Orbital Engine (public/js/collection-core.js)                      |
-|  - Client Caches: localStorage (gv_stats_cache, gv_user_prefs_*)                  |
+|  - Client Caches: localStorage (gv_stats_cache, gv_library_*)                  |
 |  - Token Storage: sessionStorage & localStorage (admin_token, gv_access_token)   |
 +----------------------------------------+------------------------------------------+
                                          | HTTP / HTTPS Requests
@@ -172,7 +172,7 @@ The browser client manages the legacy admin token in `sessionStorage` (with `loc
 ### 4.5 User Data Tables & Trigger Status
 - **`public.profiles`**: Stores gamer profile data (`id` UUID PK matching `auth.users`, `username`, `role`, `avatar_url`, `created_at`). *(Referenced in code: [`user_library.py:39, 73`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/user_library.py#L39); DDL lives in Supabase Cloud)*.
 - **`public.user_games`**: Stores personal collections (`user_id` UUID, `game_id` int, `is_favorite` bool, `is_bookmarked` bool, `status` text, `rating` int, `updated_at` timestamptz) with unique constraint `(user_id, game_id)` ([`user_library.py:186-210`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/user_library.py#L186-L210)).
-- **`public.login_attempts`**: Tracks failed attempts for rate limiting (`id` bigserial PK, `ip` text, `identifier` text, `attempted_at` timestamptz). Auto-created on startup ([`backend/auth.py:132-154`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/auth.py#L132-L154)).
+- **`public.login_attempts`**: Tracks failed attempts for rate limiting (`id` bigserial PK, `ip` text, `identifier` text, `attempted_at` timestamptz). Provisioned by [migration 002](../backend/migrations/002_startup_objects.sql).
 - **Signup Trigger (`on_auth_user_created`)**: **PARTIAL / UNVERIFIED IN REPO**. Code relies on a Supabase trigger to populate `public.profiles` upon `auth.users` insertion, but no migration file is present in the repository.
 
 ---
@@ -183,7 +183,7 @@ The browser client manages the legacy admin token in `sessionStorage` (with `loc
 CACHE LAYER               STORAGE MEDIUM            TTL / INVALIDATION                   HANDLER / LOCATION
 ------------------------------------------------------------------------------------------------------------------
 1. Client Storage         Browser localStorage      Stats: Instant read, bg refresh     home.js:16 (gv_stats_cache)
-                          & sessionStorage          Prefs: Immediate local write         api.js:201 (gv_user_prefs_*)
+                          & sessionStorage          Prefs: Immediate local write         api.js:201 (gv_library_*)
                                                     Tokens: 3h default / 30d remember    auth.js:16 (AUTO_LOGOUT_MS)
 
 2. HTTP Response Headers  Browser / Vercel Edge     /stats: max-age=60, s-maxage=300     stats.py:24, 45
@@ -231,8 +231,8 @@ CACHE LAYER               STORAGE MEDIUM            TTL / INVALIDATION          
     +--< [user_games] (Compound Unique: user_id, game_id)
 ```
 
-### 6.2 B-Tree Indexes Verified on Lifespan Startup
-The FastAPI application verifies the following indexes on startup ([`backend/main.py:68-80`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/main.py#L68-L80)):
+### 6.2 B-Tree Indexes
+[Migration 002](../backend/migrations/002_startup_objects.sql) creates these indexes.
 - `idx_games_play_status` ON `games(play_status)`
 - `idx_games_is_favorited` ON `games(is_favorited)`
 - `idx_games_is_bookmarked` ON `games(is_bookmarked)`
@@ -272,9 +272,25 @@ All variables are declared in [`backend/.env.example`](file:///c:/Users/aksh7/On
 
 ### 7.3 Serverless Cold-Start Effects
 - **Connection Pool Overhead**: On a cold start, `psycopg_pool.ConnectionPool` initializes with `min_size=1`. The first request incurs TLS negotiation overhead with the Supabase pooler (typically 150–350ms).
-- **Sequence Synchronization**: Startup hook sequence synchronization (`setval(pg_get_serial_sequence...)`) runs inside the lifespan context ([`backend/main.py:41-65`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/main.py#L41-L65)).
+- Startup waits up to ten seconds for the initial database connection. It leaves sequences and schema definitions unchanged.
+
+### Library deployment and verification
+
+For a new database with the base catalog and personal library tables, apply [migration 001](../backend/migrations/001_user_game_status.sql) and [migration 002](../backend/migrations/002_startup_objects.sql) in order. Skip migrations whose definitions already match. Migration 001 validates existing status values and requires a table lock. Schedule it during low traffic if needed.
+
+New Play Later selections are stored as `backlog`. Both `play_later` and `backlog` remain readable. The browser stores cached preferences by Supabase user ID and keeps unconfirmed changes separately per game. Logout removes the account cache. Pending edits remain on that browser so they can retry for the same account. Clearing site data discards unconfirmed edits.
+
+Run `node --test tests/*.test.cjs` with Node 22+ and `python -m unittest discover -s backend/tests -p test_user_library.py` with PostgreSQL server binaries on PATH. These tests use synthetic identities and a disposable cluster.
 
 ---
+
+### Request handling and catalog operations
+
+The browser gives each API attempt 15 seconds. Reads retry once on network errors, timeouts, and HTTP 502, 503 or 504. Concurrent library reads for the same account share one request. A 401 can trigger one [Supabase session refresh](https://supabase.com/docs/reference/javascript/auth-refreshsession) and a retry for the same user. Refreshing does not extend the app?s original sign-in window.
+
+Spotlight requests seven games and displays the total reported by PostgreSQL. The list endpoint uses a window count, with a separate count only for an empty page beyond the first. The detail endpoint retrieves the game and its related data in a single query.
+
+Admin cover uploads accept still JPEG, PNG and WebP images up to 5 MiB and 16 megapixels. Pillow converts them to WebP. Local installations save files under `public/static/images`. On Vercel the backend stores an inline image up to 600 ? 900. A newly uploaded file takes precedence over an existing URL. Admin catalog writes require the existing admin dependency. Personal library routes use the authenticated account ID.
 
 ## 8. Comprehensive Security Review
 
@@ -282,16 +298,16 @@ All variables are declared in [`backend/.env.example`](file:///c:/Users/aksh7/On
 | :--- | :--- | :---: | :--- | :--- |
 | **SEC-01** | **CORS Origin Whitelist** | **HIGH** | [`backend/main.py:124`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/main.py#L124): `allow_origin_regex=r".*"` combined with `allow_credentials=True`. Allows any malicious web origin to execute authenticated cross-site credentialed requests. | Replace wildcard regex with an explicit whitelist of trusted production domains and localhost: `allow_origins=["https://gameverse.vercel.app", "http://127.0.0.1:8000"]`. |
 | **SEC-02** | **XSS Token Exposure** | **MEDIUM** | [`public/js/api.js:30, 62`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/public/js/api.js#L30): JWTs (`admin_token`, `gv_access_token`) are read from and stored in `localStorage` and `sessionStorage`. Any cross-site script can extract tokens. | Transition authentication tokens to `HttpOnly`, `Secure`, `SameSite=Strict` cookies. |
-| **SEC-03** | **Internal Database Error Exposure** | **MEDIUM** | [`backend/routes/games.py:212, 295, 392, 502, 536, 564`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/games.py#L212): Endpoints catch `psycopg.Error` and return `HTTPException(status_code=500, detail=str(e))`. Leaks table names, query syntax, and constraints. | Log the internal error server-side and return a generic client response: `HTTPException(status_code=500, detail="Internal server error")`. |
+| **SEC-03** | **Database errors** | Implemented | [FastAPI handlers](../backend/main.py) return generic 409, 422 or 503 responses. Logs identify the request path and exception class. | Test failure responses when adding new routes. |
 | **SEC-04** | **Content-Security-Policy (CSP) Header** | **MEDIUM** | [`vercel.json:3-12`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/vercel.json#L3-L12): Includes `X-Frame-Options` and `X-Content-Type-Options`, but completely omits `Content-Security-Policy`. | Add a strict `Content-Security-Policy` header allowing scripts only from `'self'` and trusted CDNs (Three.js, Supabase). |
 | **SEC-05** | **Input Length Validation on Form Fields** | **MEDIUM** | [`backend/routes/games.py:298-320`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/games.py#L298-L320): `create_game` and `update_game` use unconstrained `Form(...)` parameters for `game_name`, `description`, etc. Potential denial-of-service via massive payloads. | Adopt Pydantic schemas or add `Form(..., max_length=255)` constraints to string fields. |
-| **SEC-06** | **SQL Injection Analysis** | **LOW / PASS** | All database queries across all route files ([`games.py:163`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/games.py#L163), [`stats.py:11`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/stats.py#L11), [`user_auth.py:73, 122`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/user_auth.py#L73)) utilize parameterized `%s` placeholders. Main startup sequence sync ([`main.py:56`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/main.py#L56)) uses f-strings but interpolates only hardcoded internal constants. | For defense-in-depth on [`main.py:56`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/main.py#L56), wrap table and column identifiers in `psycopg.sql.Identifier`. |
+| **SEC-06** | **SQL Injection Analysis** | **LOW / PASS** | All database queries across all route files ([`games.py:163`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/games.py#L163), [`stats.py:11`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/stats.py#L11), [`user_auth.py:73, 122`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/user_auth.py#L73)) utilize parameterized `%s` placeholders. | Keep values parameterized when adding queries. |
 | **SEC-07** | **Password Hashing Implementation** | **PASS** | [`backend/auth.py:540-559`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/auth.py#L540-L559): Uses standard `bcrypt.checkpw()` and `bcrypt.hashpw(..., bcrypt.gensalt())`. Secure standard algorithm. | Ensure salt work factor is >= 12 rounds. |
 | **SEC-08** | **Brute-Force & Rate Limiting** | **PASS** | [`backend/auth.py:160-224`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/auth.py#L160-L224): Enforces PostgreSQL-backed limits: max 10 failed attempts per IP, max 5 failed attempts per account within 15 minutes. Survives serverless recycling. | Retain current implementation; move 24h prune to a scheduled task rather than inline DELETE on each request. |
 | **SEC-09** | **User Enumeration Protections** | **LOW** | [`backend/routes/user_auth.py:222, 285`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/user_auth.py#L222): Login returns uniform `"Invalid credentials"`. Forgot password returns uniform message. However, `/api/auth/username-available` ([`user_auth.py:52`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/user_auth.py#L52)) explicitly discloses username existence. | Rate-limit `/api/auth/username-available` to prevent bulk automated username scraping. |
 | **SEC-10** | **Admin Endpoint Access Control Coverage** | **PASS** | All state-mutating game and metadata routes (`POST /api/games`, `PUT /api/games/{id}`, `PATCH /api/games/{id}/status`, `DELETE /api/games/{id}`, `POST /api/developers`, `POST /api/publishers`) require `Depends(get_current_admin)`. | No unprotected administrative write endpoints detected in the codebase. |
 | **SEC-11** | **Redundant Cryptographic Dependencies** | **LOW** | [`backend/requirements.txt:6, 10`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/requirements.txt#L6): Lists both `python-jose[cryptography]` and `pyjwt[crypto]`. Only PyJWT is actively imported in [`backend/auth.py:19`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/auth.py#L19). | Remove `python-jose` from `requirements.txt` to minimize supply-chain surface area. |
-| **SEC-12** | **File Upload Path Traversal Sanitization** | **LOW** | [`backend/routes/games.py:33-35`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/games.py#L33-L35): File name derived via `game_name.replace(' ', '_').lower()`. While `game_name` is cleaned, arbitrary symbols like `../` could theoretically cause traversal if not caught. | Generate random UUIDs for uploaded cover image filenames: `f"{uuid.uuid4()}{file_ext}"`. |
+| **SEC-12** | **Cover uploads** | Implemented | [Cover processing](../backend/routes/games.py) validates dimensions and format and generates a random WebP filename. | Review storage limits before increasing upload size. |
 
 ---
 
