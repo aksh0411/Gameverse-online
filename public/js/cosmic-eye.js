@@ -200,8 +200,11 @@
                 }, { threshold: 0 });
                 this._visObs.observe(this.container);
             }
+            const interval = matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 1000 / 30;
+            let last = -Infinity;
             const step = (time) => {
-                if (!this.isPaused && this._isVisible) {
+                if (!document.hidden && !this.isPaused && this._isVisible && time - last >= interval - 0.75) {
+                    last = time;
                     this._update(time);
                 }
                 this.animId = requestAnimationFrame(step);

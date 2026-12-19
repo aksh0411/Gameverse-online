@@ -111,7 +111,8 @@ function initFeaturedGames() {
         const link = document.createElement('a');
         link.href = 'library.html?game=' + id;
         const image = new Image();
-        image.src = 'static/images/cards/game_' + id + '.jpg';
+        const file = Object.values(window.gameCardFiles || {}).find(name => name.startsWith('game_' + id + '.'));
+        image.src = file ? 'static/images/cards/' + file : 'static/images/card-placeholder.svg';
         image.alt = name;
         image.width = 616;
         image.height = 353;

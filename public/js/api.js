@@ -39,7 +39,6 @@ async function refreshAccessToken(token) {
         const current = getAuthToken();
         if (current !== token && current !== next) return null;
         sessionStorage.setItem('gv_access_token', next);
-        if (localStorage.getItem('gv_remember_me') === 'true') localStorage.setItem('gv_access_token', next);
         return next;
     })();
     refreshingSession = pending;
@@ -85,68 +84,20 @@ function apiGet(endpoint, { signal } = {}) {
     return apiRequest(endpoint, { signal });
 }
 
+function sessionDuration(role) {
+    return (role === 'admin' ? 2 : 5) * 3600000;
+}
+
+function sessionDeadline() {
+    const started = Number(sessionStorage.getItem('gv_login_time'));
+    const role = sessionStorage.getItem('admin_token') ? 'admin' : sessionStorage.getItem('gv_role');
+    if (!Number.isFinite(started) || started <= 0 || started > Date.now()) return 0;
+    return started + sessionDuration(role);
+}
+
 function getAuthToken() {
-    const isRemembered = localStorage.getItem('gv_remember_me') === 'true';
-    const maxDurationMs = isRemembered ? (30 * 24 * 3600 * 1000) : (3 * 3600 * 1000);
-
-    // 1. Primary Token (sessionStorage first, then remembered localStorage, then Supabase SDK key)
-    let userToken = sessionStorage.getItem('gv_access_token') || (isRemembered ? localStorage.getItem('gv_access_token') : null);
-    if (!userToken) {
-        try {
-            for (let i = 0; i < localStorage.length; i++) {
-                const k = localStorage.key(i);
-                if (k && k.startsWith('sb-') && k.endsWith('-auth-token')) {
-                    const parsed = JSON.parse(localStorage.getItem(k));
-                    if (parsed && parsed.access_token) {
-                        userToken = parsed.access_token;
-                        sessionStorage.setItem('gv_access_token', userToken);
-                        break;
-                    }
-                }
-            }
-        } catch (e) {}
-    }
-
-    if (userToken) {
-        const loginTime = parseInt(sessionStorage.getItem('gv_login_time') || (isRemembered ? localStorage.getItem('gv_login_time') : ''), 10);
-        const expiry = parseInt(sessionStorage.getItem('gv_token_expiry') || (isRemembered ? localStorage.getItem('gv_token_expiry') : ''), 10);
-        if ((loginTime && (Date.now() - loginTime) >= maxDurationMs) || (expiry && Date.now() >= expiry)) {
-            if (typeof clearAuthSession === 'function') {
-                clearAuthSession();
-            } else {
-                sessionStorage.removeItem('gv_access_token');
-                sessionStorage.removeItem('gv_token_expiry');
-                sessionStorage.removeItem('gv_login_time');
-                sessionStorage.removeItem('admin_token');
-                sessionStorage.removeItem('admin_token_expiry');
-                localStorage.removeItem('gv_access_token');
-                localStorage.removeItem('gv_token_expiry');
-                localStorage.removeItem('gv_login_time');
-                localStorage.removeItem('admin_token');
-                localStorage.removeItem('admin_token_expiry');
-            }
-            return null;
-        }
-        return userToken;
-    }
-
-    // 2. Admin Token fallback
-    const token = sessionStorage.getItem('admin_token') || (isRemembered ? localStorage.getItem('admin_token') : null);
-    if (!token) return null;
-    const expiry = parseInt(sessionStorage.getItem('admin_token_expiry') || (isRemembered ? localStorage.getItem('admin_token_expiry') : ''), 10);
-    if (expiry && Date.now() >= expiry) {
-        if (typeof clearAuthSession === 'function') {
-            clearAuthSession();
-        } else {
-            sessionStorage.removeItem('admin_token');
-            sessionStorage.removeItem('admin_token_expiry');
-            localStorage.removeItem('admin_token');
-            localStorage.removeItem('admin_token_expiry');
-        }
-        if (typeof hideAdminControls === 'function') hideAdminControls();
-        return null;
-    }
-    return token;
+    if (Date.now() >= sessionDeadline()) return null;
+    return sessionStorage.getItem('gv_access_token') || sessionStorage.getItem('admin_token');
 }
 
 async function handleAuthError(res) {
@@ -195,8 +146,22 @@ function apiPut(endpoint, data, isFormData = false, keepalive = false) {
 }
 
 function apiPatch(endpoint, data) {
+    if (/^\/games\/\d+\/status$/.test(endpoint)) {
+        const previous = adminWrites.get(endpoint);
+        const token = getAuthToken();
+        const send = () => {
+            if (!token || getAuthToken() !== token) throw new Error('Session changed');
+            return sendData('PATCH', endpoint, data);
+        };
+        const request = (previous || Promise.resolve()).then(send, send).finally(() => {
+            if (adminWrites.get(endpoint) === request) adminWrites.delete(endpoint);
+        });
+        adminWrites.set(endpoint, request);
+        return request;
+    }
     return sendData('PATCH', endpoint, data);
 }
+const adminWrites = new Map();
 
 function apiDelete(endpoint) {
     return apiRequest(endpoint, { method: 'DELETE' });
@@ -269,7 +234,7 @@ function getUserPrefKey() {
     const owner = libraryOwner();
     if (owner) return 'gv_library_' + owner;
     if (!getAuthToken()) return 'gv_visitor_preferences';
-    const name = sessionStorage.getItem('gv_username') || localStorage.getItem('gv_username');
+    const name = sessionStorage.getItem('gv_username');
     return 'gv_user_prefs_' + (name || 'admin').toLowerCase();
 }
 
@@ -295,12 +260,16 @@ let retryTimer;
 
 function getVisitorPreferences() {
     try {
-        return { ...emptyLibrary(), ...JSON.parse(localStorage.getItem(getUserPrefKey())) };
+        return { ...emptyLibrary(), ...JSON.parse(preferenceStorage().getItem(getUserPrefKey())) };
     } catch { return emptyLibrary(); }
 }
 
+function preferenceStorage(key = getUserPrefKey()) {
+    return key === 'gv_visitor_preferences' ? localStorage : sessionStorage;
+}
+
 function cacheLibrary(key, prefs) {
-    try { localStorage.setItem(key, JSON.stringify(prefs)); }
+    try { preferenceStorage(key).setItem(key, JSON.stringify(prefs)); }
     catch (err) { console.warn('Library cache unavailable', err); }
 }
 
@@ -338,8 +307,22 @@ function flushGame(owner, key) {
                 const result = await apiPut('/me/games/' + gid, item.patch, false, true);
                 if (!result.success || String(result.entry?.game_id) !== gid) throw new Error('Save not confirmed');
             } catch (err) {
+                if (err.permanent) {
+                    // A rejected patch must not override the server on every future login.
+                    if (pendingWrite(key)?.version === item.version) {
+                        storeWrite(key, null);
+                        libraryRequests.delete(owner);
+                        if (libraryOwner() === owner) {
+                            window.showToast?.('This change was rejected. Refreshing your library.', 'error');
+                            setTimeout(() => reloadLibraryState(owner), 0);
+                        }
+                        return;
+                    }
+                    continue;
+                }
                 // Leave unsent changes for the same account after reconnect or login.
-                if (libraryOwner() === owner && !retryTimer && !err.permanent) {
+                if (libraryOwner() === owner && !retryTimer) {
+                    window.showToast?.('Save pending. We’ll retry when you reconnect.', 'info');
                     retryTimer = setTimeout(() => {
                         retryTimer = null;
                         retryLibraryWrites();
@@ -362,7 +345,18 @@ function retryLibraryWrites() {
     const owner = libraryOwner();
     if (owner) pendingGames(owner).forEach(key => flushGame(owner, key));
 }
-window.addEventListener('online', retryLibraryWrites);
+async function reloadLibraryState(owner) {
+    if (!owner || owner !== libraryOwner() || !window.__ALL_GAMES__) return;
+    const games = window.__ALL_GAMES__;
+    await applyVisitorPreferences(games);
+    if (owner !== libraryOwner() || games !== window.__ALL_GAMES__) return;
+    window.refreshStats?.();
+    window.refreshGrids?.();
+}
+window.addEventListener('online', () => {
+    retryLibraryWrites();
+    reloadLibraryState(libraryOwner());
+});
 
 function saveVisitorPreference(type, gameId, value) {
     const field = preferenceFields[type];
@@ -376,9 +370,11 @@ function saveVisitorPreference(type, gameId, value) {
     if (!owner) return;
 
     const key = 'gv_pending_' + owner + '_' + gid;
-    const patch = { ...pendingWrite(key)?.patch };
+    const pending = pendingWrite(key);
+    const patch = { ...pending?.patch };
     patch[field] = type === 'statuses' ? value || 'not_started'
         : type === 'ratings' ? value : Boolean(value);
+    if (pending && pending.patch[field] === patch[field]) return flushGame(owner, key);
     for (const read of activeReads) {
         if (read.owner === owner) read.changes.set(gid, { ...read.changes.get(gid), ...patch });
     }
@@ -411,16 +407,24 @@ async function applyVisitorPreferences(games) {
     if (!Array.isArray(games) || !games.length) return;
     const owner = libraryOwner();
     const key = getUserPrefKey();
-    applyLibraryCache(games, getVisitorPreferences(), !owner && typeof isAdmin === 'function' && isAdmin());
-    if (!owner) return;
+    const gamesCache = getVisitorPreferences();
+    if (!owner) {
+        applyLibraryCache(games, gamesCache, typeof isAdmin === 'function' && isAdmin());
+        return;
+    }
 
     // Preserve only fields changed during a read. Other games and unrelated
     // fields still need the server snapshot, especially on a fresh login.
     const read = { owner, changes: new Map() };
     for (const pending of pendingGames(owner)) {
         const item = pendingWrite(pending);
-        if (item) read.changes.set(pending.split('_').pop(), item.patch);
+        if (item) {
+            const id = pending.split('_').pop();
+            read.changes.set(id, item.patch);
+            mergeLibraryRow(gamesCache, id, item.patch);
+        }
     }
+    applyLibraryCache(games, gamesCache, false);
     activeReads.add(read);
     retryLibraryWrites();
     try {
@@ -436,6 +440,9 @@ async function applyVisitorPreferences(games) {
         cacheLibrary(key, prefs);
         applyLibraryCache(games, prefs, false);
     } catch (err) {
+        if (libraryOwner() === owner) {
+            window.showToast?.('Library sync is unavailable. Some saved games may be missing until you reconnect.', 'info');
+        }
         console.warn('Using cached game library', err);
     } finally {
         activeReads.delete(read);

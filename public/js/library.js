@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
         type: 'all',       // 'all', 'favorites', 'collections', 'playing', 'backlog', 'completed', 'masterpieces'
         genre: null,
         platform: null,
+        minRating: '',
+        year: '',
         sort: 'recently_played',
         searchQuery: '',
         viewMode: 'grid'   // 'grid', 'list', or 'bundles' while type === 'collections'
@@ -51,10 +53,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const badgeBookmarked = document.getElementById('badgeCountBookmarked');
 
     // ── 1. Fetch & Initialize Collection ──
+    const skeleton = gamesContainer.querySelector('.skeleton-grid').cloneNode(true);
+    let catalogReady = false;
+    let loading = false;
     async function loadLibrary() {
+        if (loading) return;
+        loading = true;
+        window.removeEventListener('online', loadLibrary);
+        gamesContainer?.setAttribute('aria-busy', 'true');
+        gamesContainer.replaceChildren(skeleton.cloneNode(true));
+        gamesContainer.classList.toggle('loading-list', currentFilter.viewMode === 'list');
+        catalogCount.textContent = '…';
+        filterBtn.disabled = true;
         try {
-            const data = await apiGet('/games?limit=500');
-            allGames = Array.isArray(data) ? data : (data.games || []);
+            const restoring = getAuthToken() || location.hash.includes('access_token=');
+            const [catalog] = await Promise.all([window.GameCatalog.getCatalog(), restoring && window.authReady]);
+            allGames = catalog.map(g => ({ ...g }));
             if (typeof applyVisitorPreferences === 'function') {
                 await applyVisitorPreferences(allGames);
             }
@@ -64,18 +78,27 @@ document.addEventListener('DOMContentLoaded', () => {
             initSpotlightCard(allGames);
             initDimensionalRadar(allGames);
             populateFilterOptions(allGames);
+            catalogReady = true;
+            filterBtn.disabled = false;
             readUrlState();
             syncRadarWithFilter(currentFilter.type);
             applyFilters();
         } catch (err) {
+            catalogCount.textContent = '—';
             console.error('Failed to load library data:', err);
             if (gamesContainer) {
                 gamesContainer.innerHTML = `
                     <div class="catalog-empty-state">
-                        <p>Error loading library: ${escHtml(err.message)}</p>
+                        <p role="alert">Couldn’t load your games. Check your connection and try again.</p>
+                        <button type="button" class="catalog-btn" data-retry>Try again</button>
                     </div>
                 `;
+                gamesContainer.querySelector('[data-retry]').addEventListener('click', loadLibrary);
+                window.addEventListener('online', loadLibrary, { once: true });
             }
+        } finally {
+            loading = false;
+            gamesContainer?.removeAttribute('aria-busy');
         }
     }
 
@@ -136,10 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const openBtn = document.getElementById('bentoSpotlightOpenBtn');
         if (!card || !Array.isArray(games) || games.length === 0) return;
 
-        // Prefer currently playing or top-rated titles for the spotlight pool
-        const curated = games.filter(g => (g.play_status || '').toLowerCase() === 'playing' || (Number(g.rating) || 0) >= 8);
-        spotlightPool = curated.length > 0 ? curated : games;
-
+        spotlightPool = window.GameCatalog.recommend(games, null, 24);
         renderSpotlightGame(spotlightPool[0]);
 
         if (shuffleBtn && !shuffleBtn.dataset.wired) {
@@ -217,7 +237,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof createRadarCoreScene === 'function') {
             // Radar widget mode: collection-core.js centers/scales the scene down and
             // always orbits ALL games; pills open the shared-element detail view.
-            createRadarCoreScene(radarCanvas, radarPills, games);
+            try {
+                createRadarCoreScene(radarCanvas, radarPills, games);
+            } catch (error) {
+                console.warn('Radar unavailable', error);
+                radarCanvas.textContent = '3D preview unavailable. Browse your games below.';
+            }
         } else if (typeof initCollectionCore === 'function') {
             initCollectionCore(games);
         }
@@ -228,21 +253,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const params = new URLSearchParams(window.location.search);
         const filterParam = params.get('filter') || params.get('status') || 'all';
         const searchParam = params.get('q') || '';
-        const genreParam = params.get('genre') || null;
-        const platformParam = params.get('platform') || null;
         const sortParam = params.get('sort') || 'recently_played';
 
         currentFilter.type = filterParam;
         currentFilter.searchQuery = searchParam;
-        currentFilter.genre = genreParam;
-        currentFilter.platform = platformParam;
+        for (const [key, select] of Object.entries(filterFields)) {
+            const value = (params.get(key) || '').toLowerCase();
+            const match = Array.from(select.options).find(option => option.value.toLowerCase() === value);
+            currentFilter[key] = select.value = match?.value || '';
+        }
         currentFilter.sort = sortParam;
 
         if (searchInput) searchInput.value = searchParam;
         if (sortSelect) sortSelect.value = sortParam;
-        markActiveGenreChip(genreParam);
-        markActivePlatformChip(platformParam);
-
+        updateFilterButtonIndicator();
         updateActiveSidebarVisual(filterParam);
     }
 
@@ -311,6 +335,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── 5. Filtering & Sorting Engine ──
     function applyFilters() {
+        if (!catalogReady) {
+            gamesContainer.classList.toggle('loading-list', currentFilter.viewMode === 'list');
+            return;
+        }
         let results = [...allGames];
 
         // 1. Sidebar Category Filter
@@ -355,27 +383,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 const platforms = Array.isArray(g.platforms)
                     ? g.platforms.map(x => (typeof x === 'object' ? x.platform_name || x.name : x).toLowerCase())
                     : [];
-                return platforms.some(p => p === pTarget || p.includes(pTarget) || pTarget.includes(p));
+                return platforms.includes(pTarget);
             });
         }
 
-        // 4. Live Search Query (matches title, description, genres, platforms, developer, publisher)
-        if (currentFilter.searchQuery.trim()) {
-            const q = currentFilter.searchQuery.toLowerCase().trim();
-            results = results.filter(g => {
-                const name = (g.name || g.game_name || '').toLowerCase();
-                const desc = (g.description || '').toLowerCase();
-                const dev = (g.developer_name || g.developer || '').toLowerCase();
-                const pub = (g.publisher_name || g.publisher || '').toLowerCase();
-                const genres = (Array.isArray(g.genres) ? g.genres : [])
-                    .map(x => (typeof x === 'object' ? x.genre_name || x.name || '' : String(x)).toLowerCase())
-                    .join(' ');
-                const platforms = (Array.isArray(g.platforms) ? g.platforms : [])
-                    .map(x => (typeof x === 'object' ? x.platform_name || x.name || '' : String(x)).toLowerCase())
-                    .join(' ');
-                return name.includes(q) || genres.includes(q) || platforms.includes(q) || dev.includes(q) || pub.includes(q) || desc.includes(q);
-            });
+        if (currentFilter.minRating) {
+            results = results.filter(game => Number(game.rating) >= Number(currentFilter.minRating));
         }
+        if (currentFilter.year) {
+            results = results.filter(game => releaseYear(game) === currentFilter.year);
+        }
+
+        const query = currentFilter.searchQuery.trim();
+        if (query) results = window.GameCatalog.search(results, query);
 
         // 5. Sorting
         switch (currentFilter.sort) {
@@ -390,40 +410,96 @@ document.addEventListener('DOMContentLoaded', () => {
                 break;
             case 'recently_played':
             default:
+                if (query) break;
                 // No last_played column exists — newest added (highest game_id) first
                 results.sort((a, b) => (b.id || b.game_id || 0) - (a.id || a.game_id || 0));
                 break;
         }
 
         if (catalogCount) catalogCount.textContent = results.length;
+        filterDone.textContent = 'Show ' + results.length + (results.length === 1 ? ' game' : ' games');
         renderCatalog(results);
     }
 
     // ── 6. Render (Grid / Genre Bundles / List) ──
+    let pageObserver;
+    let renderKey;
+    let rendered = 0;
     function renderCatalog(games) {
+        pageObserver?.disconnect();
+        const key = JSON.stringify(currentFilter);
+        const initial = key === renderKey ? Math.max(24, rendered) : 24;
+        renderKey = key;
+        rendered = 0;
         if (!gamesContainer) return;
         gamesContainer.innerHTML = '';
 
         if (games.length === 0) {
-            gamesContainer.innerHTML = `
-                <div class="catalog-empty-state">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <path d="M8 12h8"></path>
-                    </svg>
-                    <p style="font-size: 1.1rem; margin-bottom: 4px;">No games found in this view</p>
-                    <span style="font-size: 0.85rem; color: var(--gv-text-muted);">Try adjusting your search query or filters</span>
-                </div>
-            `;
+            const filtered = activeFilterCount() > 0 || currentFilter.searchQuery.trim();
+            const empty = document.createElement('div');
+            empty.className = 'catalog-empty-state';
+            empty.setAttribute('role', 'status');
+            const message = document.createElement('p');
+            message.textContent = filtered ? 'No games match your search or filters.' : 'No games in this view yet.';
+            empty.append(message);
+            if (filtered || currentFilter.type !== 'all') {
+                const button = document.createElement('button');
+                button.className = 'catalog-btn';
+                button.textContent = filtered ? 'Clear search and filters' : 'Browse all games';
+                button.onclick = () => filtered ? resetFilters(true) : setUrlState('all');
+                empty.append(button);
+            }
+            gamesContainer.append(empty);
             return;
         }
 
-        if (currentFilter.viewMode === 'list') {
-            renderListView(games);
-        } else if (currentFilter.type === 'collections') {
-            renderGenreBundles(games);
-        } else {
-            renderGridView(games);
+        const listMode = currentFilter.viewMode === 'list';
+        const grouped = !listMode && currentFilter.type === 'collections';
+        const groups = new Map();
+        if (grouped) {
+            for (const game of games) {
+                const name = gameGenres(game, 1, ',');
+                if (!groups.has(name)) groups.set(name, []);
+                groups.get(name).push(game);
+            }
+            games = [...groups.values()].sort((a, b) => b.length - a.length).flat();
+        }
+        const wrap = document.createElement('div');
+        wrap.className = grouped ? 'genre-bundles-wrap' : listMode ? 'compact-list-view' : 'wide-cards-grid';
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'catalog-btn';
+        more.style.margin = '24px auto';
+        more.textContent = 'Load more games';
+        gamesContainer.append(wrap, more);
+        let target = wrap;
+        let lastGroup;
+        function append(count) {
+            if (!more.isConnected) return;
+            const end = Math.min(rendered + count, games.length);
+            for (; rendered < end; rendered++) {
+                const game = games[rendered];
+                if (grouped) {
+                    const genre = gameGenres(game, 1, ',');
+                    if (genre !== lastGroup) {
+                        lastGroup = genre;
+                        target = createBundle(wrap, genre, groups.get(genre));
+                    }
+                }
+                target.appendChild(listMode ? buildListRow(game) : buildWideCard(game));
+            }
+            if (rendered >= games.length) {
+                pageObserver?.disconnect();
+                more.remove();
+            }
+        }
+        more.addEventListener('click', () => append(24));
+        append(initial);
+        if (more.isConnected && 'IntersectionObserver' in window) {
+            pageObserver = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) append(24);
+            }, { rootMargin: '320px' });
+            pageObserver.observe(more);
         }
     }
 
@@ -545,84 +621,54 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 6B. Grid View (16:9 Widescreen Cards)
-    function renderGridView(games) {
+    function createBundle(wrap, genre, bundleGames) {
+        const bundle = document.createElement('div');
+        bundle.className = 'genre-bundle';
+
+        const header = document.createElement('div');
+        header.className = 'genre-bundle-header';
+        header.innerHTML = `
+            <span class="genre-bundle-diamond">◈</span>
+            <h3 class="genre-bundle-name">${escHtml(genre)}</h3>
+            <span class="genre-bundle-count">${bundleGames.length} game${bundleGames.length === 1 ? '' : 's'}</span>
+        `;
+        bundle.appendChild(header);
+
         const grid = document.createElement('div');
-        grid.className = 'wide-cards-grid';
-        games.forEach(game => grid.appendChild(buildWideCard(game)));
-        gamesContainer.appendChild(grid);
+        grid.className = 'wide-cards-grid bundle-grid';
+
+        bundle.appendChild(grid);
+
+        wrap.appendChild(bundle);
+        return grid;
     }
 
-    // 6C. Collections View — genre bundles (each genre = one bundle section)
-    function renderGenreBundles(games) {
-        const bundles = new Map();
-        games.forEach(game => {
-            const genre = gameGenres(game, 1, ',');
-            if (!bundles.has(genre)) bundles.set(genre, []);
-            bundles.get(genre).push(game);
-        });
+    function buildListRow(game) {
+        const row = document.createElement('div');
+        row.className = 'list-row-item';
+        row.dataset.gameId = game.id || game.game_id;
 
-        const wrap = document.createElement('div');
-        wrap.className = 'genre-bundles-wrap';
+        const rawCover = game.cover_image || 'static/images/card-placeholder.svg';
+        const coverUrl = typeof getImageUrl === 'function' ? getImageUrl(rawCover, true) : rawCover;
+        const rawStatus = displayStatus(game);
 
-        Array.from(bundles.keys()).sort((a, b) => bundles.get(b).length - bundles.get(a).length).forEach(genre => {
-            const bundleGames = bundles.get(genre);
-            const bundle = document.createElement('div');
-            bundle.className = 'genre-bundle';
+        row.innerHTML = `
+            <img class="list-thumb" src="${escHtml(coverUrl)}" alt="${escHtml(game.name || game.game_name)}" loading="lazy">
+            <span class="list-title">${escHtml(game.name || game.game_name)}</span>
+            <span class="list-meta">${escHtml(gameGenres(game, 2, ', '))}</span>
+            <span class="list-meta wide-status-pill status-${rawStatus}" style="font-size: 0.7rem; padding: 2px 8px;">
+                ${statusLabel(rawStatus)}
+            </span>
+            <span class="wide-card-rating" style="font-size: 0.82rem;">★ ${starScore(game)}</span>
+            <button class="wide-card-fav-btn ${game.is_favorited ? 'active' : ''}" style="width: 28px; height: 28px;" aria-label="Toggle Favorite">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+        `;
 
-            const header = document.createElement('div');
-            header.className = 'genre-bundle-header';
-            header.innerHTML = `
-                <span class="genre-bundle-diamond">◈</span>
-                <h3 class="genre-bundle-name">${escHtml(genre)}</h3>
-                <span class="genre-bundle-count">${bundleGames.length} game${bundleGames.length === 1 ? '' : 's'}</span>
-            `;
-            bundle.appendChild(header);
-
-            const grid = document.createElement('div');
-            grid.className = 'wide-cards-grid bundle-grid';
-            bundleGames.forEach(game => grid.appendChild(buildWideCard(game)));
-            bundle.appendChild(grid);
-
-            wrap.appendChild(bundle);
-        });
-
-        gamesContainer.appendChild(wrap);
-    }
-
-    // 6D. List View
-    function renderListView(games) {
-        const list = document.createElement('div');
-        list.className = 'compact-list-view';
-
-        games.forEach(game => {
-            const row = document.createElement('div');
-            row.className = 'list-row-item';
-            row.dataset.gameId = game.id || game.game_id;
-
-            const rawCover = game.cover_image || 'static/images/card-placeholder.svg';
-            const coverUrl = typeof getImageUrl === 'function' ? getImageUrl(rawCover, true) : rawCover;
-            const rawStatus = displayStatus(game);
-
-            row.innerHTML = `
-                <img class="list-thumb" src="${escHtml(coverUrl)}" alt="${escHtml(game.name || game.game_name)}" loading="lazy">
-                <span class="list-title">${escHtml(game.name || game.game_name)}</span>
-                <span class="list-meta">${escHtml(gameGenres(game, 2, ', '))}</span>
-                <span class="list-meta wide-status-pill status-${rawStatus}" style="font-size: 0.7rem; padding: 2px 8px;">
-                    ${statusLabel(rawStatus)}
-                </span>
-                <span class="wide-card-rating" style="font-size: 0.82rem;">★ ${starScore(game)}</span>
-                <button class="wide-card-fav-btn ${game.is_favorited ? 'active' : ''}" style="width: 28px; height: 28px;" aria-label="Toggle Favorite">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                </button>
-            `;
-
-            attachImageFallback(row.querySelector('.list-thumb'));
-            wireFavoriteButton(row.querySelector('.wide-card-fav-btn'), game);
-            row.addEventListener('click', () => openDetail(row, game));
-            list.appendChild(row);
-        });
-
-        gamesContainer.appendChild(list);
+        attachImageFallback(row.querySelector('.list-thumb'));
+        wireFavoriteButton(row.querySelector('.wide-card-fav-btn'), game);
+        row.addEventListener('click', () => openDetail(row, game));
+        return row;
     }
 
     // ── 7. Sidebar Click Handlers ──
@@ -660,14 +706,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const matches = allGames.filter(g => {
-            const name = (g.name || g.game_name || '').toLowerCase();
-            const genres = (Array.isArray(g.genres) ? g.genres : [])
-                .map(x => (typeof x === 'object' ? x.genre_name || x.name : x).toLowerCase()).join(' ');
-            const platforms = (Array.isArray(g.platforms) ? g.platforms : [])
-                .map(x => (typeof x === 'object' ? x.platform_name || x.name : x).toLowerCase()).join(' ');
-            return name.includes(q) || genres.includes(q) || platforms.includes(q);
-        }).slice(0, 6);
+        const matches = window.GameCatalog.search(allGames, q).slice(0, 6);
 
         currentSuggestionMatches = matches;
         selectedSuggestionIndex = -1;
@@ -813,135 +852,87 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ── 11. Filter Popover (Genres & Platforms) ──
+    const filterFields = {
+        genre: document.getElementById('filterGenre'),
+        platform: document.getElementById('filterPlatform'),
+        minRating: document.getElementById('filterRating'),
+        year: document.getElementById('filterYear')
+    };
+    const filterDone = document.getElementById('filterDone');
+
+    function releaseYear(game) {
+        return String(game.release_date || '').match(/^\d{4}/)?.[0];
+    }
+
     function populateFilterOptions(games) {
-        const genreContainer = document.getElementById('filterPopoverGenres');
-        const platformContainer = document.getElementById('filterPopoverPlatforms');
-
-        // A. Populate Genres
-        if (genreContainer) {
-            const genreSet = new Set();
-            games.forEach(g => {
-                if (Array.isArray(g.genres)) {
-                    g.genres.forEach(x => genreSet.add(typeof x === 'object' ? x.genre_name || x.name : x));
-                }
-            });
-
-            genreContainer.innerHTML = '';
-            Array.from(genreSet).sort().forEach(genre => {
-                const chip = document.createElement('span');
-                chip.className = 'filter-chip';
-                chip.dataset.genre = genre;
-                chip.textContent = genre;
-                chip.addEventListener('click', () => {
-                    const isActive = currentFilter.genre === genre;
-                    currentFilter.genre = isActive ? null : genre;
-                    markActiveGenreChip(currentFilter.genre);
-
-                    const url = new URL(window.location.href);
-                    if (currentFilter.genre) {
-                        url.searchParams.set('genre', currentFilter.genre);
-                    } else {
-                        url.searchParams.delete('genre');
-                    }
-                    window.history.replaceState({}, '', url);
-                    applyFilters();
-                });
-                genreContainer.appendChild(chip);
-            });
-            markActiveGenreChip(currentFilter.genre);
+        function populate(select, values) {
+            select.length = 1;
+            for (const value of values) select.add(new Option(value, value));
         }
-
-        // B. Populate Platforms (7.2 B: Platform Filter Pill Group)
-        if (platformContainer) {
-            const platformSet = new Set();
-            games.forEach(g => {
-                if (Array.isArray(g.platforms)) {
-                    g.platforms.forEach(x => {
-                        const name = typeof x === 'object' ? x.platform_name || x.name : x;
-                        if (name) platformSet.add(name);
-                    });
-                }
-            });
-
-            platformContainer.innerHTML = '';
-            Array.from(platformSet).sort().forEach(platform => {
-                const chip = document.createElement('span');
-                chip.className = 'filter-chip';
-                chip.dataset.platform = platform;
-                chip.textContent = platform;
-                chip.addEventListener('click', () => {
-                    const isActive = currentFilter.platform === platform;
-                    currentFilter.platform = isActive ? null : platform;
-                    markActivePlatformChip(currentFilter.platform);
-
-                    const url = new URL(window.location.href);
-                    if (currentFilter.platform) {
-                        url.searchParams.set('platform', currentFilter.platform);
-                    } else {
-                        url.searchParams.delete('platform');
-                    }
-                    window.history.replaceState({}, '', url);
-                    applyFilters();
-                });
-                platformContainer.appendChild(chip);
-            });
-            markActivePlatformChip(currentFilter.platform);
+        for (const key of ['genre', 'platform']) {
+            const values = games.flatMap(game => game[key + 's'] || [])
+                .map(item => item[key + '_name'] || item.name || item);
+            populate(filterFields[key], [...new Set(values.filter(Boolean))].sort());
         }
-
-        updateFilterButtonIndicator();
+        const years = new Set(games.map(releaseYear).filter(Boolean));
+        populate(filterFields.year, [...years].sort().reverse());
+        const rating = filterFields.minRating;
+        rating.length = 1;
+        for (let score = 10; score >= 1; score -= 0.5) {
+            rating.add(new Option(score + ' / 10', String(score)));
+        }
     }
 
-    function markActiveGenreChip(genre) {
-        document.querySelectorAll('#filterPopoverGenres .filter-chip').forEach(c => {
-            c.classList.toggle('active', !!genre && c.dataset.genre === genre);
-        });
-        updateFilterButtonIndicator();
-    }
-
-    function markActivePlatformChip(platform) {
-        document.querySelectorAll('#filterPopoverPlatforms .filter-chip').forEach(c => {
-            c.classList.toggle('active', !!platform && c.dataset.platform === platform);
-        });
-        updateFilterButtonIndicator();
+    function activeFilterCount() {
+        return Object.keys(filterFields).filter(key => currentFilter[key]).length;
     }
 
     function updateFilterButtonIndicator() {
-        if (!filterBtn) return;
-        const hasActive = Boolean(currentFilter.genre || currentFilter.platform);
-        filterBtn.classList.toggle('has-filters', hasActive);
+        const count = activeFilterCount();
+        const label = count ? 'Filters (' + count + ')' : 'Filters';
+        filterBtn.querySelector('span').textContent = label;
+        filterBtn.setAttribute('aria-label', label);
+        filterBtn.classList.toggle('has-filters', count > 0);
     }
 
-    if (filterBtn && filterPopover) {
-        filterBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isHidden = filterPopover.classList.contains('hidden');
-            filterPopover.classList.toggle('hidden', !isHidden);
-            filterBtn.classList.toggle('active', isHidden);
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!filterPopover.contains(e.target) && e.target !== filterBtn) {
-                filterPopover.classList.add('hidden');
-                filterBtn.classList.remove('active');
-            }
-        });
+    function commitFilters(clearSearch = false) {
+        const url = new URL(location.href);
+        for (const [key, select] of Object.entries(filterFields)) {
+            currentFilter[key] = select.value;
+            if (select.value) url.searchParams.set(key, select.value);
+            else url.searchParams.delete(key);
+        }
+        if (clearSearch) {
+            currentFilter.searchQuery = searchInput.value = '';
+            hideSearchSuggestions();
+            url.searchParams.delete('q');
+        }
+        history.replaceState(history.state, '', url);
+        updateFilterButtonIndicator();
+        applyFilters();
     }
 
-    const resetFiltersBtn = document.getElementById('resetPopoverFiltersBtn');
-    if (resetFiltersBtn) {
-        resetFiltersBtn.addEventListener('click', () => {
-            currentFilter.genre = null;
-            currentFilter.platform = null;
-            markActiveGenreChip(null);
-            markActivePlatformChip(null);
-            const url = new URL(window.location.href);
-            url.searchParams.delete('genre');
-            url.searchParams.delete('platform');
-            window.history.replaceState({}, '', url);
-            applyFilters();
-        });
+    function resetFilters(clearSearch = false) {
+        for (const field of Object.values(filterFields)) field.value = '';
+        commitFilters(clearSearch);
     }
+
+    function toggleFilters(open) {
+        filterPopover.classList.toggle('hidden', !open);
+        filterBtn.classList.toggle('active', open);
+        filterBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    filterPopover.addEventListener('change', () => commitFilters());
+    document.getElementById('resetPopoverFiltersBtn').onclick = () => resetFilters();
+    filterBtn.onclick = () => toggleFilters(filterPopover.classList.contains('hidden'));
+    filterDone.onclick = () => {
+        toggleFilters(false);
+        filterBtn.focus();
+    };
+    document.addEventListener('click', event => {
+        if (!filterPopover.contains(event.target) && !filterBtn.contains(event.target)) toggleFilters(false);
+    });
 
     // ── Mobile 3D Radar Accordion Toggle (<768px, 7.2 C) ──
     const radarMobileToggle = document.getElementById('radarMobileToggle');
@@ -1106,8 +1097,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (e.key === 'Escape') {
             hideSearchSuggestions();
             if (filterPopover && !filterPopover.classList.contains('hidden')) {
-                filterPopover.classList.add('hidden');
-                if (filterBtn) filterBtn.classList.remove('active');
+                toggleFilters(false);
+                filterBtn.focus();
             }
             closeMobileSidebar();
         }

@@ -27,12 +27,15 @@ const USER_EMAIL_KEY = 'gv_email';
 const USER_AVATAR_KEY = 'gv_avatar_url';
 const PENDING_EMAIL_KEY = 'gv_pending_email';
 const LOGIN_TIME_KEY = 'gv_login_time';
-const REMEMBER_ME_KEY = 'gv_remember_me';
-
-// Session windows: 3 hours default (public PC), 30 days if "Remember me" is checked
-const AUTO_LOGOUT_HOURS = 3;
-const AUTO_LOGOUT_MS = AUTO_LOGOUT_HOURS * 60 * 60 * 1000;
-const REMEMBER_MS = 30 * 24 * 60 * 60 * 1000;
+// Distinct Supabase storage keys also isolate SDK broadcast channels between tabs.
+const sdkKey = sessionStorage.getItem('gv_sdk_key') || 'gv-session-' + Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+sessionStorage.setItem('gv_sdk_key', sdkKey);
+for (const key of [SESSION_TOKEN_KEY, SESSION_EXPIRY_KEY, USER_TOKEN_KEY, USER_EXPIRY_KEY,
+    USER_ROLE_KEY, USER_NAME_KEY, USER_EMAIL_KEY, USER_AVATAR_KEY, PENDING_EMAIL_KEY,
+    LOGIN_TIME_KEY, 'gv_remember_me']) localStorage.removeItem(key);
+for (const key of Object.keys(localStorage)) {
+    if (key.startsWith('gv_library_') || key.startsWith('gv_user_prefs_')) localStorage.removeItem(key);
+}
 
 window.supabaseClient = null;
 window.currentUser = null;
@@ -159,148 +162,49 @@ function checkPendingToasts() {
 }
 
 function getActiveSessionDuration() {
-    const isRemembered = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
-    return isRemembered ? REMEMBER_MS : AUTO_LOGOUT_MS;
+    return sessionDuration(sessionStorage.getItem(USER_ROLE_KEY));
 }
 
-// --- Role & Auth State Checks ---
 function isAdmin() {
-    if (!isLoggedIn()) return false;
-    if (window.currentUser && window.currentUser.role === 'admin' && window.currentUser.is_admin === true) {
-        return true;
-    }
-    const isRemembered = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
-    const role = sessionStorage.getItem(USER_ROLE_KEY) || (isRemembered ? localStorage.getItem(USER_ROLE_KEY) : null);
-    if (role !== 'admin') return false;
-
-    const token = sessionStorage.getItem(USER_TOKEN_KEY)
-        || sessionStorage.getItem(SESSION_TOKEN_KEY)
-        || (isRemembered ? (localStorage.getItem(USER_TOKEN_KEY) || localStorage.getItem(SESSION_TOKEN_KEY)) : null);
-    return Boolean(token);
+    return isLoggedIn() && sessionStorage.getItem(USER_ROLE_KEY) === 'admin';
 }
 window.isAdmin = isAdmin;
 
 function isLoggedIn() {
-    const isRemembered = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
-    const token = (typeof getAuthToken === 'function')
-        ? getAuthToken()
-        : (sessionStorage.getItem(USER_TOKEN_KEY)
-            || sessionStorage.getItem(SESSION_TOKEN_KEY)
-            || (isRemembered ? (localStorage.getItem(USER_TOKEN_KEY) || localStorage.getItem(SESSION_TOKEN_KEY)) : null));
-    if (!token) return false;
-
-    // Check session duration (30 days if Remember Me, else 3 hours)
-    const duration = getActiveSessionDuration();
-    const loginTime = parseInt(
-        sessionStorage.getItem(LOGIN_TIME_KEY) || (isRemembered ? localStorage.getItem(LOGIN_TIME_KEY) : ''),
-        10
-    );
-    if (loginTime && (Date.now() - loginTime) >= duration) {
-        clearAuthSession();
-        return false;
-    }
-
-    const expiry = parseInt(
-        sessionStorage.getItem(USER_EXPIRY_KEY)
-            || sessionStorage.getItem(SESSION_EXPIRY_KEY)
-            || (isRemembered ? (localStorage.getItem(USER_EXPIRY_KEY) || localStorage.getItem(SESSION_EXPIRY_KEY)) : ''),
-        10
-    );
-    if (expiry && Date.now() >= expiry) {
-        clearAuthSession();
-        return false;
-    }
-    return true;
+    return Boolean(getAuthToken());
 }
 window.isLoggedIn = isLoggedIn;
 
 function clearAuthSession() {
-    // Keep only pending writes, scoped to the account that made them.
-    if (typeof libraryOwner === 'function') {
-        const token = sessionStorage.getItem(USER_TOKEN_KEY) || localStorage.getItem(USER_TOKEN_KEY);
-        const owner = libraryOwner(token);
-        if (owner) localStorage.removeItem('gv_library_' + owner);
+    // Pending changes remain in the account-specific retry queue.
+    for (const key of Object.keys(sessionStorage)) {
+        if (key.startsWith('gv_library_') || key.startsWith('gv_user_prefs_') ||
+            key === sdkKey || key.startsWith(sdkKey + '-')) sessionStorage.removeItem(key);
     }
-    sessionStorage.removeItem(SESSION_TOKEN_KEY);
-    sessionStorage.removeItem(SESSION_EXPIRY_KEY);
-    sessionStorage.removeItem(USER_TOKEN_KEY);
-    sessionStorage.removeItem(USER_EXPIRY_KEY);
-    sessionStorage.removeItem(USER_ROLE_KEY);
-    sessionStorage.removeItem(USER_NAME_KEY);
-    sessionStorage.removeItem(USER_EMAIL_KEY);
-    sessionStorage.removeItem(USER_AVATAR_KEY);
-    sessionStorage.removeItem(PENDING_EMAIL_KEY);
-    sessionStorage.removeItem(LOGIN_TIME_KEY);
-
-    localStorage.removeItem(SESSION_TOKEN_KEY);
-    localStorage.removeItem(SESSION_EXPIRY_KEY);
-    localStorage.removeItem(USER_TOKEN_KEY);
-    localStorage.removeItem(USER_EXPIRY_KEY);
-    localStorage.removeItem(USER_ROLE_KEY);
-    localStorage.removeItem(USER_NAME_KEY);
-    localStorage.removeItem(USER_EMAIL_KEY);
-    localStorage.removeItem(USER_AVATAR_KEY);
-    localStorage.removeItem(PENDING_EMAIL_KEY);
-    localStorage.removeItem(LOGIN_TIME_KEY);
-    localStorage.removeItem(REMEMBER_ME_KEY);
-
-    // Clean any Supabase auth keys stored in localStorage safely
-    try {
-        for (let i = localStorage.length - 1; i >= 0; i--) {
-            const k = localStorage.key(i);
-            if (k && (k.startsWith('sb-') || k.includes('auth-token'))) {
-                localStorage.removeItem(k);
-            }
-        }
-    } catch(e) {}
-
-    if (window._autoSignOutTimer) {
-        clearTimeout(window._autoSignOutTimer);
-        window._autoSignOutTimer = null;
-    }
+    for (const key of [SESSION_TOKEN_KEY, SESSION_EXPIRY_KEY, USER_TOKEN_KEY, USER_EXPIRY_KEY,
+        USER_ROLE_KEY, USER_NAME_KEY, USER_EMAIL_KEY, USER_AVATAR_KEY, PENDING_EMAIL_KEY,
+        LOGIN_TIME_KEY]) sessionStorage.removeItem(key);
+    clearTimeout(window._autoSignOutTimer);
     window.currentUser = null;
 }
 
-function setupAutoSignOut() {
-    if (window._autoSignOutTimer) {
-        clearTimeout(window._autoSignOutTimer);
-        window._autoSignOutTimer = null;
-    }
-    const token = (typeof getAuthToken === 'function')
-        ? getAuthToken()
-        : (sessionStorage.getItem(USER_TOKEN_KEY) || localStorage.getItem(USER_TOKEN_KEY) || sessionStorage.getItem(SESSION_TOKEN_KEY));
-    if (!token) return;
-
-    let loginTime = parseInt(sessionStorage.getItem(LOGIN_TIME_KEY) || localStorage.getItem(LOGIN_TIME_KEY), 10);
-    if (!loginTime) {
-        loginTime = Date.now();
-        sessionStorage.setItem(LOGIN_TIME_KEY, loginTime.toString());
-        localStorage.setItem(LOGIN_TIME_KEY, loginTime.toString());
-    }
-
-    const duration = getActiveSessionDuration();
-    const expiry = loginTime + duration;
-    sessionStorage.setItem(USER_EXPIRY_KEY, expiry.toString());
-    localStorage.setItem(USER_EXPIRY_KEY, expiry.toString());
-
-    const remainingMs = expiry - Date.now();
-    if (remainingMs <= 0) {
-        console.warn('Session expired. Signing out automatically.');
+function enforceSession() {
+    if (sessionStorage.getItem(USER_TOKEN_KEY) || sessionStorage.getItem(SESSION_TOKEN_KEY)) {
+        if (getAuthToken()) return;
         sessionStorage.setItem('gv_expired_toast', 'true');
         logoutUser();
-        return;
+    } else if (window.currentUser) {
+        // A back/forward cache restore must not reveal a logged-out account.
+        location.reload();
     }
+}
 
-    // Set JavaScript timeout if remaining time is under max 32-bit int (~24.8 days)
-    if (remainingMs >= 2147483647) {
-        window._autoSignOutTimer = setTimeout(setupAutoSignOut, 2147483647);
-    } else {
-        window._autoSignOutTimer = setTimeout(() => {
-            console.warn('Auto sign-out timer reached.');
-            sessionStorage.setItem('gv_expired_toast', 'true');
-            logoutUser();
-        }, remainingMs);
-    }
+function setupAutoSignOut() {
+    clearTimeout(window._autoSignOutTimer);
+    const remaining = sessionDeadline() - Date.now();
+    if (remaining <= 0) return enforceSession();
+    sessionStorage.setItem(USER_EXPIRY_KEY, String(sessionDeadline()));
+    window._autoSignOutTimer = setTimeout(enforceSession, remaining);
 }
 window.setupAutoSignOut = setupAutoSignOut;
 window.clearAuthSession = clearAuthSession;
@@ -413,13 +317,13 @@ function ensureAdminAssets() {
         const link = document.createElement('link');
         link.id = 'adminCss';
         link.rel = 'stylesheet';
-        link.href = 'css/admin.css?v=19.0';
+        link.href = 'css/admin.css?v=27.0';
         document.head.appendChild(link);
     }
     if (!document.getElementById('adminScript')) {
         const script = document.createElement('script');
         script.id = 'adminScript';
-        script.src = 'js/admin.js?v=19.0';
+        script.src = 'js/admin.js?v=27.0';
         script.addEventListener('load', () => {
             if (_pendingAddGameModalOpen && typeof window.openAddGameModal === 'function') {
                 _pendingAddGameModalOpen = false;
@@ -677,7 +581,7 @@ function renderProfileAvatarCircle(avatarId, username = 'U') {
 function renderAvatarGrids() {
     // 1. Profile modal grid (all 8 avatars)
     const profileGrid = document.getElementById('profileAvatarGrid');
-    const currentAvatarId = sessionStorage.getItem(USER_AVATAR_KEY) || localStorage.getItem(USER_AVATAR_KEY) || 'avatar_cyber';
+    const currentAvatarId = sessionStorage.getItem(USER_AVATAR_KEY) || 'avatar_cyber';
     
     if (profileGrid) {
         profileGrid.innerHTML = '';
@@ -816,7 +720,6 @@ window.renderAvatarGrids = renderAvatarGrids;
 
 async function selectGamerAvatar(avatarId) {
     sessionStorage.setItem(USER_AVATAR_KEY, avatarId);
-    localStorage.setItem(USER_AVATAR_KEY, avatarId);
     if (window.currentUser) {
         window.currentUser.avatar_url = avatarId;
     }
@@ -856,7 +759,7 @@ function openUserProfileModal() {
         username: sessionStorage.getItem(USER_NAME_KEY) || 'User',
         email: sessionStorage.getItem(USER_EMAIL_KEY) || '',
         role: sessionStorage.getItem(USER_ROLE_KEY) || 'user',
-        avatar_url: sessionStorage.getItem(USER_AVATAR_KEY) || localStorage.getItem(USER_AVATAR_KEY) || 'avatar_cyber'
+        avatar_url: sessionStorage.getItem(USER_AVATAR_KEY) || 'avatar_cyber'
     };
     const usernameEl = document.getElementById('profileModalUsername');
     const emailEl = document.getElementById('profileModalEmail');
@@ -899,7 +802,7 @@ async function logoutUser() {
     } catch(e) {}
 
     // Clean up user and visitor preferences
-    const activeUsername = sessionStorage.getItem(USER_NAME_KEY) || localStorage.getItem(USER_NAME_KEY);
+    const activeUsername = sessionStorage.getItem(USER_NAME_KEY);
     clearAuthSession();
     try {
         localStorage.removeItem('gv_visitor_preferences');
@@ -950,7 +853,7 @@ function updateNavbarUserState(user) {
 
     if (user) {
         const initial = (user.username || 'U').charAt(0).toUpperCase();
-        const avData = getAvatarData(user.avatar_url || sessionStorage.getItem(USER_AVATAR_KEY) || localStorage.getItem(USER_AVATAR_KEY) || 'avatar_cyber');
+        const avData = getAvatarData(user.avatar_url || sessionStorage.getItem(USER_AVATAR_KEY) || 'avatar_cyber');
 
         allAvatarBtns.forEach(btn => {
             const fallback = btn.querySelector('.avatar-fallback');
@@ -1087,28 +990,22 @@ function updateNavbarUserState(user) {
 // --- Synchronize User Session with Backend & Update Navbar ---
 function _preserveUserOnTransientError(userFallback) {
     if (!isLoggedIn()) return null;
-    const isRemembered = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
-    const storedRole = userFallback?.role
-        || sessionStorage.getItem(USER_ROLE_KEY)
-        || (isRemembered ? localStorage.getItem(USER_ROLE_KEY) : null)
+    const storedRole = sessionStorage.getItem(USER_ROLE_KEY)
         || 'user';
     const isAdminRole = storedRole === 'admin';
     const preservedUser = {
         username: userFallback?.username
             || userFallback?.user_metadata?.username
             || sessionStorage.getItem(USER_NAME_KEY)
-            || (isRemembered ? localStorage.getItem(USER_NAME_KEY) : null)
             || (userFallback?.email ? userFallback.email.split('@')[0] : 'User'),
         email: userFallback?.email
             || sessionStorage.getItem(USER_EMAIL_KEY)
-            || (isRemembered ? localStorage.getItem(USER_EMAIL_KEY) : null)
             || '',
         role: storedRole,
         is_admin: isAdminRole,
         avatar_url: userFallback?.avatar_url
             || userFallback?.user_metadata?.avatar_url
             || sessionStorage.getItem(USER_AVATAR_KEY)
-            || localStorage.getItem(USER_AVATAR_KEY)
             || 'avatar_cyber'
     };
     updateNavbarUserState(preservedUser);
@@ -1120,7 +1017,6 @@ async function syncUserSession(token, userFallback = null) {
         updateNavbarUserState(null);
         return null;
     }
-    const isRemembered = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
     try {
         const verify = () => fetchWithTimeout(`${API_BASE}/admin/verify`, {
             headers: { Authorization: `Bearer ${token}` }
@@ -1136,7 +1032,7 @@ async function syncUserSession(token, userFallback = null) {
         if (res.ok) {
             const data = await res.json();
             if (getAuthToken() !== token) return null;
-            const avatarVal = data.avatar_url || userFallback?.user_metadata?.avatar_url || sessionStorage.getItem(USER_AVATAR_KEY) || localStorage.getItem(USER_AVATAR_KEY) || 'avatar_cyber';
+            const avatarVal = data.avatar_url || userFallback?.user_metadata?.avatar_url || sessionStorage.getItem(USER_AVATAR_KEY) || 'avatar_cyber';
             const isAdminVerified = Boolean(data.is_admin) && data.role === 'admin';
             const user = {
                 username: data.username || userFallback?.user_metadata?.username || sessionStorage.getItem(USER_NAME_KEY) || 'User',
@@ -1156,19 +1052,8 @@ async function syncUserSession(token, userFallback = null) {
                 sessionStorage.removeItem(SESSION_TOKEN_KEY);
                 sessionStorage.removeItem(SESSION_EXPIRY_KEY);
             }
-            if (isRemembered) {
-                localStorage.setItem(USER_ROLE_KEY, user.role);
-                localStorage.setItem(USER_NAME_KEY, user.username);
-                localStorage.setItem(USER_AVATAR_KEY, user.avatar_url);
-                localStorage.setItem(USER_TOKEN_KEY, token);
-                if (user.email) localStorage.setItem(USER_EMAIL_KEY, user.email);
-                if (isAdminVerified) {
-                    localStorage.setItem(SESSION_TOKEN_KEY, token);
-                } else {
-                    localStorage.removeItem(SESSION_TOKEN_KEY);
-                    localStorage.removeItem(SESSION_EXPIRY_KEY);
-                }
-            }
+            setupAutoSignOut();
+            if (!getAuthToken()) return null;
             updateNavbarUserState(user);
 
             // Re-apply preferences now that user identity is confirmed
@@ -1233,65 +1118,45 @@ async function initAuthSystem() {
         const config = await configRes.json();
         
         if (window.supabase && config.supabase_url && config.supabase_anon_key) {
-            window.supabaseClient = window.supabase.createClient(config.supabase_url, config.supabase_anon_key);
-            
-            // Listen for session changes (email link clicks, signups, signouts, refreshes)
+            const project = new URL(config.supabase_url).hostname.split('.')[0];
+            localStorage.removeItem('sb-' + project + '-auth-token');
+            window.supabaseClient = window.supabase.createClient(config.supabase_url, config.supabase_anon_key, {
+                auth: { storage: sessionStorage, storageKey: sdkKey, persistSession: true }
+            });
+            const acceptSession = session => {
+                if (_isLoggingOut || !session?.access_token) return false;
+                const current = sessionStorage.getItem(USER_TOKEN_KEY);
+                if (current && !libraryOwner(current)) return false;
+                if (!sessionStorage.getItem(LOGIN_TIME_KEY)) {
+                    sessionStorage.setItem(LOGIN_TIME_KEY, String(Date.now()));
+                }
+                if (Date.now() >= sessionDeadline()) {
+                    enforceSession();
+                    return false;
+                }
+                sessionStorage.setItem(USER_TOKEN_KEY, session.access_token);
+                setupAutoSignOut();
+                return true;
+            };
             window.supabaseClient.auth.onAuthStateChange((event, session) => {
                 if (_isLoggingOut) return;
-                if (session && session.access_token) {
-                    const isRemembered = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
-                    sessionStorage.setItem(USER_TOKEN_KEY, session.access_token);
-                    if (isRemembered) localStorage.setItem(USER_TOKEN_KEY, session.access_token);
-                    if (!sessionStorage.getItem(LOGIN_TIME_KEY)) {
-                        const nowStr = Date.now().toString();
-                        sessionStorage.setItem(LOGIN_TIME_KEY, nowStr);
-                        if (isRemembered) localStorage.setItem(LOGIN_TIME_KEY, nowStr);
+                if (event === 'SIGNED_OUT') {
+                    if (libraryOwner(sessionStorage.getItem(USER_TOKEN_KEY))) {
+                        clearAuthSession();
+                        updateNavbarUserState(null);
                     }
-                    const loginTime = parseInt(sessionStorage.getItem(LOGIN_TIME_KEY) || localStorage.getItem(LOGIN_TIME_KEY), 10);
-                    const expiryStr = (loginTime + getActiveSessionDuration()).toString();
-                    sessionStorage.setItem(USER_EXPIRY_KEY, expiryStr);
-                    if (isRemembered) localStorage.setItem(USER_EXPIRY_KEY, expiryStr);
-                    setupAutoSignOut();
-                    closeLoginModal();
-                    // Leave the SDK callback before making further auth requests.
-                    if (event !== 'TOKEN_REFRESHED' && event !== 'INITIAL_SESSION') {
+                } else if (session && event !== 'INITIAL_SESSION' && acceptSession(session)) {
+                    if (event !== 'TOKEN_REFRESHED') {
                         setTimeout(() => {
                             if (getAuthToken() === session.access_token) syncUserSession(session.access_token, session.user);
                         }, 0);
                     }
-                } else if (event === 'SIGNED_OUT') {
-                    if (!sessionStorage.getItem(SESSION_TOKEN_KEY) && !localStorage.getItem(SESSION_TOKEN_KEY)) {
-                        clearAuthSession();
-                        updateNavbarUserState(null);
-                    }
                 }
             });
-
-            // If an explicit admin token is already active, verify it before falling back to Supabase SDK storage
-            const isRemembered = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
-            const activeAdminToken = sessionStorage.getItem(SESSION_TOKEN_KEY)
-                || (isRemembered ? localStorage.getItem(SESSION_TOKEN_KEY) : null);
-            if (!activeAdminToken) {
-                // Catch existing Supabase session or email confirmation link hash
-                const { data: sessionData } = await window.supabaseClient.auth.getSession();
-                if (sessionData && sessionData.session) {
-                    const s = sessionData.session;
-                    sessionStorage.setItem(USER_TOKEN_KEY, s.access_token);
-                    if (isRemembered) localStorage.setItem(USER_TOKEN_KEY, s.access_token);
-                    if (!sessionStorage.getItem(LOGIN_TIME_KEY)) {
-                        const nowStr = Date.now().toString();
-                        sessionStorage.setItem(LOGIN_TIME_KEY, nowStr);
-                        if (isRemembered) localStorage.setItem(LOGIN_TIME_KEY, nowStr);
-                    }
-                    const loginTime = parseInt(sessionStorage.getItem(LOGIN_TIME_KEY) || localStorage.getItem(LOGIN_TIME_KEY), 10);
-                    const expiryStr = (loginTime + getActiveSessionDuration()).toString();
-                    sessionStorage.setItem(USER_EXPIRY_KEY, expiryStr);
-                    if (isRemembered) localStorage.setItem(USER_EXPIRY_KEY, expiryStr);
-                    setupAutoSignOut();
-                    closeLoginModal();
-                    await syncUserSession(s.access_token, s.user);
-                    return;
-                }
+            const { data } = await window.supabaseClient.auth.getSession();
+            if (acceptSession(data.session)) {
+                await syncUserSession(data.session.access_token, data.session.user);
+                return;
             }
         } else {
             console.warn('[GameVerse Auth] Supabase config incomplete from server:', config);
@@ -1300,39 +1165,10 @@ async function initAuthSystem() {
         console.warn('Supabase client config unavailable:', e);
     }
 
-    // Verify current stored session (sessionStorage first, or remembered localStorage in new tabs)
-    const isRemembered = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
-    const token = sessionStorage.getItem(USER_TOKEN_KEY)
-        || sessionStorage.getItem(SESSION_TOKEN_KEY)
-        || (isRemembered ? (localStorage.getItem(USER_TOKEN_KEY) || localStorage.getItem(SESSION_TOKEN_KEY)) : null);
+    const token = getAuthToken();
     if (token) {
-        if (!isLoggedIn()) {
-            clearAuthSession();
-            updateNavbarUserState(null);
-            return;
-        }
-        // Hydrate sessionStorage from remembered localStorage if opening a new tab
-        if (!sessionStorage.getItem(USER_TOKEN_KEY)) sessionStorage.setItem(USER_TOKEN_KEY, token);
-        const storedRole = sessionStorage.getItem(USER_ROLE_KEY) || (isRemembered ? localStorage.getItem(USER_ROLE_KEY) : null) || 'user';
-        const storedName = sessionStorage.getItem(USER_NAME_KEY) || (isRemembered ? localStorage.getItem(USER_NAME_KEY) : null);
-        const storedEmail = sessionStorage.getItem(USER_EMAIL_KEY) || (isRemembered ? localStorage.getItem(USER_EMAIL_KEY) : null);
-        const storedAvatar = sessionStorage.getItem(USER_AVATAR_KEY) || localStorage.getItem(USER_AVATAR_KEY);
-        const storedLoginTime = sessionStorage.getItem(LOGIN_TIME_KEY) || (isRemembered ? localStorage.getItem(LOGIN_TIME_KEY) : null);
-        const storedExpiry = sessionStorage.getItem(USER_EXPIRY_KEY) || sessionStorage.getItem(SESSION_EXPIRY_KEY) || (isRemembered ? (localStorage.getItem(USER_EXPIRY_KEY) || localStorage.getItem(SESSION_EXPIRY_KEY)) : null);
-        if (storedRole) sessionStorage.setItem(USER_ROLE_KEY, storedRole);
-        if (storedName) sessionStorage.setItem(USER_NAME_KEY, storedName);
-        if (storedEmail) sessionStorage.setItem(USER_EMAIL_KEY, storedEmail);
-        if (storedAvatar) sessionStorage.setItem(USER_AVATAR_KEY, storedAvatar);
-        if (storedLoginTime) sessionStorage.setItem(LOGIN_TIME_KEY, storedLoginTime);
-        if (storedExpiry) sessionStorage.setItem(USER_EXPIRY_KEY, storedExpiry);
-
         setupAutoSignOut();
-        const fallback = {
-            username: storedName,
-            email: storedEmail,
-            role: storedRole
-        };
-        await syncUserSession(token, fallback.username ? fallback : null);
+        await syncUserSession(token);
     } else {
         updateNavbarUserState(null);
     }
@@ -1340,23 +1176,15 @@ async function initAuthSystem() {
 
 // --- Wire up DOM Event Listeners ---
 document.addEventListener('DOMContentLoaded', () => {
-    initAuthSystem();
+    if (!getAuthToken() && sessionStorage.getItem(USER_TOKEN_KEY)) clearAuthSession();
+    setupAutoSignOut();
+    window.authReady = initAuthSystem();
     setupUsernameValidation();
     checkPendingToasts();
     renderAvatarGrids();
 
-    // Periodic session expiration check (every 15 seconds)
-    setInterval(() => {
-        const isRem = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
-        const token = sessionStorage.getItem(USER_TOKEN_KEY)
-            || sessionStorage.getItem(SESSION_TOKEN_KEY)
-            || (isRem ? (localStorage.getItem(USER_TOKEN_KEY) || localStorage.getItem(SESSION_TOKEN_KEY)) : null);
-        if (token && !isLoggedIn()) {
-            console.warn('Session expired. Signing out.');
-            sessionStorage.setItem('gv_expired_toast', 'true');
-            logoutUser();
-        }
-    }, 15000);
+    window.addEventListener('pageshow', enforceSession);
+    document.addEventListener('visibilitychange', enforceSession);
 
     const loginModal = document.getElementById('loginModal');
     const loginClose = document.getElementById('loginClose');
@@ -1571,19 +1399,12 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             clearModalMessages();
             const submitBtn = document.getElementById('loginSubmitBtn');
+            if (submitBtn?.disabled) return;
             const defaultLoginHtml = '<span>Sign In &rarr;</span><span class="nexus-btn-sweep" aria-hidden="true"></span>';
             setAuthBtnSubmitting(submitBtn, loginForm, true, 'Signing in...', defaultLoginHtml);
 
             const identifier = document.getElementById('loginIdentifier')?.value.trim();
             const password = document.getElementById('loginPassword')?.value;
-            const rememberMe = Boolean(document.getElementById('loginRememberMe')?.checked);
-
-            if (rememberMe) {
-                localStorage.setItem(REMEMBER_ME_KEY, 'true');
-            } else {
-                localStorage.removeItem(REMEMBER_ME_KEY);
-            }
-
             try {
                 // --- Attempt 1: Supabase User Login ---
                 const res = await fetchWithTimeout(`${API_BASE}/auth/login`, {
@@ -1623,9 +1444,6 @@ document.addEventListener('DOMContentLoaded', () => {
                             const adminData = await adminRes.json();
                             // Clear any stale previous user/Supabase session before storing admin session
                             clearAuthSession();
-                            if (rememberMe) {
-                                localStorage.setItem(REMEMBER_ME_KEY, 'true');
-                            }
                             if (window.supabaseClient && window.supabaseClient.auth) {
                                 window.supabaseClient.auth.signOut({ scope: 'local' }).catch(() => {});
                             }
@@ -1633,7 +1451,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             const adminToken = adminData.access_token;
                             const resolvedName = adminData.username || identifier;
                             const now = Date.now();
-                            const duration = getActiveSessionDuration();
+                            const duration = sessionDuration('admin');
                             const expiryStr = (now + duration).toString();
 
                             sessionStorage.setItem(SESSION_TOKEN_KEY, adminToken);
@@ -1643,15 +1461,6 @@ document.addEventListener('DOMContentLoaded', () => {
                             sessionStorage.setItem(USER_EXPIRY_KEY, expiryStr);
                             sessionStorage.setItem(USER_ROLE_KEY, 'admin');
                             sessionStorage.setItem(USER_NAME_KEY, resolvedName);
-                            if (rememberMe) {
-                                localStorage.setItem(SESSION_TOKEN_KEY, adminToken);
-                                localStorage.setItem(SESSION_EXPIRY_KEY, expiryStr);
-                                localStorage.setItem(USER_TOKEN_KEY, adminToken);
-                                localStorage.setItem(LOGIN_TIME_KEY, now.toString());
-                                localStorage.setItem(USER_EXPIRY_KEY, expiryStr);
-                                localStorage.setItem(USER_ROLE_KEY, 'admin');
-                                localStorage.setItem(USER_NAME_KEY, resolvedName);
-                            }
                             setupAutoSignOut();
 
                             const adminUser = { username: resolvedName, role: 'admin', is_admin: true, email: null, avatar_url: null };
@@ -1675,6 +1484,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 localStorage.removeItem(SESSION_TOKEN_KEY);
                 localStorage.removeItem(SESSION_EXPIRY_KEY);
 
+                sessionStorage.setItem(USER_ROLE_KEY, data.user?.role || 'user');
                 if (window.supabaseClient && data.access_token && data.refresh_token) {
                     try {
                         await window.supabaseClient.auth.setSession({
@@ -1687,15 +1497,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 sessionStorage.setItem(USER_TOKEN_KEY, data.access_token);
-                if (rememberMe) {
-                    localStorage.setItem(USER_TOKEN_KEY, data.access_token);
-                }
                 const now = Date.now();
                 sessionStorage.setItem(LOGIN_TIME_KEY, now.toString());
-                localStorage.setItem(LOGIN_TIME_KEY, now.toString());
                 const duration = getActiveSessionDuration();
                 sessionStorage.setItem(USER_EXPIRY_KEY, (now + duration).toString());
-                localStorage.setItem(USER_EXPIRY_KEY, (now + duration).toString());
                 setupAutoSignOut();
                 if (data.user) {
                     sessionStorage.setItem(USER_ROLE_KEY, data.user.role || 'user');
@@ -1703,11 +1508,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (data.user.email) sessionStorage.setItem(USER_EMAIL_KEY, data.user.email);
                     if (data.user.avatar_url) {
                         sessionStorage.setItem(USER_AVATAR_KEY, data.user.avatar_url);
-                        localStorage.setItem(USER_AVATAR_KEY, data.user.avatar_url);
                     }
-                    localStorage.setItem(USER_ROLE_KEY, data.user.role || 'user');
-                    localStorage.setItem(USER_NAME_KEY, data.user.username || identifier);
-                    if (data.user.email) localStorage.setItem(USER_EMAIL_KEY, data.user.email);
                 }
 
                 sessionStorage.setItem('gv_welcome_toast', data.user?.username || identifier);
@@ -1734,6 +1535,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const password = document.getElementById('signUpPassword')?.value;
             const chosenAvatar = document.getElementById('signUpSelectedAvatar')?.value || 'avatar_cyber';
             const submitBtn = document.getElementById('signUpSubmitBtn');
+            if (submitBtn?.disabled) return;
 
             if (!/^[A-Za-z]{4,20}$/.test(username)) {
                 setModalError('Username must be 4-20 characters and contain letters only.');
@@ -1751,7 +1553,6 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 sessionStorage.setItem(PENDING_EMAIL_KEY, email);
                 sessionStorage.setItem(USER_AVATAR_KEY, chosenAvatar);
-                localStorage.setItem(USER_AVATAR_KEY, chosenAvatar);
 
                 const { data, error } = await window.supabaseClient.auth.signUp({
                     email,
@@ -1779,18 +1580,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (data.session) {
                     sessionStorage.setItem(USER_TOKEN_KEY, data.session.access_token);
-                    localStorage.setItem(USER_TOKEN_KEY, data.session.access_token);
                     const now = Date.now();
                     sessionStorage.setItem(LOGIN_TIME_KEY, now.toString());
-                    localStorage.setItem(LOGIN_TIME_KEY, now.toString());
                     const duration = getActiveSessionDuration();
                     sessionStorage.setItem(USER_EXPIRY_KEY, (now + duration).toString());
-                    localStorage.setItem(USER_EXPIRY_KEY, (now + duration).toString());
                     sessionStorage.setItem(USER_ROLE_KEY, 'user');
                     sessionStorage.setItem(USER_NAME_KEY, username);
                     sessionStorage.setItem(USER_EMAIL_KEY, email);
                     sessionStorage.setItem(USER_AVATAR_KEY, chosenAvatar);
-                    localStorage.setItem(USER_AVATAR_KEY, chosenAvatar);
                     sessionStorage.setItem('gv_welcome_toast', username);
                     setupAutoSignOut();
                     closeLoginModal();

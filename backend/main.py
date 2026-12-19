@@ -74,11 +74,12 @@ async def health():
         "message": "GAMEVERSE API is running",
         "docs": "/docs"
     }
-# CORS configuration - Allow all origins including file:// and localhost
+# Production serves the UI and API together. Additional origins are opt-in.
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r".*",
-    allow_credentials=True,
+    allow_origins=[v.strip() for v in os.getenv("GAMEVERSE_ALLOWED_ORIGINS", "").split(",") if v.strip()],
+    allow_origin_regex=None if _is_prod else r"(?:null|https?://(?:localhost|127\.0\.0\.1)(?::\d+)?)",
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -124,6 +125,9 @@ async def add_timing_headers(request: Request, call_next):
 async def add_cache_headers(request, call_next):
     response = await call_next(request)
     path = request.url.path.lower()
+    if path.startswith("/api/"):
+        response.headers["Cache-Control"] = "private, no-store"
+        return response
     if _is_prod:
         if path.endswith(('.js', '.css', '.woff2', '.png', '.jpg', '.jpeg', '.webp', '.svg')):
             # Allow caching of static assets in production (1 day + 7 day stale-while-revalidate)

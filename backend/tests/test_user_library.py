@@ -107,6 +107,14 @@ class LibraryTests(unittest.TestCase):
             type(self).user = str(uuid4())
             self.assertEqual(fresh.get("/api/me/games").json()["count"], 0)
 
+    def test_duplicate_save_preserves_timestamp_and_other_fields(self):
+        first = self.save(status="play_later", is_favorite=True)
+        self.assertEqual(self.save(status="backlog"), first)
+        self.assertEqual(self.save(is_favorite=True), first)
+        changed = self.save(is_bookmarked=True)
+        self.assertNotEqual(changed["updated_at"], first["updated_at"])
+        self.assertEqual(self.client.get("/api/me/games").json()["count"], 1)
+
     def test_independent_updates(self):
         self.assertEqual(self.save(is_favorite=True)["status"], "not_started")
         self.save(is_bookmarked=True)
@@ -165,6 +173,28 @@ class LibraryTests(unittest.TestCase):
             for name in ("idx_user_games_game", "idx_login_attempts_ip_time", "idx_games_play_status"):
                 self.assertIsNotNone(conn.execute("SELECT to_regclass(%s)", [name]).fetchone()[0])
 
+    def test_title_uniqueness_and_edit_preservation(self):
+        migration = (BACKEND / "migrations/003_unique_game_title.sql").read_text()
+        with psycopg.connect(self.dsn, autocommit=True) as db:
+            db.execute(migration)
+            db.execute(migration)
+            db.execute("INSERT INTO storytypes VALUES (1,'Linear')")
+        data = {"game_name": "  Deep  Space ", "detailed_description": "Long description", "story_type_ids": "[1]"}
+        gid = self.client.post("/api/games", data=data).json()["game_id"]
+        self.assertEqual(self.client.post("/api/games", data={"game_name": "deep SPACE"}).status_code, 409)
+        self.assertEqual(self.client.post("/api/games", data={"game_name": "   "}).status_code, 422)
+        self.assertEqual(self.client.put("/api/games/1", data={"game_name": "Deep Space"}).status_code, 409)
+        with psycopg.connect(self.dsn, autocommit=True) as db:
+            with self.assertRaises(psycopg.errors.UniqueViolation):
+                db.execute("INSERT INTO games(game_name) VALUES (' Deep   SPACE ')")
+        self.assertEqual(self.client.put(f"/api/games/{gid}", data={"game_name":"Deep Space"}).status_code, 200)
+        game = self.client.get(f"/api/games/{gid}").json()
+        self.assertEqual(game["story_types"], ["Linear"])
+        self.assertEqual(game["detailed_description"], "Long description")
+        self.assertIn({"id":1, "name":"Linear"}, self.client.get("/api/games/form-options").json()["stories"])
+        compact = self.client.get("/api/games?compact=true&search=Deep").json()
+        self.assertEqual(compact["games"][0]["game_name"], "Deep Space")
+
     def test_catalog_writes_search_and_pagination(self):
         data = {"game_name": "Fixture", "play_status": "playing"}
         gid = self.client.post("/api/games", data=data).json()["game_id"]
@@ -190,7 +220,11 @@ class LibraryTests(unittest.TestCase):
             response = self.client.post("/api/games", data=data, files={"cover_image": ("cover.jpg", raw)})
             self.assertEqual(response.status_code, code)
         with patch.dict(os.environ, {"VERCEL": "1"}):
-            raw = (BACKEND.parent / "public/static/images/game_21.jpg").read_bytes()
+            from io import BytesIO
+            from PIL import Image
+            fixture = BytesIO()
+            Image.new("RGB", (120, 160), "navy").save(fixture, "JPEG")
+            raw = fixture.getvalue()
             response = self.client.post("/api/games", data=data, files={"cover_image": ("art.jpg", raw)})
             path = "/api/games/" + str(response.json()["game_id"])
             self.assertTrue(self.client.get(path).json()["cover_image"].startswith("data:image/webp;base64,"))

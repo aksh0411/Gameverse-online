@@ -1,107 +1,51 @@
-/* Modals */
-.modal-overlay {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.8);
-  backdrop-filter: blur(5px);
-  display: flex; justify-content: center; align-items: center;
-  z-index: 2000;
-  padding: 20px;
+/* Editor styles stay local when the admin module loads. */
+#addGameModal.hidden { display: none; }
+#addGameModal {
+  position: fixed; inset: 0; z-index: 12000; display: grid; place-items: center;
+  padding: 14px; background: rgb(0 0 0 / 76%); backdrop-filter: blur(8px);
+  filter: none; color: #f3f4f6; color-scheme: dark; grid-template-columns: minmax(0,1fr);
 }
-
-.modal {
-  background: var(--card-bg);
-  border: var(--card-border);
-  border-radius: 15px;
-  padding: 30px;
-  width: 100%;
-  max-width: 400px;
-  position: relative;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-  max-height: 90vh;
-  overflow-y: auto;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
+#addGameModal .modal {
+  position: relative; background: #121316; border: 1px solid #393b40; border-radius: 18px;
+  width: min(100%, 760px); max-height: 92vh; max-height: 92dvh; overflow: auto;
+  overscroll-behavior: contain; padding: clamp(16px,4vw,32px); box-sizing: border-box;
 }
-.modal::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+#gameModalClose {
+  position: absolute; top: 12px; right: 12px; width: 42px; height: 42px;
+  font-size: 24px; background: #24262a; border-radius: 50%; color: white; cursor: pointer;
 }
-
-.modal-large {
-  max-width: 800px;
+#gameFormTitle { margin: 0 44px 12px 0; font-size: 1.45rem; }
+#gameFormError { color: #ffbcbc; margin: 10px 0; }
+#gameForm .form-section { border-top: 1px solid #34363b; padding: 20px 0; }
+#gameForm h4 { margin: 0 0 14px; color: #fff; }
+#gameForm .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+#gameForm .full-width { grid-column: 1 / -1; }
+#gameForm label { display: block; color: #ced0d5; font-size: .9rem; margin-bottom: 6px; }
+#gameForm :is(input:not([type=checkbox]),select,textarea) {
+  box-sizing: border-box; min-width: 0; width: 100%; padding: 10px; background: #090a0c;
+  color: white; font: inherit; border: 1px solid #414349; border-radius: 8px;
 }
-
-.modal-close {
-  position: absolute; top: 20px; right: 20px;
-  background: none; border: none; color: var(--text-secondary);
-  font-size: 1.5rem; cursor: pointer;
+#gameForm textarea { resize: vertical; }
+#addGameModal :focus-visible { outline: 2px solid white; outline-offset: 2px; }
+#gameForm .image-upload, #gameForm .checkbox-group, #gameForm .form-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
 }
-.modal-close:hover { color: #fff; }
-
-.modal h3 { margin-bottom: 20px; font-size: 1.5rem; }
-
-/* Forms */
-.form-section {
-  margin-bottom: 30px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+#gameForm .image-upload > * { min-width: 0; max-width: 100%; }
+#imagePreview { width: 106px; color: #a7aab0; font-size: .85rem; }
+#imagePreview img { width: 100%; max-height: 145px; object-fit: contain; border-radius: 8px; }
+#gameForm .checkbox-pill, #gameForm .checkbox-label {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer; margin: 0;
 }
-.form-section h4 { color: var(--accent-pink); margin-bottom: 15px; }
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
+#gameForm .checkbox-pill { background: #1c1d20; border: 1px solid #36373b; padding: 8px 12px; border-radius: 30px; }
+#gameForm input[type=checkbox] { accent-color: white; }
+#gameForm .checkbox-pill.selected { color: white; background: #33353a; border-color: #afb2bb; }
+#gameForm .form-actions { justify-content: flex-end; padding-top: 14px; }
+#gameForm button { padding: 11px 18px; border-radius: 10px; background: #292a2e; color: white; }
+#gameForm button[type=submit] { background: #f1f1f1; color: #111; }
+@media (max-width: 600px) {
+  #gameForm .form-grid { grid-template-columns: minmax(0,1fr); }
+  #gameForm .image-upload { flex-direction: column; align-items: stretch; }
 }
-
-.form-group { margin-bottom: 15px; }
-.form-group.full-width { grid-column: 1 / -1; }
-
-label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: #ccc; }
-.checkbox-label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-
-input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
-  width: 100%;
-  background: rgba(0,0,0,0.3);
-  border: 1px solid rgba(100,50,120,0.4);
-  color: #fff;
-  padding: 10px 12px;
-  border-radius: 6px;
-  font-family: var(--font-body);
-}
-input:focus, select:focus, textarea:focus {
-  outline: none; border-color: var(--accent-pink);
-}
-
-textarea { resize: vertical; }
-
-/* Image Upload */
-.image-upload { display: flex; gap: 20px; align-items: center; }
-.image-preview {
-  width: 120px; height: 160px;
-  background: rgba(0,0,0,0.3); border: 1px dashed rgba(100,50,120,0.5);
-  display: flex; justify-content: center; align-items: center;
-  font-size: 0.8rem; color: var(--text-secondary); text-align: center;
-  border-radius: 8px; overflow: hidden;
-}
-.image-preview img { width: 100%; height: 100%; object-fit: cover; }
-
-/* Checkbox Groups as Pills */
-.checkbox-group { display: flex; flex-wrap: wrap; gap: 8px; }
-.checkbox-pill {
-  display: inline-block;
-  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-  padding: 5px 12px; border-radius: 20px; font-size: 0.85rem;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.checkbox-pill input { display: none; }
-.checkbox-pill.selected { background: var(--accent-purple); border-color: var(--accent-purple); color: #fff; }
-
-.form-actions { display: flex; gap: 15px; justify-content: flex-end; margin-top: 20px; }
-
-.error-msg { color: #e74c3c; font-size: 0.9rem; margin-top: 10px; }
 
 /* FAB (Compact, restrained glass pill revealing 'Add Game' on hover) */
 .fab {

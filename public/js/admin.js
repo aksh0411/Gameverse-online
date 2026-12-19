@@ -23,13 +23,8 @@ function initAdminModule() {
 
         _formOptionsPromise = (async () => {
             try {
-                const [devs, pubs, genres, platforms, modes] = await Promise.all([
-                    apiGet('/developers').catch(() => []),
-                    apiGet('/publishers').catch(() => []),
-                    apiGet('/genres').catch(() => []),
-                    apiGet('/platforms').catch(() => []),
-                    apiGet('/modes').catch(() => [])
-                ]);
+                const {developers: devs, publishers: pubs, genres, platforms, modes, stories} =
+                    await apiGet('/games/form-options');
 
                 const devSelect = document.getElementById('developerSelect');
                 const pubSelect = document.getElementById('publisherSelect');
@@ -58,10 +53,11 @@ function initAdminModule() {
                 makeCheckboxes('platformCheckboxes', platforms, 'platform_ids');
                 makeCheckboxes('modeCheckboxes', modes, 'mode_ids');
 
+                makeCheckboxes('storyCheckboxes', stories, 'story_type_ids');
                 _formOptionsLoaded = true;
 
             } catch (e) {
-                console.error("Error loading form options", e);
+                alert("Game options could not load. Please try again.");
                 _formOptionsPromise = null; // Allow retry on next attempt
             }
         })();
@@ -71,14 +67,17 @@ function initAdminModule() {
 
     async function openAddGameModal() {
         if (typeof requireAdmin === 'function' && !requireAdmin('add a game')) return;
+        await loadFormOptions();
+        if (!_formOptionsLoaded) return;
         gameForm.reset();
+        originalCover = '';
+        showError('');
         document.getElementById('editGameId').value = '';
         document.getElementById('gameFormTitle').textContent = 'Add New Game';
         document.querySelectorAll('.checkbox-pill').forEach(l => l.classList.remove('selected'));
         imagePreview.innerHTML = 'No image selected';
-        // Fetch form options on first click (lazy-load)
-        await loadFormOptions();
         addGameModal.classList.remove('hidden');
+        title.focus();
     }
     window.openAddGameModal = openAddGameModal;
 
@@ -89,32 +88,48 @@ function initAdminModule() {
     if (gameModalClose) gameModalClose.addEventListener('click', closeModal);
     if (gameModalCancel) gameModalCancel.addEventListener('click', closeModal);
 
-    // Image preview
-    coverImageInput.addEventListener('change', function() {
-        const file = this.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                imagePreview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
-            }
-            reader.readAsDataURL(file);
-        } else {
-            imagePreview.innerHTML = 'No image selected';
-        }
+    const title = document.getElementById('f_name');
+    const error = document.getElementById('gameFormError');
+    const normalize = value => value.trim().replace(/\s+/g, ' ').toLowerCase();
+    function showError(message) {
+        error.textContent = message;
+        error.hidden = !message;
+        if (message) error.scrollIntoView({block: 'nearest'});
+    }
+    function duplicate() {
+        const id = document.getElementById('editGameId').value;
+        return (window.__ALL_GAMES__ || []).some(g =>
+            String(g.game_id ?? g.id) !== id && normalize(g.game_name || g.name || '') === normalize(title.value));
+    }
+    title.addEventListener('input', () => showError(duplicate() ? 'A game with this title already exists.' : ''));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !_isSubmitting && !addGameModal.classList.contains('hidden')) closeModal();
     });
 
     const coverUrlInput = document.getElementById('f_cover_image_url');
-    if (coverUrlInput) {
-        coverUrlInput.addEventListener('input', function() {
-            const val = this.value.trim();
-            if (val) {
-                const resolved = typeof getImageUrl === 'function' ? getImageUrl(val) : val;
-                imagePreview.innerHTML = `<img src="${resolved}" alt="Preview" onerror="this.parentElement.innerHTML='<span style=\\'color:#ff8ba7\\'>Invalid image URL</span>';">`;
-            } else if (!coverImageInput.files || !coverImageInput.files[0]) {
-                imagePreview.innerHTML = 'No image selected';
-            }
-        });
+    let originalCover = '';
+    function preview(src) {
+        imagePreview.textContent = 'No image selected';
+        if (!src) return;
+        const img = new Image();
+        img.alt = 'Cover preview';
+        img.onerror = () => { if (img.parentNode) imagePreview.textContent = 'Unable to preview cover'; };
+        img.src = src;
+        imagePreview.replaceChildren(img);
     }
+    coverImageInput.addEventListener('change', () => {
+        const file = coverImageInput.files[0];
+        if (!file) return preview(originalCover);
+        coverUrlInput.value = '';
+        const reader = new FileReader();
+        reader.onload = () => { if (file === coverImageInput.files[0]) preview(reader.result); };
+        reader.readAsDataURL(file);
+    });
+    coverUrlInput.addEventListener('input', () => {
+        coverImageInput.value = '';
+        const url = coverUrlInput.value.trim();
+        preview(url ? (/^https?:\/\//i.test(url) ? url : '') : originalCover);
+    });
 
     // Handle Form Submit (guarded against double submits)
     gameForm.addEventListener('submit', async (e) => {
@@ -122,11 +137,11 @@ function initAdminModule() {
         if (_isSubmitting) return;
 
         const gameName = document.getElementById('f_name').value.trim();
-        if (!gameName) {
-            alert("Game Name is required.");
-            return;
+        if (!gameName || duplicate()) {
+            title.focus();
+            return showError(gameName ? 'A game with this title already exists.' : 'Game name is required.');
         }
-
+        const detail = document.getElementById('f_detailed_description').value.trim();
         _isSubmitting = true;
         const submitBtn = gameForm.querySelector('button[type="submit"]');
         const prevBtnText = submitBtn ? submitBtn.textContent : '';
@@ -158,8 +173,10 @@ function initAdminModule() {
         formData.append('genre_ids', JSON.stringify(getCheckedValues('genre_ids')));
         formData.append('platform_ids', JSON.stringify(getCheckedValues('platform_ids')));
         formData.append('mode_ids', JSON.stringify(getCheckedValues('mode_ids')));
-        formData.append('story_type_ids', JSON.stringify([]));
+        formData.append('story_type_ids', JSON.stringify(getCheckedValues('story_type_ids')));
 
+        formData.append('detailed_description', detail);
+        if (editId && !detail) formData.append('clear_detailed_description', 'true');
         const sysReq = {
             operating_system: document.getElementById('f_os')?.value || '',
             minimum_cpu: document.getElementById('f_min_cpu')?.value || '',
@@ -196,7 +213,7 @@ function initAdminModule() {
             closeModal();
             window.location.reload();
         } catch (err) {
-            alert(`Error saving game: ${err.message}`);
+            showError(err.message || 'Unable to save this game.');
         } finally {
             _isSubmitting = false;
             if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prevBtnText || 'Save Game'; }
@@ -214,11 +231,11 @@ function initAdminModule() {
             document.getElementById('editGameId').value = game.id;
             document.getElementById('gameFormTitle').textContent = 'Edit Game';
 
-            // Populate basic info
+            document.getElementById('f_detailed_description').value = game.detailed_description || '';
             document.getElementById('f_name').value = game.name || '';
             document.getElementById('f_release_date').value = game.release_date || '';
-            document.getElementById('f_rating').value = game.rating || '';
-            document.getElementById('f_price').value = game.price || '';
+            document.getElementById('f_rating').value = game.rating ?? '';
+            document.getElementById('f_price').value = game.price ?? '';
             document.getElementById('f_engine').value = game.engine || '';
             document.getElementById('f_description').value = game.description || '';
             document.getElementById('f_is_free_to_play').checked = Boolean(game.is_free_to_play);
@@ -241,6 +258,7 @@ function initAdminModule() {
 
             // Await form options (replaces blind 500ms setTimeout)
             await loadFormOptions();
+            if (!_formOptionsLoaded) return;
 
             if (game.developer_id) document.getElementById('developerSelect').value = game.developer_id;
             if (game.publisher_id) document.getElementById('publisherSelect').value = game.publisher_id;
@@ -262,17 +280,11 @@ function initAdminModule() {
             selectPills(game.platforms, 'platform_ids');
             selectPills(game.modes, 'mode_ids');
 
-            const coverUrlInp = document.getElementById('f_cover_image_url');
-            if (coverUrlInp) coverUrlInp.value = game.cover_image || '';
-
-            if (game.cover_image) {
-                const resolved = typeof getImageUrl === 'function' ? getImageUrl(game.cover_image) : game.cover_image;
-                imagePreview.innerHTML = `<img src="${resolved}" alt="Preview">`;
-            } else {
-                imagePreview.innerHTML = 'No image selected';
-            }
-
+            selectPills(game.story_types, 'story_type_ids');
+            originalCover = game.cover_image ? getImageUrl(game.cover_image) : '';
+            preview(originalCover);
             addGameModal.classList.remove('hidden');
+            title.focus();
 
             // Remove param from URL
             window.history.replaceState({}, document.title, window.location.pathname);

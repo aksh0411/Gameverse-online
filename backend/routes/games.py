@@ -5,6 +5,8 @@ from auth import get_current_admin
 import os
 import json
 import base64
+from contextlib import contextmanager
+from psycopg.errors import UniqueViolation
 
 from io import BytesIO
 from pathlib import Path
@@ -92,34 +94,49 @@ def get_games(
     favorited: Optional[bool] = None,
     page: int = Query(1, ge=1),
     limit: int = Query(100, ge=1, le=500),
+    compact: bool = False,
     db = Depends(get_db)
 ):
     offset = (page - 1) * limit
     
-    query = """
-        SELECT 
-            COUNT(*) OVER() AS match_count, g.game_id, g.game_name, g.game_id AS id, g.game_name AS name,
-            g.description, g.release_date, g.rating, g.price, g.is_free_to_play,
-            g.play_status, g.is_bookmarked, g.is_favorited, g.cover_image,
-            g.game_engine, g.game_engine AS engine,
-            d.developer_name, d.developer_name AS developer,
-            p.publisher_name, p.publisher_name AS publisher,
-            COALESCE(
-                (SELECT array_agg(genre_name) 
-                 FROM genres gn JOIN gamegenres gg ON gn.genre_id = gg.genre_id 
-                 WHERE gg.game_id = g.game_id), '{}'
-            ) AS genres,
-            COALESCE(
-                (SELECT array_agg(platform_name) 
-                 FROM platforms pl JOIN gameplatforms gp ON pl.platform_id = gp.platform_id 
-                 WHERE gp.game_id = g.game_id), '{}'
-            ) AS platforms
-        FROM games g
-        LEFT JOIN developers d ON g.developer_id = d.developer_id
-        LEFT JOIN publishers p ON g.publisher_id = p.publisher_id
-        WHERE 1=1
+    # Aggregate each relationship once instead of scanning it for each game.
+    aliases = "" if compact else """
+        g.game_id AS id, g.game_name AS name, g.game_engine AS engine,
+        d.developer_name AS developer, p.publisher_name AS publisher,
     """
-    
+    # For small or selective pages, defer tag lookups until after LIMIT.
+    selective = limit <= 100 or any(v is not None for v in
+                                     (search, genre, platform, status, bookmarked, favorited))
+    joins = "" if selective else """
+        LEFT JOIN (
+            SELECT game_id, array_agg(genre_name ORDER BY genre_id) AS genres
+            FROM gamegenres JOIN genres USING (genre_id) GROUP BY game_id
+        ) tags USING (game_id)
+        LEFT JOIN (
+            SELECT game_id, array_agg(platform_name ORDER BY platform_id) AS platforms
+            FROM gameplatforms JOIN platforms USING (platform_id) GROUP BY game_id
+        ) systems USING (game_id)
+    """
+    tags = """
+        ARRAY(SELECT genre_name FROM gamegenres JOIN genres USING (genre_id)
+              WHERE game_id = g.game_id ORDER BY genre_id) AS genres,
+        ARRAY(SELECT platform_name FROM gameplatforms JOIN platforms USING (platform_id)
+              WHERE game_id = g.game_id ORDER BY platform_id) AS platforms
+    """ if selective else """
+        coalesce(tags.genres, '{}') AS genres, coalesce(systems.platforms, '{}') AS platforms
+    """
+    query = f"""
+        SELECT count(*) OVER() AS match_count, g.game_id, g.game_name, {aliases}
+               g.description, g.release_date, g.rating, g.price, g.is_free_to_play,
+               g.play_status, g.is_bookmarked, g.is_favorited, g.cover_image,
+               g.game_engine, d.developer_name, p.publisher_name,
+               {tags}
+        FROM games g
+        LEFT JOIN developers d USING (developer_id)
+        LEFT JOIN publishers p USING (publisher_id)
+        {joins}
+        WHERE true
+    """
     params = []
     
     if search:
@@ -187,16 +204,54 @@ def get_games(
         "games": games
     }
 
+@router.get("/form-options")
+def form_options(admin: str = Depends(get_current_admin), db=Depends(get_db)):
+    """Load all editor choices from one consistent snapshot."""
+    db.execute("""
+        SELECT
+          (SELECT json_agg(d ORDER BY name) FROM (SELECT developer_id id, developer_name name FROM developers) d) developers,
+          (SELECT json_agg(p ORDER BY name) FROM (SELECT publisher_id id, publisher_name name FROM publishers) p) publishers,
+          (SELECT json_agg(g ORDER BY name) FROM (SELECT genre_id id, genre_name name FROM genres) g) genres,
+          (SELECT json_agg(p ORDER BY name) FROM (SELECT platform_id id, platform_name name FROM platforms) p) platforms,
+          (SELECT json_agg(m ORDER BY name) FROM (SELECT mode_id id, mode_name name FROM gamemodes) m) modes,
+          (SELECT json_agg(s ORDER BY name) FROM (SELECT story_id id, story_type name FROM storytypes) s) stories
+    """)
+    return {k: v or [] for k, v in db.fetchone().items()}
+
+
+@contextmanager
+def catalog_write(db, title, game_id=None):
+    name = " ".join(title.split())
+    if not name:
+        raise HTTPException(422, "Enter a game title.")
+    duplicate = "This game is already in the catalog. Edit the existing entry instead."
+    try:
+        with db.connection.transaction():
+            # Reject before processing uploads. The unique index covers concurrent requests.
+            db.execute("""
+                SELECT game_id FROM games
+                WHERE lower(btrim(regexp_replace(game_name, '[[:space:]]+', ' ', 'g'))) = lower(%s)
+                AND game_id IS DISTINCT FROM %s
+            """, [name, game_id])
+            if db.fetchone():
+                raise HTTPException(409, duplicate)
+            yield name
+    except UniqueViolation as exc:
+        if exc.diag.constraint_name == "games_normalized_title_key":
+            raise HTTPException(409, duplicate) from exc
+        raise
+
+
 @router.get("/{game_id}")
 def get_game(game_id: int, db = Depends(get_db)):
     db.execute("""
         SELECT g.*,
             (SELECT row_to_json(d) FROM (
-                SELECT developer_name, country, founded_year FROM developers
+                SELECT developer_id, developer_name, country, founded_year FROM developers
                 WHERE developer_id = g.developer_id
             ) d) AS developer,
             (SELECT row_to_json(p) FROM (
-                SELECT publisher_name, country FROM publishers
+                SELECT publisher_id, publisher_name, country FROM publishers
                 WHERE publisher_id = g.publisher_id
             ) p) AS publisher,
             ARRAY(SELECT genre_name FROM genres JOIN gamegenres USING (genre_id)
@@ -261,8 +316,7 @@ def create_game(
     admin: str = Depends(get_current_admin),
     db = Depends(get_db)
 ):
-    conn = db.connection
-    with conn.transaction():
+    with catalog_write(db, game_name) as game_name:
         # Handle image upload safely across both local and serverless read-only environments
         image_path = process_cover_image(cover_image, cover_image_url)
 
@@ -326,6 +380,7 @@ def update_game(
     game_id: int,
     game_name: str = Form(...),
     description: Optional[str] = Form(None),
+    clear_detailed_description: bool = Form(False),
     detailed_description: Optional[str] = Form(None),
     developer_id: Optional[int] = Form(None),
     publisher_id: Optional[int] = Form(None),
@@ -340,20 +395,23 @@ def update_game(
     genre_ids: str = Form("[]"),
     platform_ids: str = Form("[]"),
     mode_ids: str = Form("[]"),
-    story_type_ids: str = Form("[]"),
+    story_type_ids: Optional[str] = Form(None),
     sys_req: str = Form("{}"),
     cover_image: Optional[UploadFile] = File(None),
     cover_image_url: Optional[str] = Form(None),
     admin: str = Depends(get_current_admin),
     db = Depends(get_db)
 ):
-    conn = db.connection
-    with conn.transaction():
-        db.execute("SELECT cover_image FROM games WHERE game_id = %s", [game_id])
+    with catalog_write(db, game_name, game_id) as game_name:
+        db.execute("SELECT cover_image, detailed_description FROM games WHERE game_id = %s FOR UPDATE", [game_id])
         existing = db.fetchone()
         if not existing:
             raise HTTPException(status_code=404, detail="Game not found")
 
+        if clear_detailed_description:
+            detailed_description = None
+        elif detailed_description is None:
+            detailed_description = existing['detailed_description']
         image_path = existing['cover_image']
 
         # Existing covers can be server-generated inline images.
@@ -380,7 +438,8 @@ def update_game(
         db.execute("DELETE FROM gamegenres WHERE game_id = %s", [game_id])
         db.execute("DELETE FROM gameplatforms WHERE game_id = %s", [game_id])
         db.execute("DELETE FROM gamemodesrelation WHERE game_id = %s", [game_id])
-        db.execute("DELETE FROM gamestory WHERE game_id = %s", [game_id])
+        if story_type_ids is not None:
+            db.execute("DELETE FROM gamestory WHERE game_id = %s", [game_id])
 
         # Re-insert junctions
         g_ids = parse_ids(genre_ids)
@@ -395,7 +454,7 @@ def update_game(
         for mid in m_ids:
             db.execute("INSERT INTO gamemodesrelation (game_id, mode_id) VALUES (%s, %s)", [game_id, mid])
 
-        st_ids = parse_ids(story_type_ids)
+        st_ids = parse_ids(story_type_ids or "[]")
         for stid in st_ids:
             db.execute("INSERT INTO gamestory (game_id, story_id) VALUES (%s, %s)", [game_id, stid])
 

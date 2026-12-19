@@ -6,7 +6,7 @@ The import added 200 games (IDs 202–401) to the original 201 records. It chang
 
 All 200 numbered JPGs and their WebP alternatives existed. Reviewing the posters against the database titles exposed mismatched games and editions, some of which had valid filenames. Two pairs were pixel-identical despite representing different installments. Records 60 and 61 showed The Last of Us Part I, and records 102 and 103 showed Kingdom Come: Deliverance II. The import replaced the references on 61 and 103.
 
-[Cover corrections](cover_corrections.json) lists each original path, replacement URL, and source title. Some replacements use artwork for a related edition, including Final Fantasy VII Remake Intergrade and San Andreas – The Definitive Edition. The Spider-Man Remastered change replaces a low-resolution source. The two unnumbered square uploads were unreferenced and were left alone.
+[Cover corrections](cover_corrections.json) lists each original path, replacement URL, and source title. Some replacements use artwork for a related edition, including Final Fantasy VII Remake Intergrade and San Andreas – The Definitive Edition. The Spider-Man Remastered change replaces a low-resolution source. The two unnumbered square uploads were later archived during asset cleanup.
 
 Record 201 is a custom entry without a cover. It uses the local planet illustration in the library. The labels on records 1, 73 and 99 appear customized. They remain unchanged. The artwork for 73 follows the description about Basim and uses Assassin's Creed Mirage.
 
@@ -53,3 +53,7 @@ Run `python backend/catalog/repair_originals.py` for a read-only comparison. The
 From the repository root, run `python backend/catalog/import_catalog.py` for the read-only preflight. The batch is already applied. The optional `--apply` flag is for a matching original database. It checks the expected previous covers and duplicate titles, then commits the additions and corrections together. A complete rerun exits without writing.
 
 The post-import API check returned 401 distinct names. All 200 additions had the expected covers, summaries, prices, ratings, platforms, genres and modes. They start as not started with no global favorite or bookmark. The import added 744 genre links, 499 mode links and 205 platform links.
+
+### Card artwork
+
+The 400 wide cards use 395 WebP files and five JPEG files. Keep the filenames in `card_sources.csv` and `public/js/card-art.js` synchronized with `public/static/images/cards/`. The mapping keys are database cover references. Keep the original portrait files and their WebP variants wherever the detail view still uses them.

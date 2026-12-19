@@ -1,4 +1,5 @@
 import os
+from time import monotonic
 from dotenv import load_dotenv
 from psycopg_pool import ConnectionPool
 from psycopg.rows import dict_row
@@ -29,6 +30,13 @@ if "connect_timeout=" not in conninfo:
 # Initialize pool as None, will be set in main.py lifespan or lazily on first request
 pool = None
 
+def check_idle_connection(conn):
+    """Avoid a second Supabase round trip for recently used connections."""
+    last_used = getattr(conn, "_gv_last_used", None)
+    if conn.closed or last_used is None or monotonic() - last_used >= 10:
+        ConnectionPool.check_connection(conn)
+
+
 def create_pool(open_pool: bool = True):
     return ConnectionPool(
         conninfo=conninfo,
@@ -36,7 +44,7 @@ def create_pool(open_pool: bool = True):
         max_size=3,
         max_idle=30.0,
         max_lifetime=180.0,
-        check=ConnectionPool.check_connection,
+        check=check_idle_connection,
         kwargs={"prepare_threshold": None},
         open=open_pool
     )
@@ -61,3 +69,4 @@ def get_db():
         conn.autocommit = True
         with conn.cursor(row_factory=dict_row) as cur:
             yield cur
+        conn._gv_last_used = monotonic()

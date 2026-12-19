@@ -67,3 +67,4 @@ backend/batch_*.json
 .zcode/
 .agents/backups/before-obsidian-*.zip
 .agents/previews/obsidian-*.jpg
+.agents/backups/before-catalog-cleanup.zip

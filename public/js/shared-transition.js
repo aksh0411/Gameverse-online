@@ -25,9 +25,9 @@
         },
         not_started: {
             label: 'NOT STARTED',
-            tagBg: 'rgba(125, 108, 168, 0.15)',
-            tagColor: '#fda4af',
-            tagBorder: 'rgba(187, 174, 223, 0.3)'
+            tagBg: 'rgba(23, 24, 28, 0.78)',
+            tagColor: '#e4e5e8',
+            tagBorder: 'rgba(255, 255, 255, 0.24)'
         },
         play_later: {
             label: 'BACKLOG',
@@ -175,9 +175,8 @@
         if (heroImg) {
             heroImg.style.opacity = '0.4';
             heroImg.onerror = function() {
-                if (this.src !== coverUrl) {
-                    this.src = coverUrl;
-                }
+                this.onerror = null;
+                if (coverUrl) this.src = coverUrl;
             };
             heroImg.onload = function() {
                 this.style.opacity = '0.96';
@@ -363,9 +362,8 @@
             const { heroUrl: fHero, coverUrl: fCover } = resolveGameImages(gameId, fullData.cover_image, fullData.hero_image);
             if (heroImg) {
                 heroImg.onerror = function() {
-                    if (this.src !== fCover) {
-                        this.src = fCover;
-                    }
+                    this.onerror = null;
+                    if (fCover) this.src = fCover;
                 };
                 heroImg.src = fHero;
             }
@@ -607,15 +605,8 @@
 
             // Related games
             if (window.__ALL_GAMES__ && document.getElementById('modalRelatedGamesGrid')) {
-                const currentGenres = (fullData.genres || []).map(g => (typeof g === 'object' ? g.genre_name : g));
-                const related = window.__ALL_GAMES__.filter(g => {
-                    const gid = g.id || g.game_id;
-                    if (String(gid) === String(gameId)) return false;
-                    const gGenres = (g.genres || []).map(item => (typeof item === 'object' ? item.genre_name : item));
-                    return currentGenres.some(cg => gGenres.includes(cg));
-                }).slice(0, 4);
-
-                renderGameGrid(related.length ? related : window.__ALL_GAMES__.filter(g => String(g.id || g.game_id) !== String(gameId)).slice(0, 4), 'modalRelatedGamesGrid');
+                const related = window.GameCatalog.recommend(window.__ALL_GAMES__, { ...fullData, id: gameId });
+                renderGameGrid(related, 'modalRelatedGamesGrid');
             }
         }).catch(err => console.error('Error fetching full game info:', err));
     }

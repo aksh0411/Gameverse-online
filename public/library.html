@@ -12,13 +12,13 @@
 
   <!-- home.css supplies the About-modal + orbital-pill styles so everything matches the home page -->
   <link rel="stylesheet" href="css/style.css?v=18.0">
-  <link rel="stylesheet" href="css/home.css?v=18.0">
-  <link rel="stylesheet" href="css/game-detail.css?v=18.0">
-  <link rel="stylesheet" href="css/shared-transition.css?v=18.0">
-  <link rel="stylesheet" href="css/library.css?v=18.0">
+  <link rel="stylesheet" href="css/home.css?v=27.0">
+  <link rel="stylesheet" href="css/game-detail.css?v=27.0">
+  <link rel="stylesheet" href="css/shared-transition.css?v=27.0">
+  <link rel="stylesheet" href="css/library.css?v=28.0">
   <link rel="stylesheet" href="css/nexus-auth.css?v=21.0">
-  <link rel="stylesheet" href="css/responsive.css?v=18.0">
-  <link rel="stylesheet" href="css/obsidian.css?v=1">
+  <link rel="stylesheet" href="css/responsive.css?v=27.0">
+  <link rel="stylesheet" href="css/obsidian.css?v=27.0">
 </head>
 <body class="library-page">
 
@@ -269,11 +269,11 @@
         <div class="catalog-control-bar">
           <div class="catalog-title-wrap">
             <h2 class="catalog-section-title" id="catalogSectionTitle">All games</h2>
-            <span class="catalog-count-indicator" id="catalogCountIndicator">0</span>
+            <span class="catalog-count-indicator" id="catalogCountIndicator" aria-live="polite">&#8230;</span>
           </div>
 
           <div class="catalog-actions-cluster">
-            <button class="catalog-btn" id="catalogFilterBtn">
+            <button class="catalog-btn" id="catalogFilterBtn" aria-expanded="false" aria-controls="filterPopover" aria-label="Filters">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="4" y1="21" x2="4" y2="14"></line>
                 <line x1="4" y1="10" x2="4" y2="3"></line>
@@ -290,20 +290,15 @@
 
             <!-- Floating Filter Popover -->
             <div class="filter-popover hidden" id="filterPopover">
-              <div class="filter-group-section">
-                <div class="filter-group-title">Genres</div>
-                <div class="filter-chips-wrap" id="filterPopoverGenres">
-                  <!-- Dynamically populated -->
-                </div>
-              </div>
-              <div class="filter-group-section" style="margin-top: 14px;">
-                <div class="filter-group-title">Platforms</div>
-                <div class="filter-chips-wrap" id="filterPopoverPlatforms">
-                  <!-- Dynamically populated -->
-                </div>
-              </div>
+              <div class="filter-fields">
+                <label>Genre<select id="filterGenre"><option value="">All genres</option></select></label>
+                <label>Platform<select id="filterPlatform"><option value="">All platforms</option></select></label>
+                <label>Minimum rating<select id="filterRating"><option value="">Any rating</option></select></label>
+                <label>Release year<select id="filterYear"><option value="">All years</option></select></label>
+              </div>
               <div class="filter-popover-footer">
-                <button type="button" class="filter-reset-btn" id="resetPopoverFiltersBtn">Reset Filters</button>
+                <button type="button" class="filter-reset-btn" id="resetPopoverFiltersBtn">Reset filters</button>
+                <button type="button" class="filter-done" id="filterDone">Show games</button>
               </div>
             </div>
 
@@ -340,7 +335,7 @@
         </div>
 
         <!-- ── 5. Games Catalog Container ── -->
-        <div class="games-catalog-container" id="gamesCatalogContainer">
+        <div class="games-catalog-container" id="gamesCatalogContainer" aria-busy="true" aria-label="Games">
           <!-- Rendered dynamically as 16:9 cards, genre bundles, or list items -->
           <div class="wide-cards-grid skeleton-grid" aria-hidden="true">
             <div class="skeleton-card">
@@ -886,12 +881,7 @@
                 </div>
               </div>
 
-              <div class="nexus-remember-row">
-                <label class="nexus-checkbox-label">
-                  <input type="checkbox" id="loginRememberMe" name="remember_me">
-                  <span>Remember me on this device (30 days)</span>
-                </label>
-              </div>
+              
 
               <button type="submit" class="nexus-btn-primary btn-primary" id="loginSubmitBtn">
                 <span>Sign In &rarr;</span>
@@ -1045,7 +1035,8 @@
   <div class="modal-overlay hidden" id="addGameModal" role="dialog" aria-modal="true" aria-labelledby="gameFormTitle">
     <div class="modal modal-large glass-panel">
       <button class="modal-close" id="gameModalClose" aria-label="Close game form modal">&times;</button>
-      <h3 id="gameFormTitle">Add New Game</h3>
+      <h3 id="gameFormTitle">Add New Game</h3>
+      <p id="gameFormError" role="alert" hidden></p>
       <form id="gameForm" enctype="multipart/form-data">
         <input type="hidden" name="game_id" id="editGameId">
         <!-- Basic Info -->
@@ -1054,7 +1045,7 @@
           <div class="form-grid">
             <div class="form-group">
               <label>Game Name *</label>
-              <input type="text" name="name" id="f_name" required>
+              <input type="text" name="name" id="f_name" aria-describedby="gameFormError" required>
             </div>
             <div class="form-group">
               <label>Release Date</label>
@@ -1081,7 +1072,8 @@
           <div class="form-group full-width">
             <label>Description</label>
             <textarea name="description" id="f_description" rows="4"></textarea>
-          </div>
+          </div>
+          <div class="form-group full-width"><label>Detailed description</label><textarea id="f_detailed_description" rows="5"></textarea></div>
         </div>
 
         <!-- Cover Image -->
@@ -1127,7 +1119,8 @@
           <div class="form-group">
             <label>Game Modes</label>
             <div class="checkbox-group" id="modeCheckboxes"></div>
-          </div>
+          </div>
+          <div class="form-group full-width"><label>Story types</label><div class="checkbox-group" id="storyCheckboxes"></div></div>
         </div>
 
         <!-- System Requirements -->
@@ -1180,14 +1173,15 @@
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/card-art.js?v=1"></script>
-  <script src="js/api.js?v=24.0"></script>
-  <script src="js/auth.js?v=23.0"></script>
-  <script src="js/shared-transition.js?v=24.0"></script>
-  <script src="js/search.js?v=23.0"></script>
+  <script src="js/card-art.js?v=27.0"></script>
+  <script src="js/api.js?v=27.0"></script>
+  <script src="js/catalog.js?v=26.2"></script>
+  <script src="js/auth.js?v=27.0"></script>
+  <script src="js/shared-transition.js?v=27.0"></script>
+  <script src="js/search.js?v=26.1"></script>
   <script src="js/threads-background.js?v=1.0"></script>
-  <script src="js/collection-core.js?v=25.1"></script>
-  <script src="js/library.js?v=24.0"></script>
+  <script src="js/collection-core.js?v=26.2"></script>
+  <script src="js/library.js?v=28.0"></script>
   <script src="js/nexus-3d-scene.js?v=21.0"></script>
 </body>
 </html>

@@ -43,6 +43,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openSearch() {
         if (!searchOverlay || !searchInput) return;
+        if (window.GameCatalog && !window.__ALL_GAMES__) {
+            window.GameCatalog.getCatalog().catch(() => {});
+        }
         resetSearch();
         searchOverlay.classList.remove('hidden');
         searchInput.value = '';
@@ -119,9 +122,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     let games = [];
                     let total;
                     try {
-                        const res = await apiGet(`/games?limit=7&search=${encodeURIComponent(query)}`, { signal });
-                        total = res.total;
-                        games = Array.isArray(res) ? res : (res.games || []);
+                        if (window.GameCatalog) {
+                            const catalog = window.__ALL_GAMES__ || await window.GameCatalog.getCatalog();
+                            const matches = window.GameCatalog.search(catalog, query);
+                            total = matches.length;
+                            games = matches.slice(0, 7);
+                        } else {
+                            const res = await apiGet(`/games?limit=7&search=${encodeURIComponent(query)}`, { signal });
+                            total = res.total;
+                            games = Array.isArray(res) ? res : (res.games || []);
+                        }
                     } catch (apiErr) {
                         if (signal.aborted) return;
                         if (!Array.isArray(window.__ALL_GAMES__) || !window.__ALL_GAMES__.length) throw apiErr;

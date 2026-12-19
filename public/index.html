@@ -11,12 +11,12 @@
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="css/style.css?v=18.0">
-  <link rel="stylesheet" href="css/home.css?v=18.0">
-  <link rel="stylesheet" href="css/game-detail.css?v=18.0">
-  <link rel="stylesheet" href="css/shared-transition.css?v=18.0">
+  <link rel="stylesheet" href="css/home.css?v=27.0">
+  <link rel="stylesheet" href="css/game-detail.css?v=27.0">
+  <link rel="stylesheet" href="css/shared-transition.css?v=27.0">
   <link rel="stylesheet" href="css/nexus-auth.css?v=21.0">
-  <link rel="stylesheet" href="css/responsive.css?v=18.0">
-  <link rel="stylesheet" href="css/obsidian.css?v=1">
+  <link rel="stylesheet" href="css/responsive.css?v=27.0">
+  <link rel="stylesheet" href="css/obsidian.css?v=27.0">
 </head>
 <body class="hero-only">
   <!-- Global Shared Top Navigation Bar (Persists Across All Pages & Modals) -->
@@ -456,12 +456,7 @@
                 </div>
               </div>
 
-              <div class="nexus-remember-row">
-                <label class="nexus-checkbox-label">
-                  <input type="checkbox" id="loginRememberMe" name="remember_me">
-                  <span>Remember me on this device (30 days)</span>
-                </label>
-              </div>
+              
 
               <button type="submit" class="nexus-btn-primary btn-primary" id="loginSubmitBtn">
                 <span>Sign In &rarr;</span>
@@ -615,7 +610,8 @@
   <div class="modal-overlay hidden" id="addGameModal" role="dialog" aria-modal="true" aria-labelledby="gameFormTitle">
     <div class="modal modal-large glass-panel">
       <button class="modal-close" id="gameModalClose" aria-label="Close game form modal">&times;</button>
-      <h3 id="gameFormTitle">Add New Game</h3>
+      <h3 id="gameFormTitle">Add New Game</h3>
+      <p id="gameFormError" role="alert" hidden></p>
       <form id="gameForm" enctype="multipart/form-data">
         <input type="hidden" name="game_id" id="editGameId">
         <!-- Basic Info -->
@@ -624,7 +620,7 @@
           <div class="form-grid">
             <div class="form-group">
               <label>Game Name *</label>
-              <input type="text" name="name" id="f_name" required>
+              <input type="text" name="name" id="f_name" aria-describedby="gameFormError" required>
             </div>
             <div class="form-group">
               <label>Release Date</label>
@@ -651,7 +647,8 @@
           <div class="form-group full-width">
             <label>Description</label>
             <textarea name="description" id="f_description" rows="4"></textarea>
-          </div>
+          </div>
+          <div class="form-group full-width"><label>Detailed description</label><textarea id="f_detailed_description" rows="5"></textarea></div>
         </div>
 
         <!-- Cover Image -->
@@ -697,7 +694,8 @@
           <div class="form-group">
             <label>Game Modes</label>
             <div class="checkbox-group" id="modeCheckboxes"></div>
-          </div>
+          </div>
+          <div class="form-group full-width"><label>Story types</label><div class="checkbox-group" id="storyCheckboxes"></div></div>
         </div>
 
         <!-- System Requirements -->
@@ -890,9 +888,10 @@
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/card-art.js?v=1"></script>
-  <script src="js/api.js?v=24.0"></script>
-  <script src="js/auth.js?v=23.0"></script>
+  <script src="js/card-art.js?v=27.0"></script>
+  <script src="js/api.js?v=27.0"></script>
+  <script src="js/catalog.js?v=26.2"></script>
+  <script src="js/auth.js?v=27.0"></script>
   <!-- Lazy-loaded Detail Modal & Shared Transition (Idle + Interaction Stub) -->
   <script>
     (function() {
@@ -912,7 +911,7 @@
 
         const s = document.createElement('script');
         s.id = 'sharedTransitionScript';
-        s.src = 'js/shared-transition.js?v=24.0';
+        s.src = 'js/shared-transition.js?v=27.0';
         s.onload = function() {
           _loaded = true;
           _pendingCalls.forEach(fn => { try { fn(); } catch(e){ console.error(e); } });
@@ -953,13 +952,13 @@
       window.addEventListener('keydown', onInteraction, { once: true, passive: true });
     })();
   </script>
-  <script src="js/search.js?v=23.0"></script>
+  <script src="js/search.js?v=26.1"></script>
   <script src="js/threads-background.js?v=1.0"></script>
-  <script src="js/collection-core.js?v=25.0"></script>
+  <script src="js/collection-core.js?v=26.2"></script>
 
 
-  <script src="js/cosmic-eye.js?v=1.0"></script>
-  <script src="js/home.js?v=25.0"></script>
+  <script src="js/cosmic-eye.js?v=26.2"></script>
+  <script src="js/home.js?v=27.0"></script>
   <script src="js/nexus-3d-scene.js?v=21.0"></script>
 
 </body>

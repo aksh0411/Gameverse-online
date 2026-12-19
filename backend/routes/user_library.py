@@ -166,7 +166,7 @@ def upsert_user_game(
 ):
     """
     Upsert personal game status, favorite flag, or rating.
-    Always updates `updated_at = now()` on conflict.
+    Replaying the same values preserves the timestamp and library order.
     """
     user_id = user["id"]
     if user_id == "legacy_admin":
@@ -212,7 +212,11 @@ def upsert_user_game(
             is_bookmarked = COALESCE(%(bookmarked)s, public.user_games.is_bookmarked),
             status = COALESCE(%(status)s, public.user_games.status),
             rating = COALESCE(EXCLUDED.rating, public.user_games.rating),
-            updated_at = now()
+            updated_at = clock_timestamp()
+        WHERE (%(favorite)s IS NOT NULL AND public.user_games.is_favorite IS DISTINCT FROM EXCLUDED.is_favorite)
+           OR (%(bookmarked)s IS NOT NULL AND public.user_games.is_bookmarked IS DISTINCT FROM EXCLUDED.is_bookmarked)
+           OR (%(status)s IS NOT NULL AND public.user_games.status IS DISTINCT FROM EXCLUDED.status)
+           OR (EXCLUDED.rating IS NOT NULL AND public.user_games.rating IS DISTINCT FROM EXCLUDED.rating)
         RETURNING user_id, game_id, is_favorite, is_bookmarked, status, rating, updated_at;
     """
 
@@ -226,6 +230,13 @@ def upsert_user_game(
             },
         )
         saved = db.fetchone()
+        if saved is None:
+            # A no-op conflict locks the existing row but skips RETURNING.
+            db.execute("""
+                SELECT user_id, game_id, is_favorite, is_bookmarked, status, rating, updated_at
+                FROM public.user_games WHERE user_id = %s AND game_id = %s
+            """, [user_id, game_id])
+            saved = db.fetchone()
         return {"success": True, "entry": saved}
     except psycopg.errors.UndefinedTable:
         raise HTTPException(

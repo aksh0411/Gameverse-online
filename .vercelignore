@@ -1,0 +1,16 @@
+# Local-only credentials, test fixtures, and developer tools
+.env
+.env.*
+**/.env
+**/.env.*
+.agents/
+.archify/
+.zcode/
+backend/venv/
+**/__pycache__/
+**/*.pyc
+backend/tests/
+tests/
+scratch/
+SQL/
+*.zip

@@ -905,50 +905,64 @@ body.library-page .orbital-badge-pill {
     box-shadow: 0 20px 40px -15px rgba(255, 176, 116, 0.06), 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
-.filter-group-title {
-    font-family: var(--font-heading);
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 2.2px;
-    text-transform: uppercase;
-    color: rgba(254, 215, 170, 0.45);
-    margin-bottom: 10px;
+.catalog-control-bar {
+    position: relative;
+    z-index: 5;
 }
-
-.filter-chips-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+#filterPopover {
+    left: auto;
+    right: 0;
+    max-height: 75vh;
+    overflow: auto;
+    background: #17181b;
+    border-color: #393b40;
+    box-sizing: border-box;
 }
-
-.filter-chip {
-    padding: 5px 13px;
-    border-radius: 999px;
-    border: 1px solid rgba(253, 186, 116, 0.2);
-    background: rgba(42, 22, 34, 0.4);
-    color: rgba(255, 247, 237, 0.7);
-    font-size: 0.76rem;
+.filter-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+}
+.filter-fields label {
+    color: #d6d7db;
+    font-size: .82rem;
+    font-weight: 500;
+}
+.filter-fields select {
+    width: 100%;
+    display: block;
+    margin-top: 7px;
+    padding: 10px 6px;
+    border: 1px solid #414349;
+    border-radius: 8px;
+    color: white;
+    color-scheme: dark;
+    background: #0e0f12;
+    font: inherit;
+}
+.filter-done {
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: #eee;
+    color: #141518;
+    font-weight: 600;
     cursor: pointer;
-    user-select: none;
-    transition: all 0.2s ease;
 }
-.filter-chip:hover {
-    border-color: rgba(255, 176, 116, 0.45);
-    color: #ffffff;
+#filterPopover :focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
 }
-.filter-chip.active {
-    background: rgba(255, 176, 116, 0.14);
-    border-color: rgba(255, 176, 116, 0.55);
-    color: var(--accent-pink);
-    box-shadow: 0 0 12px rgba(255, 176, 116, 0.18);
+@media (max-width: 600px) {
+    #filterPopover { width: 100%; padding: 12px; }
+    .filter-fields { gap: 12px 8px; }
+    .filter-fields select { font-size: 16px; }
 }
-
 .filter-popover-footer {
     margin-top: 16px;
     padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
 }
 
 .filter-reset-btn {
@@ -1225,29 +1239,39 @@ body.library-page .orbital-badge-pill {
 
 .skeleton-card {
     position: relative;
-    aspect-ratio: 16 / 10;
-    border-radius: 16px;
+    aspect-ratio: 16 / 9;
+    border-radius: 13px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    background: rgba(34, 18, 28, 0.68);
-    box-shadow: 0 20px 40px -15px rgba(255, 176, 116, 0.06);
+    border: 1px solid #ffffff0e;
+    background: #17181c;
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
+    align-items: flex-end;
     padding: 15px;
 }
 .skeleton-shimmer {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        110deg,
-        transparent 25%,
-        rgba(255, 176, 116, 0.07) 45%,
-        rgba(251, 113, 133, 0.05) 55%,
-        transparent 75%
-    );
+    background: linear-gradient(110deg, transparent 30%, #ffffff0c 50%, transparent 70%);
     background-size: 200% 100%;
     animation: gvSkeletonShimmer 1.6s linear infinite;
+}
+.loading-list .skeleton-grid { grid-template-columns: 1fr; gap: 10px; }
+.loading-list .skeleton-card { aspect-ratio: auto; height: 78px; align-items: center; }
+.loading-list .skeleton-card::before {
+    content: '';
+    width: 84px;
+    height: 48px;
+    background: #ffffff0d;
+    border-radius: 6px;
+    margin-right: 16px;
+}
+.skeleton-card .skeleton-meta { width: min(100%, 300px); }
+@media (prefers-reduced-motion: no-preference) {
+    .catalog-empty-state { animation: reveal-empty .18s ease-out; }
+    @keyframes reveal-empty { from { opacity: 0; transform: translateY(4px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-shimmer { animation: none; }
 }
 .skeleton-meta {
     position: relative;

@@ -216,6 +216,27 @@ const badgeThemeMap = {
 // =========================================================================
 // 1. HERO 4D HYPERVISUAL — ORBITAL OVERLAP EDITION
 // =========================================================================
+// Limit GPU work on smaller devices. Use elapsed time so a frame cap
+// does not change the speed of the orbit or accumulate jumps after hiding.
+function sceneBudget() {
+    const light = matchMedia('(max-width: 768px)').matches ||
+        navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const interval = 1000 / (reduced ? 12 : light ? 30 : 60);
+    let previous;
+    return {
+        light,
+        pixelRatio: Math.min(devicePixelRatio || 1, light ? 1 : 1.5),
+        tick(now) {
+            if (document.hidden) return 0;
+            const elapsed = previous === undefined ? interval : now - previous;
+            if (elapsed + 0.75 < interval) return 0;
+            previous = now;
+            return Math.min(elapsed, 100) / 1000;
+        }
+    };
+}
+
 function createHeroScene(container) {
     if (!window.THREE || !container) return null;
 
@@ -228,9 +249,12 @@ function createHeroScene(container) {
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
     camera.position.z = 6.2;
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+    const budget = sceneBudget();
+    const renderer = new THREE.WebGLRenderer({
+        alpha: true, antialias: !budget.light, powerPreference: budget.light ? 'low-power' : 'default'
+    });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(budget.pixelRatio);
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
@@ -264,7 +288,7 @@ function createHeroScene(container) {
     rootGroup.add(coreGroup);
 
     // The sun stays fixed in view space while mineral bands turn with the sphere.
-    const planet = new THREE.Mesh(new THREE.SphereGeometry(0.97, 96, 64), new THREE.ShaderMaterial({
+    const planet = new THREE.Mesh(new THREE.SphereGeometry(0.97, budget.light ? 48 : 96, budget.light ? 32 : 64), new THREE.ShaderMaterial({
         vertexShader: `
             varying vec3 surface, viewNormal, eye;
             void main() {
@@ -704,13 +728,15 @@ function createHeroScene(container) {
     });
 
     let time = 0;
-    function animate() {
+    function animate(now = performance.now()) {
         if (!isVisible) {
             animId = null;
             return;
         }
         animId = requestAnimationFrame(animate);
-        time += 0.016;
+        const dt = budget.tick(now);
+        if (!dt) return;
+        if (!prefersReducedMotion) time += dt;
 
         // Track mouse velocity for reactive effects
         mouse.velX = mouse.targetX - mouse.prevX;
@@ -924,7 +950,7 @@ function createHeroScene(container) {
         // Orbital ring rotation + traveling photon lights — cursor speeds them up
         const photonSpeedMult = 1.0 + mouseSpeed * 12;
         ringObjects.forEach(r => {
-            r.mesh.rotation.z += r.config.speed * (1 + Math.abs(mouse.x) * 2);
+            if (!prefersReducedMotion) r.mesh.rotation.z += r.config.speed * dt * 60 * (1 + Math.abs(mouse.x) * 2);
 
             // Primary photon — faster when cursor moves
             const photonAngle = (time * 0.35 * photonSpeedMult + r.phase) % (Math.PI * 2);
@@ -1720,9 +1746,12 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
     camera.position.set(0, 4.35, 7.8);
     camera.lookAt(0, 0.40, 0);
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+    const budget = sceneBudget();
+    const renderer = new THREE.WebGLRenderer({
+        alpha: true, antialias: !budget.light, powerPreference: budget.light ? 'low-power' : 'default'
+    });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(budget.pixelRatio);
     canvasContainer.innerHTML = '';
     canvasContainer.appendChild(renderer.domElement);
 
@@ -1793,7 +1822,7 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
     planetRight.rotation.z = -Math.PI * 0.35;
     bgGroup.add(planetRight);
 
-    const starCount = 450;
+    const starCount = budget.light ? 210 : 450;
     const starGeo = new THREE.BufferGeometry();
     const starPos = new Float32Array(starCount * 3);
     for (let s = 0; s < starCount; s++) {
@@ -2052,7 +2081,7 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
     _universeState.intersectionSparks.push(sparkCrossMesh);
 
     // Midground Shimmering Curved Asteroid Belt
-    const asteroidCount = 680;
+    const asteroidCount = budget.light ? 300 : 680;
     const asteroidGeo = new THREE.BufferGeometry();
     const asteroidPos = new Float32Array(asteroidCount * 3);
     const asteroidColors = new Float32Array(asteroidCount * 3);
@@ -2180,6 +2209,7 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
         _universeState.mouseNDC.y = -999;
     });
 
+    const beadScale = new THREE.Vector3();
     const projVector = new THREE.Vector3();
     const coreScreenPos = new THREE.Vector3();
 
@@ -2208,17 +2238,19 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
         }
     }
 
-    function animate() {
+    function animate(now = performance.now()) {
         if (!isVisible) {
             animId = null;
             return;
         }
         animId = requestAnimationFrame(animate);
 
+        const dt = budget.tick(now);
+        if (!dt) return;
         // Continuous edge-to-edge synchronization: keeps 3D scene & backdrop 100% full width
         handleRadarResize();
 
-        _universeState.time += 0.016;
+        if (!prefersReducedMotion) _universeState.time += dt;
         const time = _universeState.time;
 
         const containerW = canvasContainer.clientWidth || lastRadarW || 800;
@@ -2256,7 +2288,7 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
         // Rotate Base Concentric Accretion Swirl Rings
         if (_universeState.baseRippleMeshes && !prefersReducedMotion) {
             _universeState.baseRippleMeshes.forEach(rm => {
-                rm.mesh.rotation.y += rm.speed;
+                rm.mesh.rotation.y += rm.speed * dt * 60;
             });
         }
 
@@ -2264,8 +2296,8 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
         if (!prefersReducedMotion) {
             asteroidBelt.rotation.y = time * 0.014;
             foregroundDebris.forEach(fd => {
-                fd.mesh.rotation.x += fd.rx;
-                fd.mesh.rotation.y += fd.ry;
+                fd.mesh.rotation.x += fd.rx * dt * 60;
+                fd.mesh.rotation.y += fd.ry * dt * 60;
             });
         }
 
@@ -2280,8 +2312,8 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
         _universeState.volumetricRibbons.forEach((vr) => {
             if (!prefersReducedMotion) {
                 // Translate the energy texture offset along the closed ribbon loop
-                vr.tex.offset.x -= vr.speed * 0.45;
-                vr.haloTex.offset.x -= vr.speed * 0.30;
+                vr.tex.offset.x -= vr.speed * 0.45 * dt * 60;
+                vr.haloTex.offset.x -= vr.speed * 0.30 * dt * 60;
             }
         });
 
@@ -2318,7 +2350,7 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
             const isNodeHovered = node.isHovered || (rayHoveredGameId === node.id);
 
             const speed = isNodeHovered ? 0.002 : (prefersReducedMotion ? 0 : node.orbit.speed);
-            node.currentAngle += speed * 0.016;
+            node.currentAngle += speed * dt;
 
             getOrbitPoint(node.orbit, node.currentAngle, node.pos3D);
             node.meshGroup.position.copy(node.pos3D);
@@ -2336,7 +2368,7 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
 
             // Hover bloom
             const targetBeadScale = isNodeHovered ? 2.2 : 1.0;
-            node.beadMesh.scale.lerp(new THREE.Vector3(targetBeadScale, targetBeadScale, targetBeadScale), 0.14);
+            node.beadMesh.scale.lerp(beadScale.setScalar(targetBeadScale), 0.14);
             node.coronaMesh.material.size = isNodeHovered ? 0.65 : 0.26;
 
             // Project 3D Node Position -> 2D Screen Space
@@ -2559,7 +2591,12 @@ window.initHeroScene = function () {
     const heroContainer = document.getElementById('hero3d');
     if (heroContainer && !heroContainer.dataset.initialized) {
         heroContainer.dataset.initialized = 'true';
-        createHeroScene(heroContainer);
+        try {
+            createHeroScene(heroContainer);
+        } catch (error) {
+            console.warn('3D preview unavailable', error);
+            heroContainer.hidden = true;
+        }
     }
 };
 

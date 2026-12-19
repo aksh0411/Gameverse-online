@@ -17,6 +17,7 @@ function storage() {
 function client(fetch, localStorage = storage(), sub = randomUUID()) {
     const sessionStorage = storage();
     const login = id => {
+        sessionStorage.gv_login_time = String(Date.now());
         sessionStorage.gv_access_token = 'fixture.' +
             Buffer.from(JSON.stringify({ sub: id })).toString('base64url') + '.fixture';
     };
@@ -29,6 +30,46 @@ function client(fetch, localStorage = storage(), sub = randomUUID()) {
 }
 
 const saved = () => Response.json({ success: true, entry: { game_id: 1 } });
+
+test('repeated saves share the same in-flight write', async () => {
+    const gate = Promise.withResolvers();
+    let calls = 0;
+    const app = client(() => {
+        calls++;
+        return gate.promise;
+    });
+    const first = app.saveVisitorPreference('bookmarks', 1, true);
+    const second = app.saveVisitorPreference('bookmarks', 1, true);
+    gate.resolve(saved());
+    await Promise.all([first, second]);
+    assert.equal(calls, 1);
+});
+
+test('a permanently rejected save is not replayed after reconnect', async () => {
+    let calls = 0;
+    const app = client(() => {
+        calls++;
+        return Response.json({detail:'Invalid status'}, {status:422});
+    });
+    await app.saveVisitorPreference('statuses', 1, 'invalid');
+    app.online();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(calls, 1);
+    assert.equal(Object.keys(app.localStorage).some(k=>k.startsWith('gv_pending_')), false);
+});
+
+test('an offline reload shows pending changes only for their owner', async () => {
+    const unavailable = () => { throw new TypeError('offline'); };
+    const first = client(unavailable);
+    await first.saveVisitorPreference('statuses', 1, 'play_later');
+    const next = client(unavailable, first.localStorage, first.sub);
+    const games = [{id:1}];
+    await next.applyVisitorPreferences(games);
+    assert.equal(games[0].play_status, 'play_later');
+    next.login(randomUUID());
+    await next.applyVisitorPreferences(games);
+    assert.equal(games[0].play_status, 'not_started');
+});
 
 test('a late read keeps the latest edit and loads other server fields', async () => {
     const read = Promise.withResolvers();

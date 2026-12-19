@@ -51,6 +51,8 @@ ADMIN_JWT_SECRET = _clean_env(os.getenv("ADMIN_JWT_SECRET"))
 ADMIN_JWT_ISSUER = _clean_env(os.getenv("ADMIN_JWT_ISSUER")) or "gameverse-admin"
 ADMIN_JWT_AUDIENCE = _clean_env(os.getenv("ADMIN_JWT_AUDIENCE")) or "gameverse-admin"
 ADMIN_TOKEN_TYPE = "gameverse_admin"
+ADMIN_LIFETIME = timedelta(hours=2)
+USER_LIFETIME = timedelta(hours=5)
 
 ADMIN_USERNAME = _clean_env(os.getenv("ADMIN_USERNAME"))
 ADMIN_EMAIL = _clean_env(os.getenv("ADMIN_EMAIL"))
@@ -299,8 +301,11 @@ def decode_supabase_token(token: str) -> Optional[Dict[str, Any]]:
                 )
                 if res.status_code == 200:
                     user_data = res.json()
+                    claims = _peek_unverified_claims(token) or {}
                     return {
                         "sub": user_data.get("id"),
+                        "session_id": claims.get("session_id"),
+                        "iat": claims.get("iat"),
                         "email": user_data.get("email"),
                         "user_metadata": user_data.get("user_metadata", {}),
                     }
@@ -325,6 +330,8 @@ def decode_admin_token(token: str) -> Optional[Dict[str, Any]]:
         return None
 
     if payload.get("typ") != ADMIN_TOKEN_TYPE or payload.get("role") != "admin":
+        return None
+    if datetime.now(timezone.utc).timestamp() >= int(payload["iat"]) + ADMIN_LIFETIME.total_seconds():
         return None
     sub = payload.get("sub")
     if not isinstance(sub, str) or not sub.strip():
@@ -390,16 +397,30 @@ async def get_current_user(
     username = (payload.get("user_metadata") or {}).get("username") or "user"
     avatar_url = None
 
-    try:
-        db.execute("SELECT id, username, role, avatar_url FROM public.profiles WHERE id = %s", [user_id])
+    # A refreshed access token has a new iat but belongs to the original session.
+    session_id = payload.get("session_id")
+    if session_id:
+        db.execute("""
+            SELECT p.username, p.role, p.avatar_url, s.created_at AS started
+            FROM auth.sessions s LEFT JOIN public.profiles p ON p.id = s.user_id
+            WHERE s.id = %s AND s.user_id = %s
+              AND (s.not_after IS NULL OR s.not_after > now())
+        """, [session_id, user_id])
         profile = db.fetchone()
-        if profile:
-            role = profile.get("role", "user")
-            username = profile.get("username", username)
-            avatar_url = profile.get("avatar_url")
-    except Exception:
-        # Fail closed: if DB profile lookup fails, role remains "user"
-        role = "user"
+        started = profile and profile["started"]
+    else:
+        # Older, non-session JWTs are bounded by their signed issue time.
+        issued = payload.get("iat")
+        started = datetime.fromtimestamp(issued, timezone.utc) if isinstance(issued, (int, float)) else None
+        db.execute("SELECT username, role, avatar_url FROM public.profiles WHERE id = %s", [user_id])
+        profile = db.fetchone()
+    if profile:
+        role = profile.get("role") or "user"
+        username = profile.get("username") or username
+        avatar_url = profile.get("avatar_url")
+    lifetime = ADMIN_LIFETIME if role == "admin" else USER_LIFETIME
+    if not started or datetime.now(timezone.utc) >= started + lifetime:
+        raise HTTPException(status_code=401, detail="Session expired")
 
     is_admin = (role == "admin")
     return {
@@ -452,7 +473,7 @@ def check_admin_password(password: str) -> bool:
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
     to_encode = {k: v for k, v in data.items() if k not in ("typ", "iss", "aud", "role", "iat", "exp", "jti")}
     now_utc = datetime.now(timezone.utc)
-    expire = now_utc + (expires_delta or timedelta(minutes=4 * 60))
+    expire = now_utc + min(expires_delta or ADMIN_LIFETIME, ADMIN_LIFETIME)
     to_encode.update({
         "typ": ADMIN_TOKEN_TYPE,
         "iss": ADMIN_JWT_ISSUER,

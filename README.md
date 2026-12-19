@@ -13,16 +13,16 @@ A cinematic, immersive personal game library built as a full-stack web applicati
 
 ## ✨ Features
 
-- **3D Hero Visualization** — Rotating wireframe icosahedron with orbital particle systems, bloom flares, and magnetic cursor interactions ([`public/js/collection-core.js`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/public/js/collection-core.js)).
+- **Obsidian homepage** features a rotating cube, collection radar and game artwork.
 - **Dimensional Radar Core** — Interactive 4D orbital radar that maps your game collection across five concentric dimensional rings with genre and platform clustering.
-- **Dedicated Library View** — 16:9 widescreen card grid, genre-bundle Collections view, and live category filtering ([`public/library.html`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/public/library.html)).
-- **Shared-Element Morph Transitions** — Cinematic card-to-modal expansion transitions for game detail inspection ([`public/js/shared-transition.js`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/public/js/shared-transition.js)).
-- **Universal User Authentication** — Supabase Auth integration supporting signup, email OTP verification, sign-in by email or username, and password recovery ([`backend/routes/user_auth.py`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/user_auth.py)).
-- **Personalized Gamer Profiles** — 8 preset custom vector gamer avatars (Cyber Neon, Pixel Knight, Retro Arcade, Arcane Wizard, Neon Mech, Shadow Ninja, Dragon Crest, Space Marine) ([`public/js/auth.js:24-73`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/public/js/auth.js#L24-L73)).
-- **Personal Game Library** — Authenticated users sync personal play status, bookmarks, favorites, and 1–10 star ratings to PostgreSQL ([`backend/routes/user_library.py`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/routes/user_library.py)).
-- **Flexible Session Windows** — 30-day persistence when "Remember Me" is enabled; 3-hour auto-logout window on public or shared computers ([`public/js/auth.js:15-18`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/public/js/auth.js#L15-L18)).
-- **PostgreSQL Rate Limiting** — Serverless-persistent brute-force protection tracking failed login attempts by IP and account ([`backend/auth.py:160-224`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/backend/auth.py#L160-L224)).
-- **Admin Management Panel** — Authenticated management modal to add, edit, and delete games directly from the UI ([`public/js/admin.js`](file:///c:/Users/aksh7/OneDrive/Desktop/tester/public/js/admin.js)).
+- **Dedicated Library View** — 16:9 widescreen card grid, genre-bundle Collections view, and live category filtering ([`public/library.html`](public/library.html)).
+- **Shared-Element Morph Transitions** — Cinematic card-to-modal expansion transitions for game detail inspection ([`public/js/shared-transition.js`](public/js/shared-transition.js)).
+- **Universal User Authentication** — Supabase Auth integration supporting signup and sign-in by email or username ([`backend/routes/user_auth.py`](backend/routes/user_auth.py)).
+- **Personalized Gamer Profiles** — 8 preset custom vector gamer avatars (Cyber Neon, Pixel Knight, Retro Arcade, Arcane Wizard, Neon Mech, Shadow Ninja, Dragon Crest, Space Marine) ([`public/js/auth.js:24-73`](public/js/auth.js)).
+- **Personal Game Library** — Authenticated users sync personal play status, bookmarks, favorites, and 1–10 star ratings to PostgreSQL ([`backend/routes/user_library.py`](backend/routes/user_library.py)).
+- **Tab-only sessions** expire two hours after admin login or five hours after user login. A reload keeps the original deadline. Opening a fresh tab requires signing in again.
+- **PostgreSQL Rate Limiting** — Serverless-persistent brute-force protection tracking failed login attempts by IP and account ([`backend/auth.py:160-224`](backend/auth.py)).
+- **Admin Management Panel** — Authenticated management modal to add, edit, and delete games directly from the UI ([`public/js/admin.js`](public/js/admin.js)).
 - **Zero-Latency Client Caching** — Instant home-page HUD paint powered by `localStorage` hydration combined with in-memory Python caching for catalog lookup tables.
 
 ---
@@ -32,12 +32,12 @@ A cinematic, immersive personal game library built as a full-stack web applicati
 ```
 gameverse/
 ├── public/                       # Frontend (static files)
-│   ├── index.html                # Home page (3D hero, radar, warp text, carousels)
+│   ├── index.html                # Home page (3D hero, radar and carousels)
 │   ├── library.html              # Dedicated library catalog (grid, bundles, list)
 │   ├── reset-password.html       # Supabase password reset page
 │   ├── css/
 │   │   ├── style.css             # Global styles, variables, modal overlay system
-│   │   ├── home.css              # Hero section, warp text, HUD
+│   │   ├── home.css              # Hero section and HUD
 │   │   ├── cards.css             # 16:9 widescreen cards & poster cards
 │   │   ├── admin.css             # Admin modal & form controls
 │   │   └── responsive.css        # Breakpoints for desktop, tablet, and mobile
@@ -50,8 +50,6 @@ gameverse/
 │   │   ├── search.js             # Spotlight search (Ctrl+K) & quick filters
 │   │   ├── collection-core.js    # Three.js 3D scene & orbital dimensional radar
 │   │   ├── shared-transition.js  # Card morphing transitions to detail view
-│   │   ├── warp-text.js          # Kinetic warp text rendering engine
-│   │   ├── particle-text.js      # Interactive particle typography canvas
 │   │   ├── cosmic-eye.js         # Interactive background cursor visualizer
 │   │   └── threads-background.js # Smooth background canvas lines
 │   └── static/                   # Game covers, icons, and WebP media
@@ -95,13 +93,15 @@ gameverse/
 
 ## 📐 Architecture Diagrams
 
+These diagrams record earlier designs. See the [backend guide](docs/BACKEND.md) for current sessions and catalog behavior.
+
 Interactive, self-contained architecture diagrams are available in [`docs/architecture/`](docs/architecture/):
 
 1. **[End-to-End System Architecture](docs/architecture/01-architecture-overview.html)** — End-to-end topology across browser, static CDN, Vercel ASGI bridge, FastAPI, psycopg3 connection pool, and Supabase cloud.
-2. **[Admin Authentication & Privileged Action](docs/architecture/02-admin-auth-sequence.html)** — Sequence trace of bcrypt validation, 4-hour HS256 JWT creation, token verification, and game creation.
+2. **[Admin Authentication & Privileged Action](docs/architecture/02-admin-auth-sequence.html)** — Sequence trace of bcrypt validation, 2-hour HS256 JWT creation, token verification, and game creation.
 3. **[User Signup, OTP, Login & Recovery](docs/architecture/03-user-auth-sequence.html)** — Registration with live username availability, Supabase email OTP, identifier resolution (username or email), and recovery.
 4. **[Home-Page Load & Multi-Tier Cache Dataflow](docs/architecture/04-homepage-dataflow.html)** — Cache hit vs. miss pathways across localStorage (0ms), Vercel edge (5ms), Python RAM (<1ms), and PostgreSQL (100ms).
-5. **[Token Lifecycle & Lockout Engine](docs/architecture/05-token-lifecycle.html)** — Session states, 3-hour vs 30-day session windows, and database-persisted brute-force lockout rules.
+5. **[Token Lifecycle & Lockout Engine](docs/architecture/05-token-lifecycle.html)** — Session states, historical session windows (see [current limits](docs/BACKEND.md#sign-in-and-personal-data)), and database-persisted brute-force lockout rules.
 
 > 📖 For the authoritative, comprehensive API reference, schema definitions, and security review, refer to [**`docs/BACKEND.md`**](docs/BACKEND.md).
 
@@ -153,6 +153,8 @@ pip install -r requirements.txt
 
 ### 4. Start the application
 
+For an existing catalog database, follow the [migration and session notes](docs/BACKEND.md) before starting. Run the launcher or manual commands from the repository root.
+
 **Option A — Using the batch launcher (Windows):**
 ```bash
 start_gameverse.bat
@@ -179,6 +181,7 @@ http://127.0.0.1:8000
 
 | Method | Endpoint | Auth | Description |
 | :--- | :--- | :---: | :--- |
+| `GET` | `/api/games/form-options` | Admin | Retrieve all six editor option lists |
 | `GET` | `/api/games` | None | Paginated games catalog with filtering and search |
 | `GET` | `/api/games/{id}` | None | Detailed game view with relations and system requirements |
 | `POST` | `/api/games` | Admin | Create a new game with file upload or cover URL |
@@ -193,7 +196,7 @@ http://127.0.0.1:8000
 | `GET` | `/api/publishers` | None | List of publishers (1-hour in-memory cache) |
 | `POST` | `/api/publishers` | Admin | Create a new publisher entity |
 | `GET` | `/api/modes` | None | List of game modes (1-hour in-memory cache) |
-| `POST` | `/api/admin/login` | None | Admin authentication endpoint returning 4-hour HS256 JWT |
+| `POST` | `/api/admin/login` | None | Admin authentication endpoint returning 2-hour HS256 JWT |
 | `GET` | `/api/admin/verify` | User | Verify active session role and capabilities |
 | `GET` | `/api/auth/config` | None | Public Supabase URL and anon key configuration |
 | `GET` | `/api/auth/username-available`| None | Real-time username availability validation |
@@ -213,11 +216,11 @@ http://127.0.0.1:8000
 | Layer | Technology | Purpose |
 | :--- | :--- | :--- |
 | **Frontend Framework** | Vanilla HTML5, CSS3, JavaScript (ES6 Modules) | Zero-build frontend runtime with glassmorphism styling |
-| **3D & Graphics** | Three.js (WebGL), Canvas 2D | Dimensional Radar Core, 3D Hero, and Warp Text engines |
+| **3D & Graphics** | Three.js (WebGL), Canvas 2D | Collection radar and 3D hero |
 | **Backend Framework** | FastAPI (Python 3.12+), Uvicorn | Asynchronous REST API with automatic OpenAPI documentation |
 | **Database Driver** | `psycopg` (v3) + `psycopg_pool` | High-performance pooled PostgreSQL client with dictionary rows |
 | **Cloud Database** | Supabase (PostgreSQL 15+) | Managed cloud database accessed via transaction pooler (port 6543) |
-| **User Authentication** | Supabase Auth (GoTrue) | Managed identity, email OTP confirmation, and password recovery |
+| **User Authentication** | Supabase Auth (GoTrue) | Managed identity and sign-in |
 | **Admin Authentication** | PyJWT (`HS256`) + `bcrypt` | Independent fallback admin access control |
 | **Hosting & Deployment**| Vercel Serverless Functions | Serverless ASGI hosting with static edge asset delivery |
 
