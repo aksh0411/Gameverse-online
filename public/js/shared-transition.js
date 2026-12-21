@@ -142,61 +142,8 @@
         return html || `<p class="about-paragraph">${rawText}</p>`;
     }
 
-    /**
-     * Populates all fields of the modal detail panel
-     */
-    function populateModalContent(gameData) {
-        const gameId = gameData.id || gameData.game_id;
-        const gameTitle = gameData.name || gameData.game_name || 'Untitled Game';
-        const gameDesc = gameData.description || 'No description provided.';
-        const playStatus = (gameData.play_status || 'not_started').toLowerCase();
-
-        // 1. Hero text & status tag
-        const titleEl = document.getElementById('modalGameName');
-        const descEl = document.getElementById('modalGameDescription');
-        const statusTag = document.getElementById('modalStatusTag');
-
-        if (titleEl) titleEl.textContent = gameTitle;
-        if (descEl) descEl.textContent = gameDesc;
-
-        if (statusTag) {
-            const conf = statusConfig[playStatus] || statusConfig.not_started;
-            statusTag.textContent = conf.label;
-            statusTag.style.background = conf.tagBg;
-            statusTag.style.color = conf.tagColor;
-            statusTag.style.borderColor = conf.tagBorder;
-        }
-
-        // 2. Artwork image
-        const heroImg = document.getElementById('modalHeroImg');
-        const heroBg = document.getElementById('modalHeroBg');
-        const { heroUrl, coverUrl } = resolveGameImages(gameId, gameData.cover_image, gameData.hero_image);
-
-        if (heroImg) {
-            heroImg.style.opacity = '0.4';
-            heroImg.onerror = function() {
-                this.onerror = null;
-                if (coverUrl) this.src = coverUrl;
-            };
-            heroImg.onload = function() {
-                this.style.opacity = '0.96';
-            };
-            heroImg.src = heroUrl;
-        }
-
-        // 3. Bookmark and Favorite buttons
-        const bookmarkBtn = document.getElementById('modalBookmarkBtn');
-        if (bookmarkBtn) {
-            bookmarkBtn.classList.toggle('active', !!(gameData.is_bookmarked || gameData.bookmarked));
-        }
-
-        const favoriteBtn = document.getElementById('modalFavoriteBtn');
-        if (favoriteBtn) {
-            favoriteBtn.classList.toggle('active', !!(gameData.is_favorited || gameData.favorited));
-        }
-
-        // 4. Quick info strip
-        const devName = gameData.developer ? (gameData.developer.developer_name || gameData.developer.name || 'Unknown') : 'Unknown';
+    function renderQuickInfo(gameData) {
+        const devName = GameCatalog.companyName(gameData, 'developer') || 'Unknown';
         const engineName = gameData.game_engine || gameData.engine || 'Unknown';
         const genreStr = formatList(gameData.genres);
         const platformStr = formatList(gameData.platforms);
@@ -269,6 +216,84 @@
                 </div>
             `;
         }
+    }
+
+    function renderRequirements(table, requirements, tier) {
+        if (!table) return;
+        const rows = [
+            ['OS', requirements.operating_system],
+            ['CPU', requirements[tier + '_cpu']],
+            ['GPU', requirements[tier + '_gpu']],
+            ['RAM', requirements[tier + '_ram']],
+            ['Storage', requirements[tier + '_storage']]
+        ];
+        if (!rows.some(([, value]) => value)) {
+            table.innerHTML = '<tr><td colspan="2">No ' + tier + ' system requirements recorded.</td></tr>';
+            return;
+        }
+        table.innerHTML = rows.map(([label, value]) =>
+            '<tr><th>' + label + '</th><td>' + (escHtml(value) || '&mdash;') + '</td></tr>'
+        ).join('');
+    }
+
+    let detailVersion = 0;
+
+    /**
+     * Populates all fields of the modal detail panel
+     */
+    function populateModalContent(gameData) {
+        const gameId = gameData.id || gameData.game_id;
+        const gameTitle = gameData.name || gameData.game_name || 'Untitled Game';
+        const gameDesc = gameData.description || 'No description provided.';
+        const playStatus = GameCatalog.statusValue(gameData.play_status);
+
+        // 1. Hero text & status tag
+        const titleEl = document.getElementById('modalGameName');
+        const descEl = document.getElementById('modalGameDescription');
+        const statusTag = document.getElementById('modalStatusTag');
+        const priceTag = document.getElementById('modalPrice');
+        if (priceTag) priceTag.textContent = GameCatalog.priceLabel(gameData);
+
+        if (titleEl) titleEl.textContent = gameTitle;
+        if (descEl) descEl.textContent = gameDesc;
+
+        if (statusTag) {
+            const conf = statusConfig[playStatus] || statusConfig.not_started;
+            statusTag.textContent = conf.label;
+            statusTag.style.background = conf.tagBg;
+            statusTag.style.color = conf.tagColor;
+            statusTag.style.borderColor = conf.tagBorder;
+        }
+
+        // 2. Artwork image
+        const heroImg = document.getElementById('modalHeroImg');
+        const heroBg = document.getElementById('modalHeroBg');
+        const { heroUrl, coverUrl } = resolveGameImages(gameId, gameData.cover_image, gameData.hero_image);
+
+        if (heroImg) {
+            heroImg.style.opacity = '0.4';
+            heroImg.onerror = function() {
+                this.onerror = null;
+                if (coverUrl) this.src = coverUrl;
+            };
+            heroImg.onload = function() {
+                this.style.opacity = '0.96';
+            };
+            heroImg.src = heroUrl;
+        }
+
+        // 3. Bookmark and Favorite buttons
+        const bookmarkBtn = document.getElementById('modalBookmarkBtn');
+        if (bookmarkBtn) {
+            bookmarkBtn.classList.toggle('active', !!(gameData.is_bookmarked ?? gameData.bookmarked));
+        }
+
+        const favoriteBtn = document.getElementById('modalFavoriteBtn');
+        if (favoriteBtn) {
+            favoriteBtn.classList.toggle('active', !!(gameData.is_favorited ?? gameData.favorited));
+        }
+
+        renderQuickInfo(gameData);
 
         // 5. About text
         const fullDesc = document.getElementById('modalFullDescription');
@@ -295,7 +320,7 @@
             const btns = statusSelector.querySelectorAll('.status-choice-btn');
             btns.forEach(btn => {
                 const btnVal = btn.getAttribute('data-val');
-                const isMatch = btnVal === playStatus || (playStatus === 'backlog' && btnVal === 'play_later');
+                const isMatch = btnVal === playStatus;
                 btn.classList.toggle('active', isMatch);
             });
         }
@@ -313,12 +338,25 @@
         }
 
         // 8. Fetch detailed data asynchronously to ensure complete information
-        apiGet(`/games/${gameId}`).then(async fullData => {
+        const version = ++detailVersion;
+        const isCurrent = () => version === detailVersion && activeGameData != null;
+        const minTable = document.getElementById('modalSysreqMin');
+        const recTable = document.getElementById('modalSysreqRec');
+        const relatedGrid = document.getElementById('modalRelatedGamesGrid');
+        minTable?.replaceChildren();
+        recTable?.replaceChildren();
+        relatedGrid?.replaceChildren();
+
+        // Direct links may already have fetched the complete detail record.
+        const request = Object.hasOwn(gameData, 'system_requirements')
+            ? Promise.resolve({ ...gameData })
+            : apiGet(`/games/${gameId}`);
+        request.then(async fullData => {
             if (!fullData) return;
             if (typeof applyVisitorPreferences === 'function') {
                 await applyVisitorPreferences([fullData]);
             }
-            if (!activeGameData || String(activeGameData.id || activeGameData.game_id) !== String(gameId)) return;
+            if (!isCurrent()) return;
             activeGameData = { ...activeGameData, ...fullData };
 
             // Update title and description if previously placeholder or incomplete
@@ -328,7 +366,8 @@
             if (resolvedDesc && descEl) descEl.textContent = resolvedDesc;
 
             // Update status tag
-            const resolvedStatus = (fullData.play_status || 'not_started').toLowerCase();
+            if (priceTag) priceTag.textContent = GameCatalog.priceLabel(fullData);
+            const resolvedStatus = GameCatalog.statusValue(fullData.play_status);
             if (statusTag) {
                 const conf = statusConfig[resolvedStatus] || statusConfig.not_started;
                 statusTag.textContent = conf.label;
@@ -343,7 +382,7 @@
                 const btns = statusSelector.querySelectorAll('.status-choice-btn');
                 btns.forEach(btn => {
                     const btnVal = btn.getAttribute('data-val');
-                    const isMatch = btnVal === resolvedStatus || (resolvedStatus === 'backlog' && btnVal === 'play_later');
+                    const isMatch = btnVal === resolvedStatus;
                     btn.classList.toggle('active', isMatch);
                 });
             }
@@ -351,11 +390,11 @@
             // Sync Bookmark and Favorite buttons if state changed during hydration
             const bookmarkBtn = document.getElementById('modalBookmarkBtn');
             if (bookmarkBtn) {
-                bookmarkBtn.classList.toggle('active', !!(fullData.is_bookmarked || fullData.bookmarked));
+                bookmarkBtn.classList.toggle('active', !!(activeGameData.is_bookmarked ?? activeGameData.bookmarked));
             }
             const favoriteBtn = document.getElementById('modalFavoriteBtn');
             if (favoriteBtn) {
-                favoriteBtn.classList.toggle('active', !!(fullData.is_favorited || fullData.favorited));
+                favoriteBtn.classList.toggle('active', !!(activeGameData.is_favorited ?? activeGameData.favorited));
             }
 
             // Update hero artwork
@@ -368,130 +407,47 @@
                 heroImg.src = fHero;
             }
 
-            // Update quick info strip
-            const fDev = fullData.developer ? (fullData.developer.developer_name || fullData.developer.name || 'Unknown') : 'Unknown';
-            const fEngine = fullData.game_engine || fullData.engine || 'Unknown';
-            const fGenre = formatList(fullData.genres);
-            const fPlatform = formatList(fullData.platforms);
-            const fRelease = fullData.release_date || 'Unknown';
-
-            if (quickInfo) {
-                quickInfo.innerHTML = `
-                    <div class="meta-item">
-                        <div class="meta-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="6" width="20" height="12" rx="4"></rect>
-                                <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
-                            </svg>
-                        </div>
-                        <div class="meta-text">
-                            <span class="meta-label">Genre</span>
-                            <span class="meta-val" title="${escHtml(fGenre)}">${escHtml(fGenre)}</span>
-                        </div>
-                    </div>
-                    <div class="meta-item">
-                        <div class="meta-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0 3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path>
-                            </svg>
-                        </div>
-                        <div class="meta-text">
-                            <span class="meta-label">Developer</span>
-                            <span class="meta-val" title="${escHtml(fDev)}">${escHtml(fDev)}</span>
-                        </div>
-                    </div>
-                    <div class="meta-item">
-                        <div class="meta-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                <line x1="16" y1="2" x2="16" y2="6"></line>
-                                <line x1="8" y1="2" x2="8" y2="6"></line>
-                                <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                        </div>
-                        <div class="meta-text">
-                            <span class="meta-label">Released</span>
-                            <span class="meta-val" title="${escHtml(fRelease)}">${escHtml(fRelease)}</span>
-                        </div>
-                    </div>
-                    <div class="meta-item">
-                        <div class="meta-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                                <line x1="8" y1="21" x2="16" y2="21"></line>
-                                <line x1="12" y1="17" x2="12" y2="21"></line>
-                            </svg>
-                        </div>
-                        <div class="meta-text">
-                            <span class="meta-label">Platform</span>
-                            <span class="meta-val" title="${escHtml(fPlatform)}">${escHtml(fPlatform)}</span>
-                        </div>
-                    </div>
-                    <div class="meta-item">
-                        <div class="meta-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="3"></circle>
-                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                            </svg>
-                        </div>
-                        <div class="meta-text">
-                            <span class="meta-label">Engine</span>
-                            <span class="meta-val" title="${escHtml(fEngine)}">${escHtml(fEngine)}</span>
-                        </div>
-                    </div>
-                `;
-            }
-
-            // Update bookmark / favorite state if available
-            if (bookmarkBtn && fullData.is_bookmarked !== undefined) {
-                bookmarkBtn.classList.toggle('active', !!fullData.is_bookmarked);
-            }
-            if (favoriteBtn && fullData.is_favorited !== undefined) {
-                favoriteBtn.classList.toggle('active', !!fullData.is_favorited);
-            }
+            renderQuickInfo(activeGameData);
 
             // Update detailed description if richer (smooth hydration transition)
-            if (fullData.detailed_description && fullDesc) {
-                const newMarkup = formatAboutMarkdown(fullData.detailed_description);
+            if (fullDesc) {
+                const newMarkup = formatAboutMarkdown(fullData.detailed_description || fullData.description ||
+                    gameData.description || 'No detailed description available.');
                 const isPending = fullDesc.classList.contains('hydrating-pending');
                 if (isPending || fullDesc.innerHTML !== newMarkup) {
                     fullDesc.classList.remove('hydrating-pending');
                     fullDesc.classList.add('hydrating-active');
                     setTimeout(() => {
+                        if (!isCurrent()) return;
                         fullDesc.innerHTML = newMarkup;
                         fullDesc.classList.remove('hydrating-active');
                         fullDesc.classList.add('hydrated-done');
                         setTimeout(() => {
-                            fullDesc.classList.remove('hydrated-done');
+                            if (isCurrent()) fullDesc.classList.remove('hydrated-done');
                         }, 400);
                     }, 140);
                 }
             }
-            // System requirements
-            const sysReq = fullData.system_requirements || fullData;
-            const minTable = document.getElementById('modalSysreqMin');
-            const recTable = document.getElementById('modalSysreqRec');
-            if (minTable && recTable) {
-                if (sysReq && (sysReq.minimum_cpu || sysReq.minimum_gpu || sysReq.minimum_ram || sysReq.operating_system)) {
-                    minTable.innerHTML = `
-                        <tr><th>OS</th><td>${escHtml(sysReq.operating_system) || '—'}</td></tr>
-                        <tr><th>CPU</th><td>${escHtml(sysReq.minimum_cpu) || '—'}</td></tr>
-                        <tr><th>GPU</th><td>${escHtml(sysReq.minimum_gpu) || '—'}</td></tr>
-                        <tr><th>RAM</th><td>${escHtml(sysReq.minimum_ram) || '—'}</td></tr>
-                        <tr><th>Storage</th><td>${escHtml(sysReq.minimum_storage) || '—'}</td></tr>
-                    `;
-                    recTable.innerHTML = `
-                        <tr><th>OS</th><td>${escHtml(sysReq.operating_system) || '—'}</td></tr>
-                        <tr><th>CPU</th><td>${escHtml(sysReq.recommended_cpu) || '—'}</td></tr>
-                        <tr><th>GPU</th><td>${escHtml(sysReq.recommended_gpu) || '—'}</td></tr>
-                        <tr><th>RAM</th><td>${escHtml(sysReq.recommended_ram) || '—'}</td></tr>
-                        <tr><th>Storage</th><td>${escHtml(sysReq.recommended_storage) || '—'}</td></tr>
-                    `;
-                } else {
-                    minTable.innerHTML = '<tr><td colspan="2" style="color:rgba(255,255,255,0.45); padding:16px 0;">No minimum system requirements recorded.</td></tr>';
-                    recTable.innerHTML = '<tr><td colspan="2" style="color:rgba(255,255,255,0.45); padding:16px 0;">No recommended system requirements recorded.</td></tr>';
-                }
+            const requirements = fullData.system_requirements || fullData;
+            renderRequirements(minTable, requirements, 'minimum');
+            renderRequirements(recTable, requirements, 'recommended');
+
+            if (relatedGrid) {
+                const games = window.__ALL_GAMES__ || await GameCatalog.getCatalog();
+                if (!isCurrent()) return;
+                renderGameGrid(GameCatalog.recommend(games, activeGameData), 'modalRelatedGamesGrid');
             }
+        }).catch(err => {
+            if (!isCurrent()) return;
+            fullDesc?.classList.remove('hydrating-pending');
+            fullDesc?.querySelector('.desc-skeleton-pulse')?.remove();
+            for (const table of [minTable, recTable]) {
+                if (table && !table.rows.length) table.innerHTML = '<tr><td colspan="2">Unable to load requirements.</td></tr>';
+            }
+            if (relatedGrid) relatedGrid.textContent = 'Unable to load related games.';
+            console.error('Error fetching full game info:', err);
+        });
+    }
 
     function renderRelatedCard(game, index) {
         const card = document.createElement('div');
@@ -602,14 +558,6 @@
         container.appendChild(frag);
     }
     window.renderGameGrid = renderGameGrid;
-
-            // Related games
-            if (window.__ALL_GAMES__ && document.getElementById('modalRelatedGamesGrid')) {
-                const related = window.GameCatalog.recommend(window.__ALL_GAMES__, { ...fullData, id: gameId });
-                renderGameGrid(related, 'modalRelatedGamesGrid');
-            }
-        }).catch(err => console.error('Error fetching full game info:', err));
-    }
 
     /**
      * MAIN OPEN FUNCTION: Smooth Cinematic FLIP Shared-Element Transition

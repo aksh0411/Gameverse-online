@@ -87,8 +87,20 @@ body.hero-only .hero-grid { padding: 38px 0; min-height: 0; grid-template-column
 .gallery-arrows button { height: 34px; width: 36px; border-radius: 50%; font: 18px var(--font-body); }
 .game-reel { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 64px)/5); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .game-reel a { overflow: hidden; border-radius: 11px; scroll-snap-align: start; outline-offset: -3px; }
-.game-reel img { display: block; width: 100%; height: auto; filter: saturate(.8); transition: transform .35s, filter .35s; }
-.game-reel a:hover img { transform: scale(1.04); filter: saturate(1); }
+.hero-only .featured-games .game-reel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(100%);
+  transition: transform .35s;
+}
+@media (hover: hover) {
+  .hero-only .featured-games .game-reel a:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+    transition: transform .35s, filter .25s ease;
+  }
+}
 
 /* Library */
 .dashboard-shell { --sidebar-width-expanded: 244px; --sidebar-width-collapsed: 76px; }
@@ -149,6 +161,19 @@ body.hero-only .hero-grid { padding: 38px 0; min-height: 0; grid-template-column
 .wide-card-bottom { padding: 12px 2px 0; }
 .wide-card-title { font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
 .wide-card-footer { margin-top: 5px; }
+.catalog-price { color: #e0e2e7; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.wide-card-footer .wide-card-genre { min-width: 0; overflow: hidden; text-overflow: ellipsis; margin-right: auto; }
+.list-title .catalog-price { display: block; margin-top: 4px; color: #c2c5cd; }
+#modalPrice {
+  display: inline-block;
+  margin: 0 0 14px 5px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  border: 1px solid #ffffff38;
+  background: #111216d9;
+}
+#gameForm #f_price:disabled { opacity: .65; cursor: not-allowed; }
+#gameForm #priceNote { color: #e2c492; }
 .wide-card-genre { font-size: 12px; padding: 0; border: none; color: var(--quiet); background: transparent; letter-spacing: 0; }
 .wide-card-rating, .wide-card-rating svg { color: #c5c8d0; fill: currentColor; }
 

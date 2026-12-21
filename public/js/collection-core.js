@@ -1289,7 +1289,7 @@ let _universeState = {
     ambientMoons: [],
     canvasContainer: null,
     pillsContainer: null,
-    activeHoverGameId: null,
+    activeLabel: null,
     mouseNDC: new THREE.Vector2(-999, -999),
     raycaster: new THREE.Raycaster(),
     time: 0
@@ -1531,6 +1531,7 @@ function rebuildRadarNodes(filteredGames) {
     const { rootGroup, pillsContainer } = _universeState;
     if (!rootGroup || !pillsContainer) return;
 
+    _universeState.activeLabel = null;
     pillsContainer.innerHTML = '';
     _universeState.nodeItems.forEach(n => {
         if (n.meshGroup) rootGroup.remove(n.meshGroup);
@@ -1689,19 +1690,25 @@ function rebuildRadarNodes(filteredGames) {
             currentAngle: baseAngle,
             palette,
             isDefaultVisible,
-            isHovered: false,
             pos3D: startPos.clone(),
             screenPos: { x: 0, y: 0, scale: 1, zIndex: 10 }
         };
 
         const onEnter = () => {
-            nodeObj.isHovered = true;
-            _universeState.activeHoverGameId = gid;
+            if (_universeState.activeLabel?.id === gid) return;
+            // Capture the rendered center, including collision offsets and any
+            // in-progress CSS transition, before changing packing priority.
+            const rect = pill.getBoundingClientRect();
+            const layer = pillsContainer.getBoundingClientRect();
+            _universeState.activeLabel = {
+                id: gid,
+                x: rect.left + rect.width / 2 - layer.left,
+                y: rect.top + rect.height / 2 - layer.top
+            };
         };
         const onLeave = () => {
-            nodeObj.isHovered = false;
-            if (_universeState.activeHoverGameId === gid) {
-                _universeState.activeHoverGameId = null;
+            if (_universeState.activeLabel?.id === gid) {
+                _universeState.activeLabel = null;
             }
         };
 
@@ -2328,7 +2335,8 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
 
         // 3D Raycasting for Direct Node Hovering
         let rayHoveredGameId = null;
-        if (_universeState.mouseNDC.x !== -999 && _universeState.hitProxyMeshes.length > 0) {
+        const activeLabel = _universeState.activeLabel;
+        if (!activeLabel && _universeState.mouseNDC.x !== -999 && _universeState.hitProxyMeshes.length > 0) {
             _universeState.raycaster.setFromCamera(_universeState.mouseNDC, camera);
             const intersects = _universeState.raycaster.intersectObjects(_universeState.hitProxyMeshes, false);
             if (intersects.length > 0) {
@@ -2338,7 +2346,7 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
 
         // ── 3D Game Nodes, Tapered Trails & Screen Capsule Labels ──
         const activeLabelsToRelax = [];
-        const hasAnyHover = !!(_universeState.activeHoverGameId || rayHoveredGameId);
+        const hoveredId = activeLabel?.id ?? rayHoveredGameId;
 
         coreScreenPos.set(0, 0, 0);
         rootGroup.localToWorld(coreScreenPos);
@@ -2347,9 +2355,9 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
         const coreScreenY = -(coreScreenPos.y * halfH) + halfH;
 
         _universeState.nodeItems.forEach((node) => {
-            const isNodeHovered = node.isHovered || (rayHoveredGameId === node.id);
+            const isNodeHovered = hoveredId === node.id;
 
-            const speed = isNodeHovered ? 0.002 : (prefersReducedMotion ? 0 : node.orbit.speed);
+            const speed = isNodeHovered || prefersReducedMotion ? 0 : node.orbit.speed;
             node.currentAngle += speed * dt;
 
             getOrbitPoint(node.orbit, node.currentAngle, node.pos3D);
@@ -2407,6 +2415,10 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
             const pillLeftClearance = isRadarWidget ? 10 : 340;
             const pillTopClearance = isRadarWidget ? 10 : 50;
             const pillBottomClearance = isRadarWidget ? 10 : 35;
+            if (!isRadarWidget && activeLabel?.id === node.id) {
+                screenX = activeLabel.x;
+                screenY = activeLabel.y;
+            }
             screenY = Math.max(pillTopClearance + pillH / 2, Math.min(containerH - pillBottomClearance - pillH / 2, screenY));
             screenX = Math.max(pillLeftClearance + pillW / 2, Math.min(containerW - 10 - pillW / 2, screenX));
 
@@ -2437,9 +2449,9 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
                 if (vDist < minVGap) {
                     const hDist = Math.abs(next.screenPos.x - cur.screenPos.x);
                     if (hDist < 135) {
-                        const shift = (minVGap - vDist) * 0.5;
-                        cur.screenPos.y = Math.max(50, cur.screenPos.y - shift);
-                        next.screenPos.y = Math.min(containerH - (isRadarWidget ? 48 : 35), next.screenPos.y + shift);
+                        const shift = (minVGap - vDist) * (cur.screenPos.isHovered || next.screenPos.isHovered ? 1 : 0.5);
+                        if (!cur.screenPos.isHovered) cur.screenPos.y = Math.max(50, cur.screenPos.y - shift);
+                        if (!next.screenPos.isHovered) next.screenPos.y = Math.min(containerH - 35, next.screenPos.y + shift);
                     }
                 }
             }
@@ -2456,6 +2468,11 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
                 const sp = node.screenPos;
                 const halfHeight = sp.pillH * .62;
                 const halfWidth = sp.pillW * .62;
+                // A packed label can be closer to the edge than its orbit anchor.
+                if (activeLabel?.id === node.id) {
+                    sp.x = activeLabel.x;
+                    sp.y = Math.max(halfHeight, Math.min(containerH - halfHeight, activeLabel.y));
+                }
                 sp.x = Math.max(halfWidth + 6, Math.min(containerW - halfWidth - 6, sp.x));
                 for (const offset of [0, -32, 32, -64, 64]) {
                     const y = sp.y + offset;
@@ -2486,7 +2503,7 @@ function createRadarCoreScene(canvasContainer, pillsContainer, games) {
             node.element.style.transform = `translate3d(${sp.x.toFixed(1)}px, ${sp.y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${activeScale.toFixed(3)})`;
             node.element.style.zIndex = sp.isHovered ? 100 : Math.round(10 + sp.depthNorm * 25);
             node.element.classList.toggle('active-highlight', sp.isHovered);
-            node.element.classList.toggle('dimmed', hasAnyHover && !sp.isHovered);
+            node.element.classList.toggle('dimmed', hoveredId !== null && !sp.isHovered);
         });
 
         if (threads) {

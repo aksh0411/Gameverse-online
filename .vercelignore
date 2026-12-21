@@ -1,4 +1,5 @@
 # Local-only credentials, test fixtures, and developer tools
+tester 2/
 .env
 .env.*
 **/.env

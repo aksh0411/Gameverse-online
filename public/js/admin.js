@@ -9,6 +9,10 @@ function initAdminModule() {
     const gameForm = document.getElementById('gameForm');
     const imagePreview = document.getElementById('imagePreview');
     const coverImageInput = document.getElementById('coverImageInput');
+    const price = document.getElementById('f_price');
+    const free = document.getElementById('f_is_free_to_play');
+    const priceNote = document.getElementById('priceNote');
+    let preservePricing = false;
 
     if (!addGameModal || !addGameFab || !gameForm) return; // Only execute if elements exist
 
@@ -65,11 +69,26 @@ function initAdminModule() {
         return _formOptionsPromise;
     }
 
+    function syncPrice() {
+        if (free.checked) price.value = '';
+        price.disabled = free.checked;
+        price.required = !free.checked;
+        price.placeholder = free.checked ? 'Free to play' : '0.01 or more';
+        priceNote.hidden = !preservePricing;
+    }
+
+    free.addEventListener('change', () => {
+        preservePricing = false;
+        syncPrice();
+    });
+
     async function openAddGameModal() {
         if (typeof requireAdmin === 'function' && !requireAdmin('add a game')) return;
         await loadFormOptions();
         if (!_formOptionsLoaded) return;
         gameForm.reset();
+        preservePricing = false;
+        syncPrice();
         originalCover = '';
         showError('');
         document.getElementById('editGameId').value = '';
@@ -154,8 +173,10 @@ function initAdminModule() {
         formData.append('description', document.getElementById('f_description').value || '');
         formData.append('release_date', document.getElementById('f_release_date').value || '');
         formData.append('rating', document.getElementById('f_rating').value || '');
-        formData.append('price', document.getElementById('f_price').value || '');
-        formData.append('is_free_to_play', document.getElementById('f_is_free_to_play').checked ? 'true' : 'false');
+        if (!preservePricing) {
+            formData.append('is_free_to_play', String(free.checked));
+            if (!free.checked) formData.append('price', price.value);
+        }
         formData.append('game_engine', document.getElementById('f_engine').value || '');
         formData.append('play_status', document.getElementById('f_play_status').value || 'not_started');
         formData.append('is_bookmarked', document.getElementById('f_is_bookmarked').checked ? 'true' : 'false');
@@ -235,24 +256,31 @@ function initAdminModule() {
             document.getElementById('f_name').value = game.name || '';
             document.getElementById('f_release_date').value = game.release_date || '';
             document.getElementById('f_rating').value = game.rating ?? '';
-            document.getElementById('f_price').value = game.price ?? '';
-            document.getElementById('f_engine').value = game.engine || '';
+            price.value = game.price ?? '';
+            document.getElementById('f_engine').value = game.game_engine || game.engine || '';
             document.getElementById('f_description').value = game.description || '';
-            document.getElementById('f_is_free_to_play').checked = Boolean(game.is_free_to_play);
+            free.checked = Boolean(game.is_free_to_play);
+            preservePricing = free.checked && Number(game.price) > 0;
+            if (preservePricing) {
+                priceNote.textContent = 'Also listed at $' + Number(game.price).toFixed(2) +
+                    '. Change Free to Play to resolve this conflict. Other edits preserve both values.';
+            }
+            syncPrice();
 
             // System requirements
-            document.getElementById('f_os').value = game.operating_system || '';
-            document.getElementById('f_min_cpu').value = game.minimum_cpu || '';
-            document.getElementById('f_min_gpu').value = game.minimum_gpu || '';
-            document.getElementById('f_min_ram').value = game.minimum_ram || '';
-            document.getElementById('f_min_storage').value = game.minimum_storage || '';
-            document.getElementById('f_rec_cpu').value = game.recommended_cpu || '';
-            document.getElementById('f_rec_gpu').value = game.recommended_gpu || '';
-            document.getElementById('f_rec_ram').value = game.recommended_ram || '';
-            document.getElementById('f_rec_storage').value = game.recommended_storage || '';
+            const requirements = game.system_requirements || game;
+            document.getElementById('f_os').value = requirements.operating_system || '';
+            document.getElementById('f_min_cpu').value = requirements.minimum_cpu || '';
+            document.getElementById('f_min_gpu').value = requirements.minimum_gpu || '';
+            document.getElementById('f_min_ram').value = requirements.minimum_ram || '';
+            document.getElementById('f_min_storage').value = requirements.minimum_storage || '';
+            document.getElementById('f_rec_cpu').value = requirements.recommended_cpu || '';
+            document.getElementById('f_rec_gpu').value = requirements.recommended_gpu || '';
+            document.getElementById('f_rec_ram').value = requirements.recommended_ram || '';
+            document.getElementById('f_rec_storage').value = requirements.recommended_storage || '';
 
             // Statuses
-            document.getElementById('f_play_status').value = game.play_status || 'not_started';
+            document.getElementById('f_play_status').value = GameCatalog.statusValue(game.play_status);
             document.getElementById('f_is_bookmarked').checked = Boolean(game.is_bookmarked);
             document.getElementById('f_is_favorited').checked = Boolean(game.is_favorited);
 
@@ -260,8 +288,8 @@ function initAdminModule() {
             await loadFormOptions();
             if (!_formOptionsLoaded) return;
 
-            if (game.developer_id) document.getElementById('developerSelect').value = game.developer_id;
-            if (game.publisher_id) document.getElementById('publisherSelect').value = game.publisher_id;
+            document.getElementById('developerSelect').value = game.developer_id ?? game.developer?.developer_id ?? game.developer?.id ?? '';
+            document.getElementById('publisherSelect').value = game.publisher_id ?? game.publisher?.publisher_id ?? game.publisher?.id ?? '';
 
             // Select checkboxes (genres, platforms, modes) by ID or display name
             const selectPills = (items, name) => {

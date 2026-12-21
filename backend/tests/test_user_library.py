@@ -195,6 +195,23 @@ class LibraryTests(unittest.TestCase):
         compact = self.client.get("/api/games?compact=true&search=Deep").json()
         self.assertEqual(compact["games"][0]["game_name"], "Deep Space")
 
+    def test_game_pricing(self):
+        data = {"game_name": "Price fixture", "is_free_to_play": "true"}
+        for free, price in (("true", "45"), ("false", "-1"), ("false", "0"), ("false", "1.001"), ("false", "")):
+            invalid = dict(data, price=price, is_free_to_play=free)
+            self.assertEqual(self.client.post("/api/games", data=invalid).status_code, 422)
+        gid = self.client.post("/api/games", data=data).json()["game_id"]
+        path = f"/api/games/{gid}"
+        self.assertEqual(float(self.client.get(path).json()["price"]), 0)
+        self.assertEqual(self.client.put(path, data=dict(data, price="5")).status_code, 422)
+        paid = dict(data, is_free_to_play="false", price="19.99")
+        self.assertEqual(self.client.put(path, data=paid).status_code, 200)
+        self.assertEqual(self.client.put(path, data={"game_name": data["game_name"]}).status_code, 200)
+        self.assertEqual(float(self.client.get(path).json()["price"]), 19.99)
+        self.assertEqual(self.client.put(path, data=data).status_code, 200)
+        self.assertEqual(float(self.client.get(path).json()["price"]), 0)
+        self.client.delete(path)
+
     def test_catalog_writes_search_and_pagination(self):
         data = {"game_name": "Fixture", "play_status": "playing"}
         gid = self.client.post("/api/games", data=data).json()["game_id"]

@@ -1,14 +1,35 @@
 // Public metadata stays in memory. User choices are merged into a separate copy.
 (() => {
     let catalog;
+    function companyName(game, key) {
+        const company = game[key];
+        const field = key + '_name';
+        return (typeof company === 'string' ? company : company?.[field] || company?.name)
+            || game[field] || '';
+    }
+
+    function statusValue(status) {
+        const value = (status || 'not_started').toLowerCase();
+        if (value === 'backlog') return 'play_later';
+        if (value === 'dropped') return 'wont_play';
+        return value;
+    }
+
+    function ratingLabel(game) {
+        if (game.rating == null || game.rating === '') return 'Unrated';
+        const rating = Number(game.rating);
+        return Number.isFinite(rating) ? rating.toFixed(1) + '/10' : 'Unrated';
+    }
+
     async function load() {
         const games = [];
         for (let page = 1; ; page++) {
             const result = await apiGet('/games?compact=true&limit=500&page=' + page);
             const rows = result.games || result;
             for (const g of rows) {
-                games.push({ ...g, id: g.game_id, name: g.game_name, developer: g.developer_name,
-                    publisher: g.publisher_name, engine: g.game_engine });
+                games.push({ ...g, id: g.game_id ?? g.id, name: g.game_name || g.name,
+                    developer: g.developer ?? g.developer_name, publisher: g.publisher ?? g.publisher_name,
+                    engine: g.game_engine || g.engine });
             }
             if (!rows.length || games.length >= (result.total ?? games.length)) return games;
         }
@@ -19,13 +40,14 @@
 
     const normalize = value => String(value || '').normalize('NFKD').toLowerCase()
         .replace(/[\u0300-\u036f'’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-    const labels = values => (values || []).map(v => v.genre_name || v.platform_name || v.name || v);
+    const labels = values => (values || []).filter(Boolean).map(v =>
+        typeof v === 'string' ? v : v.genre_name || v.platform_name || v.name).filter(Boolean);
     const index = new WeakMap();
     function fields(game) {
         if (!index.has(game)) {
             const title = normalize(game.game_name || game.name);
             const tags = normalize([...labels(game.genres), ...labels(game.platforms),
-                game.developer_name || game.developer, game.publisher_name || game.publisher].join(' '));
+                companyName(game, 'developer'), companyName(game, 'publisher')].join(' '));
             index.set(game, { title, words: title.split(' '), tags, text: normalize(game.description) });
         }
         return index.get(game);
@@ -90,5 +112,13 @@
         return ranked.sort((a, b) => b.score - a.score).slice(0, limit).map(r => r.game);
     }
 
-    window.GameCatalog = { getCatalog, search, recommend };
+    const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    function priceLabel(game) {
+        const price = Number(game.price);
+        if (game.is_free_to_play) return price > 0 ? 'Pricing unconfirmed' : 'Free to play';
+        if (price > 0) return 'Paid · ' + usd.format(price);
+        return 'Price unavailable';
+    }
+
+    window.GameCatalog = { getCatalog, search, recommend, priceLabel, companyName, statusValue, ratingLabel };
 })();

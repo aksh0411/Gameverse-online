@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="css/shared-transition.css?v=27.0">
   <link rel="stylesheet" href="css/nexus-auth.css?v=21.0">
   <link rel="stylesheet" href="css/responsive.css?v=27.0">
-  <link rel="stylesheet" href="css/obsidian.css?v=27.0">
+  <link rel="stylesheet" href="css/obsidian.css?v=30.1">
 </head>
 <body class="hero-only">
   <!-- Global Shared Top Navigation Bar (Persists Across All Pages & Modals) -->
@@ -631,8 +631,9 @@
               <input type="number" name="rating" id="f_rating" min="0" max="10" step="0.1">
             </div>
             <div class="form-group">
-              <label>Price</label>
-              <input type="number" name="price" id="f_price" min="0" step="0.01">
+              <label for="f_price">Price (USD)</label>
+              <input type="number" name="price" id="f_price" min="0.01" step="0.01" aria-describedby="priceNote">
+              <small id="priceNote" hidden></small>
             </div>
             <div class="form-group">
               <label>Game Engine</label>
@@ -806,7 +807,8 @@
 
         <!-- Hero Details Info (Status Badge, Huge Title, Tagline) -->
         <div class="hero-text-content" id="modalHeroText">
-          <div class="hero-status-tag" id="modalStatusTag">NOT STARTED</div>
+          <div class="hero-status-tag" id="modalStatusTag">NOT STARTED</div>
+          <span id="modalPrice" class="catalog-price"></span>
           <h1 class="hero-game-title" id="modalGameName">Loading Game...</h1>
           <p class="hero-game-tagline" id="modalGameDescription"></p>
         </div>
@@ -890,8 +892,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/card-art.js?v=27.0"></script>
   <script src="js/api.js?v=27.0"></script>
-  <script src="js/catalog.js?v=26.2"></script>
-  <script src="js/auth.js?v=27.0"></script>
+  <script src="js/catalog.js?v=30.0"></script>
+  <script src="js/auth.js?v=30.0"></script>
   <!-- Lazy-loaded Detail Modal & Shared Transition (Idle + Interaction Stub) -->
   <script>
     (function() {
@@ -911,7 +913,7 @@
 
         const s = document.createElement('script');
         s.id = 'sharedTransitionScript';
-        s.src = 'js/shared-transition.js?v=27.0';
+        s.src = 'js/shared-transition.js?v=30.0';
         s.onload = function() {
           _loaded = true;
           _pendingCalls.forEach(fn => { try { fn(); } catch(e){ console.error(e); } });
@@ -952,9 +954,9 @@
       window.addEventListener('keydown', onInteraction, { once: true, passive: true });
     })();
   </script>
-  <script src="js/search.js?v=26.1"></script>
+  <script src="js/search.js?v=30.0"></script>
   <script src="js/threads-background.js?v=1.0"></script>
-  <script src="js/collection-core.js?v=26.2"></script>
+  <script src="js/collection-core.js?v=28.1"></script>
 
 
   <script src="js/cosmic-eye.js?v=26.2"></script>

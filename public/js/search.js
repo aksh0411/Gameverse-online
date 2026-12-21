@@ -138,10 +138,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         const q = query.toLowerCase();
                         games = window.__ALL_GAMES__.filter(g => {
                             const name = (g.name || g.game_name || '').toLowerCase();
-                            const genres = (g.genres || []).map(x => (typeof x === 'object' ? x.genre_name : x).toLowerCase()).join(' ');
-                            const platforms = (g.platforms || []).map(x => (typeof x === 'object' ? x.platform_name : x).toLowerCase()).join(' ');
-                            const developer = String(g.developer_name || g.developer?.name || g.developer || '').toLowerCase();
-                            return [name, genres, platforms, developer].some(text => text.includes(q));
+                            const genres = (g.genres || []).map(x => (typeof x === 'object' ? x.genre_name || x.name || '' : x).toLowerCase()).join(' ');
+                            const platforms = (g.platforms || []).map(x => (typeof x === 'object' ? x.platform_name || x.name || '' : x).toLowerCase()).join(' ');
+                            const developer = String(g.developer_name || g.developer?.developer_name || g.developer?.name || g.developer || '').toLowerCase();
+                            const publisher = String(g.publisher_name || g.publisher?.publisher_name || g.publisher?.name || g.publisher || '').toLowerCase();
+                            return [name, genres, platforms, developer, publisher].some(text => text.includes(q));
                         });
                     }
                     if (signal.aborted) return;
@@ -165,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             const rawImg = game.cover_image;
                             const imgUrl = typeof getImageUrl === 'function' ? getImageUrl(rawImg) : rawImg;
                             const playStatus = (game.play_status || 'not_started').replace('_', ' ').toUpperCase();
-                            const genres = (game.genres || []).map(g => typeof g === 'object' ? g.genre_name : g).slice(0, 2).join(', ') || 'Game';
+                            const genres = (game.genres || []).map(g => typeof g === 'object' ? g.genre_name || g.name : g).slice(0, 2).join(', ') || 'Game';
 
                             const fallbackPoster = '<div class="spotlight-item-poster" style="display:flex;align-items:center;justify-content:center;color:#fbbf24;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg></div>';
                             const poster = imgUrl

@@ -1,3 +1,6 @@
+# Local comparison copy
+/tester 2/
+
 # Python Virtual Environments
 venv/
 backend/venv/

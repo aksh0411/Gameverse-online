@@ -323,7 +323,7 @@ function ensureAdminAssets() {
     if (!document.getElementById('adminScript')) {
         const script = document.createElement('script');
         script.id = 'adminScript';
-        script.src = 'js/admin.js?v=27.0';
+        script.src = 'js/admin.js?v=30.0';
         script.addEventListener('load', () => {
             if (_pendingAddGameModalOpen && typeof window.openAddGameModal === 'function') {
                 _pendingAddGameModalOpen = false;

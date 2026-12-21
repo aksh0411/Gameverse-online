@@ -40,6 +40,36 @@ test('search ranks titles and handles accents, transpositions and partial terms'
     assert.equal(search(games, 'xyz123').length, 0);
 });
 
+test('catalog and detail records expose the same names and searchable tags', async () => {
+    const window = {};
+    const rows = [
+        {game_id:1, game_name:'One', developer_name:'FromSoftware', publisher_name:'Bandai'},
+        {id:2, name:'Two', developer:'FromSoftware', publisher:'Bandai'},
+        {id:3, name:'Three', developer:{developer_name:'FromSoftware'}, publisher:{name:'Bandai'}}
+    ];
+    vm.runInNewContext(script('catalog'), {window, apiGet:async () => rows});
+    const {getCatalog, companyName, search} = window.GameCatalog;
+    const games = await getCatalog();
+    for (const game of games) {
+        assert.equal(companyName(game,'developer'), 'FromSoftware');
+        assert.equal(companyName(game,'publisher'), 'Bandai');
+    }
+    assert.equal(search(games,'fromsoftware bandai').length, 3);
+    assert.equal(companyName({},'developer'), '');
+});
+
+test('ratings use one scale and legacy statuses select the correct controls', () => {
+    const window = {};
+    vm.runInNewContext(script('catalog'), {window});
+    const {statusValue, ratingLabel} = window.GameCatalog;
+    assert.equal(statusValue('dropped'), 'wont_play');
+    assert.equal(statusValue('backlog'), 'play_later');
+    assert.equal(ratingLabel({rating:5}), '5.0/10');
+    assert.equal(ratingLabel({rating:'9.5'}), '9.5/10');
+    assert.equal(ratingLabel({rating:0}), '0.0/10');
+    assert.equal(ratingLabel({rating:null}), 'Unrated');
+});
+
 test('recommendations use favorites and backlog without changing catalog order', () => {
     const window = {};
     vm.runInNewContext(script('catalog'), {window});

@@ -1,4 +1,5 @@
 from typing import Optional
+from decimal import Decimal
 from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File, Form
 from database import get_db
 from auth import get_current_admin
@@ -291,6 +292,18 @@ def get_game(game_id: int, db = Depends(get_db)):
 
     return game
 
+def catalog_price(price: Optional[Decimal], free: Optional[bool]):
+    if free:
+        if price is not None and price != 0:
+            raise HTTPException(422, "Free-to-play games cannot have a price.")
+        return Decimal(0)
+    if price is None and free is None:
+        return None  # Older clients may omit pricing altogether.
+    if price is None or not price.is_finite() or price <= 0 or price.as_tuple().exponent < -2:
+        raise HTTPException(422, "Enter a positive USD price with at most two decimal places.")
+    return price
+
+
 @router.post("")
 def create_game(
     game_name: str = Form(...),
@@ -300,8 +313,8 @@ def create_game(
     publisher_id: Optional[int] = Form(None),
     release_date: Optional[str] = Form(None),
     rating: Optional[float] = Form(None),
-    price: Optional[float] = Form(None),
-    is_free_to_play: bool = Form(False),
+    price: Optional[Decimal] = Form(None),
+    is_free_to_play: Optional[bool] = Form(None),
     play_status: str = Form('not_started'),
     is_bookmarked: bool = Form(False),
     is_favorited: bool = Form(False),
@@ -316,6 +329,8 @@ def create_game(
     admin: str = Depends(get_current_admin),
     db = Depends(get_db)
 ):
+    price = catalog_price(price, is_free_to_play)
+    is_free_to_play = bool(is_free_to_play)
     with catalog_write(db, game_name) as game_name:
         # Handle image upload safely across both local and serverless read-only environments
         image_path = process_cover_image(cover_image, cover_image_url)
@@ -386,8 +401,8 @@ def update_game(
     publisher_id: Optional[int] = Form(None),
     release_date: Optional[str] = Form(None),
     rating: Optional[float] = Form(None),
-    price: Optional[float] = Form(None),
-    is_free_to_play: bool = Form(False),
+    price: Optional[Decimal] = Form(None),
+    is_free_to_play: Optional[bool] = Form(None),
     play_status: str = Form('not_started'),
     is_bookmarked: bool = Form(False),
     is_favorited: bool = Form(False),
@@ -403,11 +418,18 @@ def update_game(
     db = Depends(get_db)
 ):
     with catalog_write(db, game_name, game_id) as game_name:
-        db.execute("SELECT cover_image, detailed_description FROM games WHERE game_id = %s FOR UPDATE", [game_id])
+        db.execute("SELECT cover_image, detailed_description, price, is_free_to_play FROM games WHERE game_id = %s FOR UPDATE", [game_id])
         existing = db.fetchone()
         if not existing:
             raise HTTPException(status_code=404, detail="Game not found")
 
+        if price is None and is_free_to_play is None:
+            price = existing["price"]
+            is_free_to_play = existing["is_free_to_play"]
+        else:
+            if is_free_to_play is None:
+                is_free_to_play = existing["is_free_to_play"]
+            price = catalog_price(price, is_free_to_play)
         if clear_detailed_description:
             detailed_description = None
         elif detailed_description is None:

@@ -512,15 +512,14 @@ document.addEventListener('DOMContentLoaded', () => {
             'play_later': 'Backlog',
             'backlog': 'Backlog',
             'completed': 'Completed',
-            'wont_play': 'Paused'
+            'wont_play': "Won't Play"
         };
         return map[rawStatus] || 'Not Started';
     }
 
     // Pill color grouping per raw status (play_later / backlog keeps its own amber dot)
     function displayStatus(game) {
-        const s = (game.play_status || 'not_started').toLowerCase();
-        return s === 'backlog' ? 'play_later' : s;
+        return GameCatalog.statusValue(game.play_status);
     }
 
     function gameGenres(game, max, joiner) {
@@ -531,8 +530,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function starScore(game) {
-        const numRating = Number(game.rating) || 0;
-        return numRating > 5 ? (numRating / 2).toFixed(1) : numRating.toFixed(1);
+        return GameCatalog.ratingLabel(game);
     }
 
     // 6A. Wide Card factory (used by grid view and genre bundles)
@@ -566,6 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h3 class="wide-card-title">${escHtml(game.name || game.game_name)}</h3>
                     <p class="wide-card-subtitle">${escHtml(subtitle)}</p>
                     <div class="wide-card-footer">
+                        <span class="catalog-price">${GameCatalog.priceLabel(game)}</span>
                         <span class="wide-card-genre">${escHtml(gameGenres(game, 2, ' · '))}</span>
                         <span class="wide-card-rating">
                             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -654,7 +653,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         row.innerHTML = `
             <img class="list-thumb" src="${escHtml(coverUrl)}" alt="${escHtml(game.name || game.game_name)}" loading="lazy">
-            <span class="list-title">${escHtml(game.name || game.game_name)}</span>
+            <span class="list-title">${escHtml(game.name || game.game_name)}<span class="catalog-price">${GameCatalog.priceLabel(game)}</span></span>
             <span class="list-meta">${escHtml(gameGenres(game, 2, ', '))}</span>
             <span class="list-meta wide-status-pill status-${rawStatus}" style="font-size: 0.7rem; padding: 2px 8px;">
                 ${statusLabel(rawStatus)}
